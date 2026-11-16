@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Download, Home as HomeIcon, Menu, Pause, Play, X } from "lucide-react";
 import { profile } from "@/data/profile";
 import { STAGE_COUNT } from "@/data/journey";
@@ -84,6 +84,16 @@ export default function Home() {
       window.history.replaceState(null, "", url);
     } catch {}
   };
+
+  /* ----- one-screen mode: the head script adds `js` to <html>, but hydration can wipe it ----- */
+  useLayoutEffect(() => {
+    const html = document.documentElement;
+    const ensure = () => { if (!html.classList.contains("js")) html.classList.add("js"); };
+    ensure();
+    const mo = new MutationObserver(ensure);
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    return () => mo.disconnect();
+  }, []);
 
   /* ----- environment ----- */
   useEffect(() => {
