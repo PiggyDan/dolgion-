@@ -23,11 +23,11 @@ export const profile = {
 export const employer = { name: "Govikhangai Khudulmur LLC", site: "https://www.gkllc.mn", host: "gkllc.mn" };
 
 export const nav = [
-  { label: "Work", href: "/?p=work" },
-  { label: "Experience", href: "/?p=experience" },
-  { label: "Skills", href: "/?p=skills" },
-  { label: "About", href: "/?p=about" },
-  { label: "Contact", href: "/?p=contact" },
+  { label: "Work", href: "/#work" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Skills", href: "/#skills" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const hero = {
