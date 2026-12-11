@@ -1,51 +1,103 @@
-# Dolgion Oldokh: Portfolio
+# Dolgion: Portfolio
 
-Next.js (App Router) portfolio for systems, infrastructure and IT operations roles. Every page is statically prerendered.
+Next.js 15 (App Router) portfolio for an IT Systems Engineer & Software Developer. Every page is statically
+prerendered; there is no database, API route or secret. Deployed on Netlify with `@netlify/plugin-nextjs`.
 
 ## Run locally
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
+npm run dev        # http://localhost:3000
+npm run build      # production build (type-checks too)
+npm start          # serve the build
 ```
 
 ## Where things live
 
 | What | File |
 | --- | --- |
-| All content (hero, case studies, experience, skills, about) | `data/profile.ts` (Mongolian: `data/profile.mn.ts`) |
-| The seven career platforms (EN + MN) | `data/journey.ts` |
-| Home page: hero, platform cards, sections, nav | `components/home/` · styles in `app/home.css` |
-| 3D world (React Three Fiber) | `components/three/`: scene + camera in `World.tsx`, objects in `Sculptures.tsx`, positions in `layout.ts` |
-| Case study pages (`/work/<slug>`) | `app/work/[slug]/page.tsx` |
-| Header / footer | `components/SiteChrome.tsx` |
-| Styles and design tokens | `app/globals.css` |
-| Social preview images | `app/opengraph-image.tsx`, `app/work/[slug]/opengraph-image.tsx` |
+| Profile, experience, education, skills, principles | `data/profile.ts` |
+| Case studies (all 7) and other work | `data/projects.ts` |
+| /infrastructure and /software sections | `data/disciplines.ts` |
+| Pages | `app/**/page.tsx` (`/projects/[slug]` renders every case study) |
+| Header (mobile menu) / footer | `components/SiteHeader.tsx`, `components/SiteFooter.tsx` |
+| Shared UI (cards, figures, diagrams, status) | `components/ui.tsx`, `components/AreaList.tsx` |
+| Design tokens and all styles | `app/globals.css` |
+| SEO helpers, social cards | `lib/seo.ts`, `lib/og.tsx`, `app/sitemap.ts`, `app/robots.ts` |
+| Old `/work/*` URLs | redirects in `next.config.ts` |
+| 3D scenes | `components/three/*` (see below) |
+| 3D placement on pages | `components/scene/HomeStage.tsx`, `components/scene/SceneSlot.tsx` |
+| Scroll reveals and image transitions | `components/motion/ScrollFx.tsx` |
 
-## How the 3D home page works
+## 3D and motion
 
-- All text is real HTML rendered at build time. The WebGL world is fixed behind it and loads afterwards in its
-  own chunk (`next/dynamic`, no SSR). Without WebGL or JavaScript, every word is still on the page.
-- One screen, no page scroll. Wheel, swipe or arrow keys step the camera: overview → platforms 1–7 → summit.
-  Clicking a platform (or its label, the side rail, keys `1`–`7`) flies straight to it; `Esc` returns to the
-  overview. Drag to look around.
-- Work, Experience, Skills, About and Contact open as panels over the world (`/?p=skills` links straight to
-  one), and the camera moves to a matching platform. Without JavaScript the page falls back to one long scroll.
-- Quality tiers: desktop gets reflections, shadows, ambient occlusion and depth of field; phones and weak
-  GPUs get a lighter tier, and a frame-rate monitor drops to it automatically. `prefers-reduced-motion` turns camera flights into instant cuts.
-- `three` is pinned to `~0.182` because later releases log deprecation warnings from React Three Fiber.
+Three.js through React Three Fiber, GSAP ScrollTrigger for scroll. All geometry is procedural, so there
+are no model or HDR downloads; reflections come from three's `RoomEnvironment`.
 
-## Adding screenshots to a case study
+| Scene | Where | File |
+| --- | --- | --- |
+| The Lattice: tower → network topology → software layers (real screenshots on the panes) → tower | home (scroll-driven), /infrastructure, /software, enterprise IT case study | `components/three/Lattice.tsx` |
+| Server rack | /projects/itcore | `components/three/Variants.tsx` (`Rack`) |
+| Arch colonnade with a stack of lessons | /projects/steppeum-learn | `Variants.tsx` (`Arches`) |
+| Turned-metal product on a plinth | /projects/andura | `Variants.tsx` (`Vessel`) |
+| Terrain with a travelling route | /projects/travelweb | `Variants.tsx` (`Terrain`) |
 
-Put a sanitised PNG in `public/images/` using the file name already listed in that case study's
-`screenshots` array (e.g. `images/odoo13.png`, `images/itcore-tickets.png`). Files that don't exist
-are skipped at build time, so nothing broken is ever shown.
+How it stays fast and accessible:
 
-Before adding a screenshot, crop or blur: IP addresses, hostnames, URLs of internal systems,
-usernames, emails, customer names, credentials and anything showing real network topology.
+- three.js is never in the initial bundle: `next/dynamic` with `ssr: false`, loaded on idle (home) or when a band nears
+  the viewport (inner pages). Render loops pause off-screen and in hidden tabs.
+- `components/three/quality.ts` picks a tier: **high** (shadows, DPR up to 2), **low** for phones and weak devices
+  (no shadow maps, fewer segments, DPR ≤ 1.5), **none** without WebGL or with Save-Data (poster image only).
+  `AdaptiveDpr` lowers resolution if frames run slow. Force a tier with `?tier=high|low|none`.
+- Phones get a different layout, not a shrunk one: the 3D sits in a band above the hero, and the later chapters
+  show rendered stills of the same scene.
+- `prefers-reduced-motion`: no scroll-driven camera, no idle animation, no reveals; the scene renders once.
+- The canvases are decorative (`aria-hidden`); every fact is in the HTML text.
+- If the motion script never starts, a timer in `app/layout.tsx` un-hides all content after 4 s.
+
+**Posters** (`public/images/scene/poster-*.jpg`) are real renders of the scenes, used as the first paint, the phone
+stills and the no-WebGL fallback. Regenerate them after changing a scene:
+
+```bash
+npm run build && npm start   # terminal 1
+npm run posters              # terminal 2, then restart npm start
+```
+
+`public/images/scene/tex-*.jpg` are 1024×640 crops of the real screenshots, used as textures on the software panes.
+
+## Resume PDF
+
+`/resume` is the single source. Its print stylesheet produces the ATS-friendly PDF:
+
+```bash
+npx playwright install chromium   # once
+npm run build && npm start        # terminal 1
+npm run cv                        # terminal 2 → public/Dolgion_CV.pdf
+```
+
+Commit the regenerated PDF after any change to `data/profile.ts` or `app/resume/page.tsx`.
+
+## QA
+
+```bash
+npm start                          # terminal 1
+npm run qa -- ./qa-screens         # terminal 2
+```
+
+Checks 15 routes at 1440/1280/1024/768/390/360 px: HTTP status, horizontal overflow, broken images, one `h1` per
+page, missing `alt`, console errors, mobile menu (open, Escape, close on navigation), skip link, every internal
+link, external link status, the PDF download, and content left hidden by a scroll reveal. 3D checks: the home
+canvas in cinematic mode (desktop) and hero-band mode (phone), reduced motion, the no-WebGL poster fallback, all five
+case-study scenes, and the navigation. WebGL runs through SwiftShader, so a full run takes 10+ minutes.
+
+## Screenshots
+
+`public/images/projects/*.jpg` are real captures of the live public sites (1440×900, and 390 px at 2× for phones),
+taken with Playwright. Re-capture rather than edit them. Never add screenshots of internal systems; crop IPs,
+hostnames, emails and customer data from anything else.
 
 ## Content rules
 
-No invented metrics, dates, certifications or endorsements. The Odoo migration is in progress:
-never describe it as completed or as live in production.
+No invented metrics, customers, revenue, uptime, dates, degrees or certifications. Project status must match
+reality: ITCore is an internal pilot; ANDURA is a catalogue with checkout closed; Steppeum Learn payments are
+not claimed as verified; the Odoo migration has not cut over. The footer line "Powered by Daniel Knight" stays.

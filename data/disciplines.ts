@@ -1,0 +1,264 @@
+// Content for /infrastructure and /software. Only list what is backed by real work.
+
+export type Area = {
+  id: string;
+  title: string;
+  lead: string;
+  work: string[];
+  tools: string[];
+  evidence?: { label: string; href: string }[];
+};
+
+export const infrastructureAreas: Area[] = [
+  {
+    id: "systems-administration",
+    title: "Systems Administration",
+    lead: "Keeping the systems a business depends on patched, healthy and recoverable, and knowing what each one is for.",
+    work: [
+      "Administer servers and endpoints across a group of related companies.",
+      "Rebuild systems after hardware failure and bring services back with as little downtime as possible.",
+      "Keep test environments separate from production for any significant change.",
+    ],
+    tools: ["Windows Server", "Ubuntu", "VMware ESXi", "Dell PowerEdge"],
+    evidence: [{ label: "Enterprise IT Operations", href: "/projects/enterprise-it-operations" }],
+  },
+  {
+    id: "windows-infrastructure",
+    title: "Windows Infrastructure",
+    lead: "Most users I support work on Windows, so most problems start there.",
+    work: [
+      "Windows 10/11 deployment, rebuilds, updates and troubleshooting.",
+      "Windows Server and Active Directory: user and computer accounts, groups and access.",
+      "Microsoft 365 / Outlook and Office support.",
+      "Built ITCore's Windows enrolment and inventory, so I know the endpoint data model from both sides.",
+    ],
+    tools: ["Windows 10 / 11", "Windows Server", "Active Directory", "Microsoft 365", "PowerShell"],
+  },
+  {
+    id: "linux-administration",
+    title: "Linux Administration",
+    lead: "Ubuntu servers for business applications and test environments.",
+    work: [
+      "Built and maintain the Ubuntu 24.04 test application server for the Odoo 19 migration.",
+      "PostgreSQL 16 on a separate test database server.",
+      "nginx reverse proxy, TLS and UFW firewall rules.",
+    ],
+    tools: ["Ubuntu 24.04", "PostgreSQL", "nginx", "UFW", "Bash"],
+    evidence: [{ label: "Odoo 13 → 19 Migration", href: "/projects/odoo-migration" }],
+  },
+  {
+    id: "virtualization",
+    title: "Virtualization",
+    lead: "Production workloads run as virtual machines on Dell PowerEdge hosts.",
+    work: [
+      "Operate VMware ESXi hosts and their Windows Server and Ubuntu VMs.",
+      "Replace failed SSDs and HDDs, reinstall operating systems and check host health.",
+    ],
+    tools: ["VMware ESXi", "Dell PowerEdge", "Docker (development)"],
+  },
+  {
+    id: "network-infrastructure",
+    title: "Network Infrastructure",
+    lead: "Offices, Wi-Fi, telephony and cameras all depend on a network that has to just work.",
+    work: [
+      "Troubleshoot connectivity across offices: addressing, DNS, DHCP and routing.",
+      "Wi-Fi and switching managed through Grandstream GWN.Cloud.",
+      "Printers and IP telephony.",
+    ],
+    tools: ["TCP/IP", "DNS · DHCP", "Grandstream GWN.Cloud", "Nmap", "Wireshark"],
+  },
+  {
+    id: "firewall-and-vpn",
+    title: "Firewall and VPN",
+    lead: "The edge of the network, and the remote access that runs through it.",
+    work: [
+      "Work with the Check Point security gateway: firewall policy, NAT and routing.",
+      "Support Remote Access VPN for staff who reach internal systems from outside the office.",
+    ],
+    tools: ["Check Point", "Remote Access VPN", "NAT"],
+  },
+  {
+    id: "endpoint-management",
+    title: "Endpoint Management",
+    lead: "PCs, laptops, POS terminals, kiosks, printers and cameras.",
+    work: [
+      "Endpoint setup, rebuilds and hardware swaps.",
+      "POS terminals and self-service kiosks across a restaurant network (previous role).",
+      "CCTV cameras and NVR recorders: installation, recording, storage and recovery.",
+      "Windows device enrolment and health reporting through ITCore Sentinel.",
+    ],
+    tools: ["Windows endpoints", "r_keeper POS", "CCTV / NVR", "ITCore"],
+    evidence: [{ label: "ITCore", href: "/projects/itcore" }],
+  },
+  {
+    id: "it-service-management",
+    title: "IT Service Management",
+    lead: "Requests need an owner, a status and a history, otherwise the same problems keep coming back.",
+    work: [
+      "Built ITCore, a helpdesk with tickets, priorities, assignment and reporting, and use it in an internal pilot.",
+      "Coordinate IT requests across several companies and prioritise by business impact.",
+      "Connected monitoring to ticketing: InfraScope incidents open and close ITCore tickets.",
+    ],
+    tools: ["ITCore", "InfraScope", "Odoo"],
+    evidence: [
+      { label: "ITCore", href: "/projects/itcore" },
+      { label: "InfraScope", href: "/projects/infrascope" },
+    ],
+  },
+  {
+    id: "troubleshooting-and-operations",
+    title: "Troubleshooting and Operations",
+    lead: "Following a problem across layers until the real cause is found.",
+    work: [
+      "Start from what the user sees, then work down through application, database, operating system, network and firewall.",
+      "Restore service first, then find the cause and document it.",
+      "Business application troubleshooting, including Odoo and POS / back-office systems.",
+    ],
+    tools: ["Layered diagnosis", "Event logs", "Packet capture", "Documentation"],
+  },
+];
+
+export const troubleshootingLayers = [
+  { name: "User", text: "What exactly does the person see, and since when?" },
+  { name: "Application", text: "Is it one app, one feature, or everything?" },
+  { name: "Database", text: "Are queries, locks or storage involved?" },
+  { name: "Operating system", text: "Services, updates, disk, permissions, logs." },
+  { name: "Network", text: "Addressing, DNS, routing, Wi-Fi, switching." },
+  { name: "Firewall & VPN", text: "Policy, NAT and the remote-access path." },
+];
+
+export const softwareAreas: Area[] = [
+  {
+    id: "full-stack-development",
+    title: "Full-Stack Development",
+    lead: "From database schema to the screen people use, in one person's hands.",
+    work: [
+      "ITCore: React frontend, Cloudflare Workers API, PostgreSQL and a Windows desktop client.",
+      "ANDURA: storefront, admin, commerce engine and database in one Next.js application.",
+      "Steppeum: Next.js sites in front of a shared FastAPI backend.",
+    ],
+    tools: ["TypeScript", "React", "Next.js", "Node.js", "Python"],
+    evidence: [
+      { label: "ITCore", href: "/projects/itcore" },
+      { label: "ANDURA", href: "/projects/andura" },
+    ],
+  },
+  {
+    id: "saas-architecture",
+    title: "SaaS Architecture",
+    lead: "Multi-tenant products where one customer's data must never reach another.",
+    work: [
+      "Tenant isolation enforced in the API, with integration tests for cross-tenant access.",
+      "Organisations, users and roles; per-tenant enrolment tokens for devices.",
+      "Serverless API and managed database, so one engineer can operate the product.",
+    ],
+    tools: ["Cloudflare Workers", "PostgreSQL", "Role-based access"],
+    evidence: [{ label: "ITCore", href: "/projects/itcore" }],
+  },
+  {
+    id: "database-systems",
+    title: "Database Systems",
+    lead: "PostgreSQL, used carefully.",
+    work: [
+      "ANDURA: Prisma schema and migrations, append-only snapshots, conditional updates that prevent overselling.",
+      "InfraScope: PostgreSQL 16 with Alembic migrations and a unique index that allows one open incident per target.",
+      "Odoo: PostgreSQL 16 test database server for the ERP migration.",
+    ],
+    tools: ["PostgreSQL", "Prisma", "Alembic", "Neon"],
+    evidence: [
+      { label: "ANDURA", href: "/projects/andura" },
+      { label: "InfraScope", href: "/projects/infrascope" },
+    ],
+  },
+  {
+    id: "api-integration",
+    title: "API Integration",
+    lead: "Connecting systems that weren't designed to talk to each other.",
+    work: [
+      "CJdropshipping supplier API: auth, product detail, inventory and freight quotes.",
+      "Payment provider adapters, with live payments gated until eligibility is confirmed.",
+      "HMAC-signed webhooks between InfraScope and ITCore.",
+      "A jobs API that publishes ERP vacancies to the company website.",
+    ],
+    tools: ["REST APIs", "Webhooks", "OAuth / API keys", "Odoo API"],
+    evidence: [
+      { label: "ANDURA", href: "/projects/andura" },
+      { label: "InfraScope", href: "/projects/infrascope" },
+    ],
+  },
+  {
+    id: "application-deployment",
+    title: "Application Deployment",
+    lead: "Shipping is part of the job, not an afterthought.",
+    work: [
+      "Cloudflare Workers deployments for ITCore.",
+      "Vercel for the Next.js sites; Netlify for this portfolio.",
+      "Docker Compose for InfraScope, with CI that brings up the full stack.",
+      "Secrets in environment variables, never in client code.",
+    ],
+    tools: ["Cloudflare", "Vercel", "Netlify", "Docker", "GitHub Actions"],
+  },
+  {
+    id: "automation",
+    title: "Automation",
+    lead: "Taking repeat work off people's hands.",
+    work: [
+      "Database-backed job queue for repricing, inventory sync and tracking in ANDURA.",
+      "Monitoring that opens and closes tickets without anyone touching them.",
+      "Scripts for builds, data transfer and smoke tests; PowerShell and Bash for day-to-day IT.",
+    ],
+    tools: ["Node.js scripts", "PowerShell", "Bash", "CI/CD"],
+  },
+  {
+    id: "web-application-development",
+    title: "Web Application Development",
+    lead: "Fast, accessible, multilingual sites that rank and convert.",
+    work: [
+      "Steppeum Tour in six languages, with typed translation dictionaries.",
+      "Steppeum Learn in English and Mongolian, with checkout.",
+      "Company and client sites: gkllc.mn, Sakers Resources Mongolia, Manlai Trading.",
+      "SEO foundations: metadata, structured data, sitemaps and canonical URLs.",
+    ],
+    tools: ["Next.js", "Tailwind CSS", "i18n", "SEO"],
+    evidence: [
+      { label: "TravelWeb", href: "/projects/travelweb" },
+      { label: "Steppeum Learn", href: "/projects/steppeum-learn" },
+    ],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Home page "worlds": one line of real context per technology.        */
+/* Sources: data/profile.ts (experience) and data/projects.ts.         */
+/* ------------------------------------------------------------------ */
+
+export type WorldItem = { name: string; note: string };
+
+export const worldInfrastructure: WorldItem[] = [
+  { name: "Windows 10 / 11", note: "Endpoints across the company group; POS terminals and kiosks at KFC Mongolia." },
+  { name: "Windows Server", note: "Servers behind the group's ERP and shared services." },
+  { name: "Active Directory", note: "User and computer accounts, groups and access." },
+  { name: "Ubuntu / Linux", note: "Ubuntu servers, including the test servers for the Odoo 13 → 19 migration." },
+  { name: "VMware / ESXi", note: "Dell PowerEdge hosts: disk replacement, reinstalls and health checks." },
+  { name: "Networking", note: "Switching and Wi-Fi (Grandstream GWN.Cloud), routing and NAT." },
+  { name: "VPN", note: "Remote Access VPN for staff working away from the office." },
+  { name: "Check Point", note: "Firewall, NAT and connectivity troubleshooting across offices." },
+  { name: "CCTV", note: "NVR and camera systems." },
+  { name: "Endpoint management", note: "IT equipment and endpoints for about 11 related companies." },
+  { name: "IT operations", note: "Day-to-day technology operations, coordinated with staff in each company." },
+  { name: "Troubleshooting", note: "Layer by layer: physical, network, system, application, user." },
+];
+
+export const worldSoftware: WorldItem[] = [
+  { name: "Full-stack development", note: "Database to interface, deployed and maintained: ITCore, Steppeum Learn, ANDURA." },
+  { name: "Next.js", note: "Steppeum Learn, ANDURA, TravelWeb and this site." },
+  { name: "React", note: "Every front end here, including ITCore's Vite + React console." },
+  { name: "TypeScript / JavaScript", note: "Front ends, Cloudflare Workers and Node.js scripts." },
+  { name: "Python", note: "FastAPI backends for Steppeum Learn and InfraScope." },
+  { name: "PostgreSQL", note: "Neon for ITCore, Prisma + PostgreSQL for ANDURA, InfraScope's measurements." },
+  { name: "Docker", note: "InfraScope ships as a Docker Compose stack." },
+  { name: "Git", note: "Every project versioned on GitHub." },
+  { name: "CI/CD", note: "GitHub Actions: tests against real PostgreSQL and an end-to-end Compose check." },
+  { name: "REST APIs", note: "ITCore's Workers API, FastAPI services, the CJdropshipping supplier API." },
+  { name: "SaaS development", note: "ITCore: multi-tenant helpdesk and device inventory, in an internal pilot." },
+];
