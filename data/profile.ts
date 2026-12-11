@@ -30,6 +30,7 @@ export const nav = [
   { label: "Software", href: "/software" },
   { label: "Projects", href: "/projects" },
   { label: "Experience", href: "/experience" },
+  { label: "Talent", href: "/talent" },
   { label: "Contact", href: "/contact" },
 ];
 

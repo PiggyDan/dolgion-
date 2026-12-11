@@ -31,10 +31,16 @@ const jobs = [
   { file: "poster-steppeum.jpg", url: "/projects/steppeum-learn", selector: ".scene-slot" },
   { file: "poster-andura.jpg", url: "/projects/andura", selector: ".scene-slot" },
   { file: "poster-travelweb.jpg", url: "/projects/travelweb", selector: ".scene-slot" },
+  // Beyond Technology
+  { file: "poster-exhibit.jpg", url: "/talent", selector: '.scene-slot[data-scene="exhibit"]' },
+  { file: "poster-studio.jpg", url: "/talent", selector: '.scene-slot[data-scene="studio"]' },
+  { file: "poster-globe.jpg", url: "/talent", selector: '.scene-slot[data-scene="globe"]' },
+  { file: "poster-drone.jpg", url: "/talent", selector: '.scene-slot[data-scene="drone"]' },
 ];
+const only = process.env.ONLY?.split(",");
 
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-for (const job of jobs) {
+for (const job of jobs.filter((j) => !only || only.some((o) => j.file.includes(o)))) {
   const page = await browser.newPage({ viewport: job.viewport ?? { width: 1440, height: 900 } });
   await page.goto(`${BASE}${job.url}?poster&tier=high`, { waitUntil: "networkidle" });
   const el = page.locator(job.selector).first();

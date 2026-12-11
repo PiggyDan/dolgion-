@@ -11,7 +11,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const routes = [
   "/", "/about", "/experience", "/infrastructure", "/software", "/projects",
   "/projects/itcore", "/projects/enterprise-it-operations", "/projects/steppeum-learn", "/projects/andura",
-  "/projects/travelweb", "/projects/odoo-migration", "/projects/infrascope", "/contact", "/resume",
+  "/projects/travelweb", "/projects/odoo-migration", "/projects/infrascope", "/contact", "/resume", "/talent",
 ];
 const widths = [1440, 1280, 1024, 768, 390, 360];
 const problems = [];
@@ -62,6 +62,11 @@ for (const w of widths) {
     if (check.broken.length) problems.push(`${w}px ${r}: broken images ${check.broken.join(", ")}`);
     if (check.h1 !== 1) problems.push(`${w}px ${r}: ${check.h1} h1 elements`);
     if (check.noAlt) problems.push(`${w}px ${r}: ${check.noAlt} images without alt`);
+    // a fade can still be running (software WebGL slows the page down): give it time, then recount
+    if (check.hidden) {
+      await page.waitForTimeout(6000);
+      check.hidden = await page.evaluate(() => [...document.querySelectorAll("[data-reveal]")].filter((el) => el.getClientRects().length && Number(getComputedStyle(el).opacity) < 0.5).length);
+    }
     if (check.hidden) problems.push(`${w}px ${r}: ${check.hidden} [data-reveal] elements still hidden after scrolling`);
     if (errors.length) problems.push(`${w}px ${r}: console errors: ${errors.join(" | ")}`);
     check.hrefs.forEach((h) => links.add(h));
@@ -156,12 +161,120 @@ for (const slug of ["itcore", "steppeum-learn", "andura", "travelweb", "enterpri
 notes.push("case studies: 5 project scenes reached first frame");
 await scene("nav", "/", desk, async (page) => {
   const labels = await page.locator("nav[aria-label=Main] a").allInnerTexts();
-  const want = ["HOME", "ABOUT", "INFRASTRUCTURE", "SOFTWARE", "PROJECTS", "EXPERIENCE", "CONTACT"];
+  const want = ["HOME", "ABOUT", "INFRASTRUCTURE", "SOFTWARE", "PROJECTS", "EXPERIENCE", "TALENT", "CONTACT"];
   if (labels.map((l) => l.trim().toUpperCase()).join() !== want.join()) throw new Error(`nav is ${labels.join(", ")}`);
   if (!(await page.locator(".header-cta").isVisible())) throw new Error("resume CTA hidden");
   await page.mouse.wheel(0, 3000);
   await page.waitForTimeout(500);
   if (!(await page.locator(".header").isVisible())) throw new Error("header not visible after scrolling");
+});
+
+// ------------------------------------------------------------------ Beyond Technology
+const pressed = (loc) => loc.getAttribute("aria-pressed");
+const showSel = async (page, sel) => {
+  await page.locator(sel).first().evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await page.waitForTimeout(900);
+};
+await scene("beyond desktop", "/talent", desk, async (page) => {
+  await page.locator('.creative-slot[data-scene="exhibit"][data-ready]').waitFor({ timeout: 30000 });
+  // index → chapter, focus moves to its heading
+  await page.locator(".bx-index a", { hasText: "Travel" }).click();
+  await page.waitForTimeout(1500);
+  if (!page.url().endsWith("#travel")) throw new Error(`index link went to ${page.url()}`);
+  if ((await page.evaluate(() => document.activeElement?.id)) !== "travel") throw new Error("focus not on the Travel chapter");
+  // music: every instrument selectable, studio renders
+  await showSel(page, "#music .bx-panel");
+  for (const n of ["Piano", "Guitar", "Violin", "Harmonica", "The room"]) {
+    const b = page.getByRole("button", { name: n, exact: true });
+    await b.click();
+    if ((await pressed(b)) !== "true") throw new Error(`${n} not pressed after click`);
+  }
+  if ((await page.locator("#music [aria-pressed=true]").count()) !== 1) throw new Error("more than one instrument selected");
+  await page.locator('.creative-slot[data-scene="studio"][data-ready]').waitFor({ timeout: 30000 });
+  // gallery: filter, viewer, keyboard, focus return
+  await showSel(page, "#photography .bx-filter");
+  await page.getByRole("button", { name: "Travel", exact: true }).click();
+  if ((await page.locator(".bx-photo").count()) !== 2) throw new Error("Travel filter did not narrow the gallery");
+  // every sample is credited on the page
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  if ((await page.locator(".bx-photo").count()) !== (await page.locator(".bx-photo .sample-credit").count())) throw new Error("a sample photo has no credit");
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  const n = await page.locator(".bx-photo").count();
+  const first = page.locator(".bx-photo-btn").first();
+  await first.click();
+  const dlg = page.locator("dialog.bx-viewer");
+  await dlg.waitFor();
+  if (!(await dlg.getAttribute("aria-label"))?.includes(`1 of ${n}`)) throw new Error("viewer label wrong");
+  await page.keyboard.press("ArrowRight");
+  if (!(await dlg.getAttribute("aria-label"))?.includes(`2 of ${n}`)) throw new Error("ArrowRight did not advance");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  if (!(await dlg.getAttribute("aria-label"))?.includes(`${n} of ${n}`)) throw new Error("ArrowLeft did not wrap");
+  await page.screenshot({ path: path.join(outDir, "beyond-viewer@1440.png") });
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(300);
+  if (await dlg.count()) throw new Error("Escape did not close the viewer");
+  if (!(await first.evaluate((el) => el === document.activeElement))) throw new Error("focus did not return to the photo");
+  // film: switching videos, nothing autoplays
+  await showSel(page, "#film .bx-reel-list");
+  const second = page.locator(".bx-reel-item").nth(1);
+  await second.click();
+  if ((await pressed(second)) !== "true") throw new Error("video switch failed");
+  const playing = await page.evaluate(() => [...document.querySelectorAll("audio,video")].filter((m) => !m.paused || m.autoplay).length);
+  if (playing) throw new Error(`${playing} media elements playing on their own`);
+  // travel: choosing a place fills the card
+  await showSel(page, "#travel .bx-panel");
+  await page.getByRole("button", { name: /Ulaanbaatar/ }).click();
+  if (!(await page.locator(".bx-dest-card").innerText()).includes("Ulaanbaatar, Mongolia")) throw new Error("destination card empty");
+  await page.locator('.creative-slot[data-scene="globe"][data-ready]').waitFor({ timeout: 30000 });
+  // drone: take off / land, rotate buttons, drag
+  await showSel(page, "#drone .bx-panel");
+  const fly = page.getByRole("button", { name: "Take off", exact: true });
+  await fly.click();
+  const land = page.getByRole("button", { name: "Land", exact: true });
+  if ((await pressed(land)) !== "true") throw new Error("take off did not toggle");
+  await page.getByRole("button", { name: "Turn the drone left" }).click();
+  await page.getByRole("button", { name: "Reset the view" }).click();
+  await page.locator('.creative-slot[data-scene="drone"][data-ready]').waitFor({ timeout: 30000 });
+  const box = await page.locator('.creative-slot[data-scene="drone"]').boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 160, box.y + box.height / 2 + 40, { steps: 8 });
+  await page.mouse.up();
+  await land.click();
+  // every button has an accessible name
+  const unnamed = await page.evaluate(() => [...document.querySelectorAll("button")].filter((b) => !(b.getAttribute("aria-label") || b.textContent || "").trim()).length);
+  if (unnamed) throw new Error(`${unnamed} buttons without a name`);
+  const canvases = await page.locator(".creative-slot canvas").count();
+  if (canvases !== 4) throw new Error(`${canvases} creative canvases, expected 4`);
+  notes.push("beyond desktop: index jump + focus, 5 instrument states, filter, viewer (keys, wrap, Esc, focus return), video switch, no autoplay, globe pick, drone controls + drag, 4 lazy canvases");
+});
+await scene("beyond phone", "/talent", phone, async (page) => {
+  await page.locator('.creative-slot[data-scene="exhibit"][data-ready]').waitFor({ timeout: 30000 });
+  await showSel(page, "#music .bx-panel");
+  await page.getByRole("button", { name: "Guitar", exact: true }).tap();
+  await showSel(page, "#photography .bx-photo-btn");
+  await page.locator(".bx-photo-btn").first().tap();
+  await page.locator("dialog.bx-viewer").waitFor();
+  await page.getByRole("button", { name: "Close viewer" }).tap();
+  notes.push("beyond phone: exhibit renders, instrument + viewer work by touch");
+});
+await scene("beyond reduced motion", "/talent", { ...desk, reducedMotion: "reduce" }, async (page) => {
+  await page.locator('.creative-slot[data-scene="exhibit"][data-ready]').waitFor({ timeout: 30000 });
+  const hidden = await page.evaluate(() => [...document.querySelectorAll("[data-reveal]")].filter((el) => getComputedStyle(el).opacity !== "1").length);
+  if (hidden) throw new Error(`${hidden} elements hidden without scrolling`);
+  await showSel(page, "#music .bx-panel");
+  await page.getByRole("button", { name: "Violin", exact: true }).click();
+  notes.push("beyond reduced motion: content visible, scenes render on demand");
+});
+await scene("beyond no WebGL", "/talent?tier=none", desk, async (page) => {
+  await page.waitForTimeout(2000);
+  if (await page.locator("canvas").count()) throw new Error("canvas rendered with tier=none");
+  const ok = await page.locator('.creative-slot[data-scene="exhibit"] img.scene-poster').evaluate((i) => i.complete && i.naturalWidth > 0);
+  if (!ok) throw new Error("exhibit poster not shown");
+  await showSel(page, "#music .bx-panel");
+  await page.getByRole("button", { name: "Piano", exact: true }).click();
+  notes.push("beyond no-WebGL: posters, controls still work");
 });
 
 // keyboard: first Tab reaches the skip link

@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
       { source: "/work/enterprise-infrastructure", destination: "/projects/enterprise-it-operations", permanent: true },
       { source: "/work/odoo-13-to-19-migration", destination: "/projects/odoo-migration", permanent: true },
       { source: "/work/:slug", destination: "/projects/:slug", permanent: true },
+      { source: "/beyond", destination: "/talent", permanent: true },
       { source: "/Dolgion_Oldokh_Resume_2026.pdf", destination: "/Dolgion_CV.pdf", permanent: false },
       { source: "/Dolgion_Oldokh_CV.pdf", destination: "/Dolgion_CV.pdf", permanent: false },
       { source: "/Dolgion_International_CV_Final_v3.pdf", destination: "/Dolgion_CV.pdf", permanent: false },

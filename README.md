@@ -65,6 +65,32 @@ npm run posters              # terminal 2, then restart npm start
 
 `public/images/scene/tex-*.jpg` are 1024×640 crops of the real screenshots, used as textures on the software panes.
 
+## Beyond Technology (/talent)
+
+The creative side: music, photography, film, travel and drone. Everything you will want to
+change is in **`data/creative.ts`**; the page rebuilds itself from it.
+
+| To add | Put the file in | Then in `data/creative.ts` |
+| --- | --- | --- |
+| A recording | `public/media/audio/` (MP3) | add to `recordings`; the player appears on its own and never autoplays |
+| A photo | `public/media/photos/` (JPG/WebP, ~2400px long edge) | replace a placeholder in `photos`: set `src`, real `width`/`height`, `alt`; delete `placeholder: true`. `camera`/`lens` show only if filled in |
+| A video | `public/media/video/` (H.264 MP4) or a YouTube id | edit `videos`: `src` or `youtube`, optional `poster`, `role`, `year` |
+| A place you visited | (nothing) | add to `destinations` with `lat`/`lng`, `kind: "visited"`; link `photoIds`/`videoIds`; add `routes` only for real trips |
+| Drone work | `public/media/drone/` | replace a placeholder in `droneWork` |
+
+Placeholders are drawn as dashed frames labelled "Placeholder". Never point one at someone else's work.
+
+**Sample media.** Until real files exist, the recordings, gallery photos and drone footage are licensed
+stand-ins from Wikimedia Commons (public domain or CC0), stored in `public/media/samples/`. Each entry has a
+`sample` field, and the page shows a "Sample" tag with the author, licence and source link next to it, plus a
+note that it is not Dolgion's work. To replace one: add your file, point `src` at it, delete `sample`.
+When no samples are left, delete `public/media/samples/`.
+
+3D: `components/three/creative/` (instruments, cameras, drone and globe are built in code, no
+model downloads); page components: `components/beyond/`. The globe's land mask
+(`public/images/beyond/earth-mask.png`, 4 KB) comes from Natural Earth (public domain) via
+`scripts/earth-mask.mjs`. Posters for devices without WebGL: `ONLY=exhibit,studio,globe,drone npm run posters`.
+
 ## Resume PDF
 
 `/resume` is the single source. Its print stylesheet produces the ATS-friendly PDF:

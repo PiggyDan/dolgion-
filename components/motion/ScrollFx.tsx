@@ -76,6 +76,19 @@ export default function ScrollFx() {
       w.__fx = true;
       document.documentElement.classList.remove("fx-off");
 
+      // Safety net: a refresh that moves triggers mid-scroll can skip their callbacks.
+      // After every refresh and whenever scrolling stops, show anything already on screen or above it.
+      const sweep = () => {
+        const limit = window.innerHeight * 0.95;
+        const missed = gsap.utils
+          .toArray<HTMLElement>("[data-reveal]")
+          .filter((el) => getComputedStyle(el).visibility === "hidden" && el.getBoundingClientRect().top < limit);
+        if (missed.length) show(missed);
+      };
+      const show = (batch: Element[]) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.05, overwrite: true });
+      ScrollTrigger.addEventListener("refresh", sweep);
+      ScrollTrigger.addEventListener("scrollEnd", sweep);
+
       // late layout changes (fonts, images) move trigger positions
       let t = 0;
       const ro = new ResizeObserver(() => {
@@ -86,6 +99,8 @@ export default function ScrollFx() {
 
       cleanup = () => {
         ro.disconnect();
+        ScrollTrigger.removeEventListener("refresh", sweep);
+        ScrollTrigger.removeEventListener("scrollEnd", sweep);
         window.clearTimeout(t);
         ctx.revert();
       };

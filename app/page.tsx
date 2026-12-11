@@ -248,6 +248,32 @@ export default function HomePage() {
         </ol>
       </section>
 
+      {/* ------------------------------------------------------------ beyond technology */}
+      <section className="home-beyond" aria-labelledby="beyond-teaser-title">
+        <div className="shell home-beyond-inner">
+          <div className="home-beyond-photo" data-reveal>
+            <Image src="/images/beyond/dolgion-guitar.webp" alt="Dolgion playing an acoustic guitar" width={1536} height={1024} sizes="(min-width: 900px) 45vw, 100vw" />
+          </div>
+          <div>
+            <p className="eyebrow">Beyond Technology</p>
+            <h2 id="beyond-teaser-title" data-reveal>
+              A life shaped by creativity, exploration, and curiosity.
+            </h2>
+            <p className="muted" data-reveal>
+              Away from servers and code, I play music, take photographs, film, travel and fly a drone.
+            </p>
+            <ul data-reveal>
+              {["Music", "Photography", "Film", "Travel", "Drone"].map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+            <div data-reveal>
+              <TextLink href="/talent">Step inside</TextLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <ContactBand />
     </>
   );
