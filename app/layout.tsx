@@ -48,7 +48,9 @@ export const viewport: Viewport = {
 
 const current = experience[0];
 
-const FX_BOOT = `(function(d){d.documentElement.classList.add("js");setTimeout(function(){if(!window.__fx)d.documentElement.classList.add("fx-off")},4000)})(document)`;
+// Netlify's edge inserts an HTML comment ("This site is hosted on Netlify...") into <head> after the
+// build. React didn't render it, so hydration fails (React error #418). Drop it before React hydrates.
+const FX_BOOT = `(function(d){for(var n=d.head.firstChild,x;n;n=x){x=n.nextSibling;if(n.nodeType===8&&/netlify/i.test(n.nodeValue))n.remove()}d.documentElement.classList.add("js");setTimeout(function(){if(!window.__fx)d.documentElement.classList.add("fx-off")},4000)})(document)`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
