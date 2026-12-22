@@ -13,7 +13,7 @@ import { breadcrumbs, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Beyond Technology",
   description:
-    "The creative side of Dolgion, IT systems engineer and software developer: music (piano, guitar, harmonica, violin), photography, filmmaking, travel and drone flying.",
+    "The creative side of Daniel Knight (Dolgion Oldokh), IT infrastructure engineer and software developer: music (piano, guitar, harmonica, violin), photography, filmmaking, travel and drone flying.",
   path: "/talent",
 });
 

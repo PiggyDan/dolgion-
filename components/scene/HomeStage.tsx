@@ -3,14 +3,16 @@
 // The home page's 3D stage.
 //   Wide screens, motion allowed: a fixed full-viewport canvas behind the story; GSAP
 //   ScrollTrigger maps each chapter to an arrangement of the Lattice.
-//   Phones, reduced motion: the canvas lives in the hero band only, pinned to one
-//   arrangement; the later chapters show pre-rendered stills of the same scene instead.
+//   Reduced motion: the canvas lives in the hero only, pinned to one arrangement; the later
+//   chapters show pre-rendered stills of the same scene instead.
+//   Phones and small tablets: stills everywhere. Building the scene blocked a mid-range phone
+//   for about two seconds, so three.js is never downloaded there.
 //   No WebGL / Save-Data: the rendered poster image, nothing else.
 // three.js is fetched after the page is idle, so it never competes with the first paint.
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { detectTier, prefersReducedMotion, type Tier } from "@/components/three/quality";
+import { detectTier, isPosterMode, prefersReducedMotion, type Tier } from "@/components/three/quality";
 import { sceneProgress } from "@/components/three/progress";
 
 const SceneCanvas = dynamic(() => import("@/components/three/SceneCanvas"), { ssr: false });
@@ -116,7 +118,7 @@ export default function HomeStage() {
     };
   }, [wide, still, tier]);
 
-  const canRender = load && tier !== null && tier !== "none";
+  const canRender = load && tier !== null && tier !== "none" && (wide || isPosterMode());
 
   return (
     <div ref={ref} className="home-stage" data-ready={ready ? "" : undefined} aria-hidden="true">

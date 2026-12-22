@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 import CopyEmail from "@/components/CopyEmail";
 import JsonLd from "@/components/JsonLd";
 import { PageIntro } from "@/components/ui";
@@ -7,7 +7,7 @@ import { breadcrumbs, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Contact",
-  description: "Contact Dolgion, IT Systems Engineer & Software Developer in Ulaanbaatar, Mongolia. Open to international opportunities.",
+  description: "Contact Daniel Knight (Dolgion Oldokh), IT Infrastructure Engineer and Software Developer in Ulaanbaatar, Mongolia. Open to international opportunities.",
   path: "/contact",
 });
 
@@ -24,7 +24,7 @@ export default function ContactPage() {
           "@context": "https://schema.org",
           "@type": "ContactPage",
           url: `${profile.site}/contact`,
-          mainEntity: { "@type": "Person", name: profile.name, email: `mailto:${profile.email}`, sameAs: [profile.linkedin, profile.github] },
+          mainEntity: { "@type": "Person", name: profile.name, alternateName: profile.officialName, email: `mailto:${profile.email}`, sameAs: [profile.linkedin, profile.github] },
         }}
       />
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Contact" }])} />
@@ -37,14 +37,17 @@ export default function ContactPage() {
       <section className="shell contact" aria-label="Contact details">
         <div className="contact-main">
           <p className="eyebrow">Email</p>
-          <a className="contact-email" href={`mailto:${profile.email}?subject=Opportunity%20for%20Dolgion`}>
+          <a className="contact-email" href={`mailto:${profile.email}?subject=Opportunity%20for%20Daniel%20Knight`}>
             {profile.email}
           </a>
           <div className="btn-row">
-            <a className="btn btn-primary" href={`mailto:${profile.email}?subject=Opportunity%20for%20Dolgion`}>
+            <a className="btn btn-primary" href={`mailto:${profile.email}?subject=Opportunity%20for%20Daniel%20Knight`}>
               <Mail size={16} aria-hidden="true" /> Write an email
             </a>
             <CopyEmail email={profile.email} />
+            <a className="btn btn-ghost" href={profile.cv.href} download={profile.cv.file}>
+              <Download size={16} aria-hidden="true" /> Download CV
+            </a>
           </div>
           <p className="muted small contact-hint">
             Helpful to include: the role, the team, whether it&apos;s remote or on-site, and the country of employment.
@@ -65,7 +68,9 @@ export default function ContactPage() {
           ))}
           <div>
             <dt>Name</dt>
-            <dd>{profile.name}</dd>
+            <dd>
+              {profile.name} · {profile.officialName}
+            </dd>
           </div>
           <div>
             <dt>Location</dt>

@@ -33,12 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const title = `${p.name}: case study`;
   const path = `/projects/${p.slug}`;
+  const description = `${p.headline}. Case study by ${profile.name} (${profile.officialName}).`;
   return {
     title,
-    description: p.summary,
+    description,
     alternates: { canonical: path },
-    openGraph: { title: `${p.name} · ${profile.name}`, description: p.summary, url: path, type: "article", siteName: profile.name },
-    twitter: { card: "summary_large_image", title: `${p.name} · ${profile.name}`, description: p.summary },
+    openGraph: { title: `${p.name} · ${profile.name}`, description, url: path, type: "article", siteName: profile.name },
+    twitter: { card: "summary_large_image", title: `${p.name} · ${profile.name}`, description },
   };
 }
 
@@ -52,7 +53,7 @@ export default async function ProjectPage({ params }: Props) {
 
   const toc = [
     ["objective", "Objective"],
-    ["role", "My role"],
+    ["role", "My contribution"],
     ["architecture", "Architecture"],
     ["stack", "Technology"],
     ...(p.shots.length ? [["screens", "Screenshots"]] : []),
@@ -123,6 +124,23 @@ export default async function ProjectPage({ params }: Props) {
         </dl>
       </header>
 
+      <section className="shell" aria-label="Summary">
+        <dl className="brief">
+          <div>
+            <dt>Problem</dt>
+            <dd>{p.brief.problem}</dd>
+          </div>
+          <div>
+            <dt>Solution</dt>
+            <dd>{p.brief.solution}</dd>
+          </div>
+          <div>
+            <dt>Business status</dt>
+            <dd>{p.brief.business}</dd>
+          </div>
+        </dl>
+      </section>
+
       {scene ? (
         <div className={`case-stage${p.cover ? "" : " case-stage-bare"}`}>
           <SceneSlot scene={scene} className="case-stage-scene" />
@@ -163,7 +181,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           <section aria-labelledby="role">
-            <h2 id="role">My role and what I implemented</h2>
+            <h2 id="role">My contribution</h2>
             <p className="muted">{p.role}</p>
             <ul className="bullets">
               {p.implemented.map((t) => (

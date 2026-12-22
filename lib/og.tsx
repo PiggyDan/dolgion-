@@ -24,7 +24,7 @@ export function ogCard({ kicker, title }: { kicker: string; title: string }) {
         <div style={{ display: "flex", fontSize: 26, color: "#8b8b94", letterSpacing: 3, textTransform: "uppercase" }}>{kicker}</div>
         <div style={{ display: "flex", fontSize: title.length > 60 ? 60 : 76, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2 }}>{title}</div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#a1a1aa" }}>
-          <span>{profile.name} · {profile.title}</span>
+          <span>{profile.name} ({profile.officialName})</span>
           <span>{profile.location}</span>
         </div>
       </div>

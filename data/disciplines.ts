@@ -78,9 +78,21 @@ export const infrastructureAreas: Area[] = [
     tools: ["Check Point", "Remote Access VPN", "NAT"],
   },
   {
+    id: "infrastructure-monitoring",
+    title: "Infrastructure Monitoring",
+    lead: "Finding out before the users do.",
+    work: [
+      "Check the health of VMware ESXi hosts and their disks.",
+      "Built InfraScope: scheduled HTTP(S) checks, stored response times and automatic incidents.",
+      "Built Windows health reporting into ITCore: CPU, memory, disk, Defender, firewall and updates.",
+    ],
+    tools: ["VMware ESXi", "InfraScope", "ITCore Sentinel"],
+    evidence: [{ label: "InfraScope", href: "/projects/infrascope" }],
+  },
+  {
     id: "endpoint-management",
-    title: "Endpoint Management",
-    lead: "PCs, laptops, POS terminals, kiosks, printers and cameras.",
+    title: "Endpoints, POS, CCTV and Access",
+    lead: "PCs, laptops, POS terminals, kiosks, printers, cameras and access systems.",
     work: [
       "Endpoint setup, rebuilds and hardware swaps.",
       "POS terminals and self-service kiosks across a restaurant network (previous role).",
@@ -211,8 +223,8 @@ export const softwareAreas: Area[] = [
   },
   {
     id: "web-application-development",
-    title: "Web Application Development",
-    lead: "Fast, accessible, multilingual sites that rank and convert.",
+    title: "Multilingual Web Applications",
+    lead: "Fast, accessible sites that read well in every language they support.",
     work: [
       "Steppeum Tour in six languages, with typed translation dictionaries.",
       "Steppeum Learn in English and Mongolian, with checkout.",
@@ -222,7 +234,7 @@ export const softwareAreas: Area[] = [
     tools: ["Next.js", "Tailwind CSS", "i18n", "SEO"],
     evidence: [
       { label: "TravelWeb", href: "/projects/travelweb" },
-      { label: "Steppeum Learn", href: "/projects/steppeum-learn" },
+      { label: "Steppeum", href: "/projects/steppeum-learn" },
     ],
   },
 ];
@@ -235,30 +247,25 @@ export const softwareAreas: Area[] = [
 export type WorldItem = { name: string; note: string };
 
 export const worldInfrastructure: WorldItem[] = [
-  { name: "Windows 10 / 11", note: "Endpoints across the company group; POS terminals and kiosks at KFC Mongolia." },
-  { name: "Windows Server", note: "Servers behind the group's ERP and shared services." },
-  { name: "Active Directory", note: "User and computer accounts, groups and access." },
+  { name: "Windows Server & Active Directory", note: "Servers behind the group's ERP and shared services; accounts, groups and access." },
+  { name: "VMware ESXi", note: "Dell PowerEdge hosts: disk replacement, reinstalls and health checks." },
   { name: "Ubuntu / Linux", note: "Ubuntu servers, including the test servers for the Odoo 13 → 19 migration." },
-  { name: "VMware / ESXi", note: "Dell PowerEdge hosts: disk replacement, reinstalls and health checks." },
-  { name: "Networking", note: "Switching and Wi-Fi (Grandstream GWN.Cloud), routing and NAT." },
-  { name: "VPN", note: "Remote Access VPN for staff working away from the office." },
-  { name: "Check Point", note: "Firewall, NAT and connectivity troubleshooting across offices." },
-  { name: "CCTV", note: "NVR and camera systems." },
-  { name: "Endpoint management", note: "IT equipment and endpoints for about 11 related companies." },
-  { name: "IT operations", note: "Day-to-day technology operations, coordinated with staff in each company." },
-  { name: "Troubleshooting", note: "Layer by layer: physical, network, system, application, user." },
+  { name: "Networking & VPN", note: "Routing, NAT, switching, managed Wi-Fi and Remote Access VPN across offices." },
+  { name: "Check Point", note: "Firewall policy and connectivity troubleshooting at the network edge." },
+  { name: "Monitoring", note: "Host health checks, PC health through ITCore, and InfraScope for HTTP services." },
+  { name: "CCTV & access systems", note: "Cameras and NVR recorders: installation, recording, storage and recovery." },
+  { name: "POS & enterprise support", note: "r_keeper, Macromatix and self-service kiosks at KFC Mongolia; Odoo today." },
+  { name: "IT management", note: "Equipment, priorities and daily operations for about 11 related companies." },
 ];
 
 export const worldSoftware: WorldItem[] = [
-  { name: "Full-stack development", note: "Database to interface, deployed and maintained: ITCore, Steppeum Learn, ANDURA." },
-  { name: "Next.js", note: "Steppeum Learn, ANDURA, TravelWeb and this site." },
-  { name: "React", note: "Every front end here, including ITCore's Vite + React console." },
-  { name: "TypeScript / JavaScript", note: "Front ends, Cloudflare Workers and Node.js scripts." },
-  { name: "Python", note: "FastAPI backends for Steppeum Learn and InfraScope." },
-  { name: "PostgreSQL", note: "Neon for ITCore, Prisma + PostgreSQL for ANDURA, InfraScope's measurements." },
+  { name: "Full-stack applications", note: "Database to interface with Next.js, React and TypeScript: ITCore, Steppeum, ANDURA." },
+  { name: "SaaS architecture", note: "ITCore: multi-tenant data, roles and company separation enforced in the API." },
+  { name: "PostgreSQL", note: "Neon for ITCore, Prisma for ANDURA, Alembic migrations for InfraScope." },
+  { name: "Python", note: "FastAPI backends for Steppeum and InfraScope; Odoo modules at work." },
   { name: "Docker", note: "InfraScope ships as a Docker Compose stack." },
-  { name: "Git", note: "Every project versioned on GitHub." },
-  { name: "CI/CD", note: "GitHub Actions: tests against real PostgreSQL and an end-to-end Compose check." },
-  { name: "REST APIs", note: "ITCore's Workers API, FastAPI services, the CJdropshipping supplier API." },
-  { name: "SaaS development", note: "ITCore: multi-tenant helpdesk and device inventory, in an internal pilot." },
+  { name: "Git & CI/CD", note: "GitHub Actions: tests against real PostgreSQL and an end-to-end Compose check." },
+  { name: "Deployment & hosting", note: "Cloudflare Workers, Vercel and Netlify; nginx and TLS on Ubuntu." },
+  { name: "API integrations", note: "Supplier, payment and ERP APIs, plus signed webhooks between my own systems." },
+  { name: "Multilingual web apps", note: "Six languages on Steppeum Tour; Mongolian, English and Chinese in ITCore." },
 ];

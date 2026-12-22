@@ -1,12 +1,12 @@
 import JsonLd from "@/components/JsonLd";
-import { ContactBand, PageIntro, SectionHead, Tags } from "@/components/ui";
+import { ContactBand, PageIntro, ScopeGrid, SectionHead, Tags } from "@/components/ui";
 import { education, experience, otherExperience } from "@/data/profile";
 import { breadcrumbs, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Experience",
   description:
-    "Professional experience of Dolgion: System Engineer & IT Manager at Govikhangai Khudulmur LLC, IT Specialist at Tavan Bogd Foods (KFC Mongolia), Ayenix and Bayan-Airag Exploration.",
+    "Experience of Daniel Knight (Dolgion Oldokh): System Engineer & IT Manager for about 11 related companies, KFC Mongolia, Ayenix and Bayan-Airag Exploration.",
   path: "/experience",
 });
 
@@ -33,12 +33,21 @@ export default function ExperiencePage() {
                 <p className="role-company">{r.company}</p>
                 <p className="kicker">{r.context}</p>
                 <p className="role-summary">{r.summary}</p>
-                <ul className="bullets">
-                  {r.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-                <Tags items={r.tags} label="Skills used" />
+                {r.scope ? (
+                  <>
+                    <ScopeGrid scope={r.scope} />
+                    <p className="note">{r.bullets[0]}</p>
+                  </>
+                ) : (
+                  <>
+                    <ul className="bullets">
+                      {r.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                    <Tags items={r.tags} label="Skills used" />
+                  </>
+                )}
               </div>
             </li>
           ))}
@@ -66,12 +75,11 @@ export default function ExperiencePage() {
         <SectionHead id="edu" index="Education" title="Education" />
         <div className="role">
           <div className="role-side">
-            <p className="mono role-period">3+ years of study</p>
+            <p className="mono role-period">{education.degree}</p>
           </div>
           <div className="role-main">
             <h3 className="role-title">{education.field}</h3>
             <p className="role-company">{education.school}</p>
-            <p className="muted">{education.detail}</p>
           </div>
         </div>
       </section>

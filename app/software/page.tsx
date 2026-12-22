@@ -10,12 +10,12 @@ import { breadcrumbs, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Software Engineering & Development",
   description:
-    "Software portfolio: full-stack and SaaS development with Next.js, React, TypeScript, PostgreSQL, Python and FastAPI. ITCore, Steppeum Learn, ANDURA, TravelWeb and InfraScope.",
+    "Software portfolio: full-stack and SaaS development with Next.js, React, TypeScript, PostgreSQL, Python and FastAPI. ITCore, Steppeum, ANDURA, TravelWeb and InfraScope.",
   path: "/software",
 });
 
 export default function SoftwarePage() {
-  const built = ["itcore", "steppeum-learn", "andura", "travelweb"].map((s) => getProject(s)!);
+  const built = ["itcore", "steppeum-learn", "travelweb", "andura"].map((s) => getProject(s)!);
   const dev = skills.find((s) => s.group === "Development")!;
   return (
     <>

@@ -38,7 +38,7 @@ export default function SiteHeader() {
       <div className="shell header-inner">
         <Link className="brand" href="/" aria-label={`${profile.name}, home`}>
           <span className="brand-mark" aria-hidden="true" />
-          <span className="brand-name">Dolgion</span>
+          <span className="brand-name">{profile.name}</span>
         </Link>
 
         <nav className="nav" aria-label="Main">

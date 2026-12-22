@@ -6,5 +6,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  return ogCard({ kicker: "Infrastructure · Systems · Software", title: profile.statement });
+  return ogCard({ kicker: profile.titles.join(" · "), title: profile.name });
 }

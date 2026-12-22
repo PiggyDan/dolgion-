@@ -13,7 +13,8 @@ const routes = [
   "/projects/itcore", "/projects/enterprise-it-operations", "/projects/steppeum-learn", "/projects/andura",
   "/projects/travelweb", "/projects/odoo-migration", "/projects/infrascope", "/contact", "/resume", "/talent",
 ];
-const widths = [1440, 1280, 1024, 768, 390, 360];
+// Split a slow run across terminals: WIDTHS=1440,390 limits the page checks ("none" skips them), SCENES=0 skips the 3D ones.
+const widths = process.env.WIDTHS === "none" ? [] : process.env.WIDTHS ? process.env.WIDTHS.split(",").map(Number) : [1440, 1280, 1024, 768, 390, 360];
 const problems = [];
 const links = new Set();
 // SwiftShader gives headless Chromium a software WebGL implementation, so the 3D runs here too.
@@ -98,6 +99,7 @@ for (const w of widths) {
 // ------------------------------------------------------------------ 3D
 const notes = [];
 async function scene(label, url, opts, fn) {
+  if (process.env.SCENES === "0" || (process.env.SCENE_MATCH && !new RegExp(process.env.SCENE_MATCH).test(label))) return;
   const ctx = await browser.newContext(opts);
   const page = await ctx.newPage();
   const errors = [];
@@ -127,13 +129,15 @@ await scene("home desktop", "/", desk, async (page) => {
   notes.push("home desktop: canvas ready, cinematic mode, scroll story ran");
 });
 await scene("home phone", "/", phone, async (page) => {
-  await page.locator(".home-stage[data-ready]").waitFor({ timeout: 30000 });
+  await page.waitForTimeout(3000);
+  if (await page.locator("canvas").count()) throw new Error("canvas on a phone: the hero should use the poster");
+  if (!(await page.locator(".home-stage img.scene-poster").evaluate((i) => i.complete && i.naturalWidth > 0))) throw new Error("poster not shown");
   const cls = await page.evaluate(() => document.documentElement.className);
   if (cls.includes("scene-cinematic")) throw new Error("cinematic mode on a phone");
   const pos = await page.locator(".home-stage").evaluate((el) => getComputedStyle(el).position);
   if (pos !== "absolute") throw new Error(`stage position ${pos}, expected a hero band`);
   if (!(await page.locator(".world-still").first().isVisible())) throw new Error("stills hidden on phone");
-  notes.push("home phone: hero-band canvas, stills for the later chapters");
+  notes.push("home phone: poster in the hero band, stills for the later chapters, no three.js");
 });
 await scene("reduced motion", "/", { ...desk, reducedMotion: "reduce" }, async (page) => {
   await page.locator(".home-stage[data-ready]").waitFor({ timeout: 30000 });
@@ -158,7 +162,7 @@ for (const slug of ["itcore", "steppeum-learn", "andura", "travelweb", "enterpri
     await page.screenshot({ path: path.join(outDir, `3d-${slug}@1440.png`) });
   });
 }
-notes.push("case studies: 5 project scenes reached first frame");
+if (process.env.SCENES !== "0") notes.push("case studies: project scenes reached first frame");
 await scene("nav", "/", desk, async (page) => {
   const labels = await page.locator("nav[aria-label=Main] a").allInnerTexts();
   const want = ["HOME", "ABOUT", "INFRASTRUCTURE", "SOFTWARE", "PROJECTS", "EXPERIENCE", "TALENT", "CONTACT"];

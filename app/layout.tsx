@@ -10,9 +10,9 @@ import "./globals.css";
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-const title = `${profile.name}: ${profile.title}`;
+const title = `${profile.name} | ${profile.titles.join(" & ")}`;
 const description =
-  "IT Systems Engineer and Software Developer in Ulaanbaatar, Mongolia. Windows Server, Linux, VMware ESXi, networking and firewalls, plus full-stack and SaaS development with Next.js, TypeScript, PostgreSQL and Python. Open to international roles.";
+  "Daniel Knight (Dolgion Oldokh), IT Infrastructure Engineer and Software Developer in Mongolia. Windows Server, Linux, VMware, Check Point and full-stack SaaS. Open to international roles.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: profile.site }],
   creator: profile.name,
   keywords: [
+    profile.name,
+    profile.officialName,
+    "IT Infrastructure Engineer",
     "IT Systems Engineer",
     "Systems Administrator",
     "Infrastructure Engineer",
@@ -57,8 +60,8 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  alternateName: profile.shortName,
-  jobTitle: profile.title,
+  alternateName: profile.officialName,
+  jobTitle: profile.titles,
   description: profile.description,
   url: profile.site,
   email: `mailto:${profile.email}`,

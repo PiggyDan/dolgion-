@@ -3,7 +3,6 @@
 // Page-level motion, driven by GSAP ScrollTrigger. Markup opts in with data attributes:
 //   data-reveal    fades and lifts in once, when it enters the viewport
 //   data-clip      a framed image that opens up as it scrolls in (project transitions)
-//   data-parallax  an image that drifts slightly inside its frame
 // Nothing runs for prefers-reduced-motion. If the script never loads, a timer in the
 // document head un-hides everything (see app/layout.tsx), so content is never lost.
 
@@ -36,12 +35,12 @@ export default function ScrollFx() {
         gsap.set(above, { autoAlpha: 1, y: 0 });
         gsap.set(
           items.filter((el) => !above.includes(el)),
-          { autoAlpha: 0, y: 28 },
+          { autoAlpha: 0, y: 16 },
         );
         const show = (batch: Element[]) =>
-          gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, overwrite: true });
+          gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.55, ease: "power3.out", stagger: 0.04, overwrite: true });
         ScrollTrigger.batch(items, {
-          start: "top 90%",
+          start: "top 96%",
           onEnter: show,
           onEnterBack: show,
           // jumped past without stopping: show without animating
@@ -59,19 +58,6 @@ export default function ScrollFx() {
             },
           );
         });
-
-        gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-          gsap.fromTo(
-            el,
-            { yPercent: -4, scale: 1.08 },
-            {
-              yPercent: 4,
-              scale: 1.08,
-              ease: "none",
-              scrollTrigger: { trigger: el.parentElement ?? el, start: "top bottom", end: "bottom top", scrub: true },
-            },
-          );
-        });
       });
       w.__fx = true;
       document.documentElement.classList.remove("fx-off");
@@ -85,7 +71,7 @@ export default function ScrollFx() {
           .filter((el) => getComputedStyle(el).visibility === "hidden" && el.getBoundingClientRect().top < limit);
         if (missed.length) show(missed);
       };
-      const show = (batch: Element[]) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.05, overwrite: true });
+      const show = (batch: Element[]) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.03, overwrite: true });
       ScrollTrigger.addEventListener("refresh", sweep);
       ScrollTrigger.addEventListener("scrollEnd", sweep);
 

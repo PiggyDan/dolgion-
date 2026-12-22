@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { profile, type Role } from "@/data/profile";
 import type { Project, Shot, Tone } from "@/data/projects";
 
 export function PageIntro({ eyebrow, title, lead, children }: { eyebrow: string; title: ReactNode; lead?: ReactNode; children?: ReactNode }) {
@@ -87,6 +88,21 @@ export function Figure({ shot, priority, sizes, frame = true }: { shot: Shot; pr
       </div>
       <figcaption>{shot.caption}</figcaption>
     </figure>
+  );
+}
+
+/** Responsibilities grouped by area: what the work is and what it runs on. */
+export function ScopeGrid({ scope }: { scope: NonNullable<Role["scope"]> }) {
+  return (
+    <ul className="scope">
+      {scope.map((s) => (
+        <li key={s.area}>
+          <p className="scope-area">{s.area}</p>
+          <p>{s.work}</p>
+          <p className="scope-tools">{s.tools.join(" · ")}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -180,12 +196,15 @@ export function ContactBand() {
           <p className="section-lead">I&apos;m open to remote work, relocation and eligible international contracts.</p>
         </div>
         <div className="btn-row">
-          <Link className="btn btn-primary" href="/contact">
-            Contact me
-          </Link>
-          <Link className="btn btn-ghost" href="/resume">
-            View resume
-          </Link>
+          <a className="btn btn-primary" href={`mailto:${profile.email}?subject=Opportunity%20for%20Daniel%20Knight`}>
+            Email me
+          </a>
+          <a className="btn btn-ghost" href={profile.cv.href} download={profile.cv.file}>
+            Download CV
+          </a>
+          <TextLink href={profile.linkedin} external>
+            LinkedIn
+          </TextLink>
         </div>
       </div>
     </section>

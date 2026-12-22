@@ -8,7 +8,7 @@ import { breadcrumbs, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Projects",
   description:
-    "Case studies by Dolgion: ITCore (IT helpdesk SaaS), enterprise IT operations, Steppeum Learn, ANDURA e-commerce, TravelWeb, an Odoo ERP migration and InfraScope monitoring.",
+    "Case studies by Daniel Knight (Dolgion Oldokh): ITCore helpdesk SaaS, Steppeum, TravelWeb, enterprise IT operations, ANDURA, an Odoo migration and InfraScope.",
   path: "/projects",
 });
 

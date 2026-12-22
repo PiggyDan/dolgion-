@@ -13,6 +13,8 @@ export type Project = {
   discipline: "software" | "infrastructure";
   kicker: string;
   summary: string;
+  /** Shown at the top of the case study and on the home page. */
+  brief: { problem: string; solution: string; business: string };
   status: { label: string; tone: Tone };
   role: string;
   period: string;
@@ -56,6 +58,11 @@ export const projects: Project[] = [
     kicker: "SaaS product · Independently developed",
     summary:
       "ITCore is a multi-tenant IT helpdesk and Windows endpoint inventory platform. Staff raise requests from a Windows app, a phone or a browser; IT gets tickets, chat, announcements, device health and reports in one place, separated per company. I designed, built and run it myself.",
+    brief: {
+      problem: "Several companies shared one IT function, but requests came in by phone and chat. Nothing recorded what was fixed, or what state each computer was in.",
+      solution: "One multi-tenant platform for tickets, chat, Windows device inventory and health, in three languages, with each company's data kept separate.",
+      business: "Live, with public pricing. Used in an internal pilot across related companies. No external paying customers yet.",
+    },
     status: { label: "Live · internal multi-company pilot", tone: "pilot" },
     role: "Sole developer: product design, data model, code, infrastructure, releases",
     period: "2026 – Present",
@@ -99,7 +106,7 @@ export const projects: Project[] = [
       },
       {
         title: "Getting an agent approved by IT teams",
-        text: "Sentinel enrols with a token and sends telemetry only. It accepts no remote commands, which limits the damage if an account is ever compromised and makes the agent easier for another IT team to approve.",
+        text: "Sentinel enrols with a token and reports device details and health. IT can start only two actions: a restart after a 5-minute on-screen warning, and an internet test. There is no command line, file access or screen control, which limits the damage if an account is ever compromised.",
       },
       {
         title: "Three languages from the start",
@@ -112,8 +119,8 @@ export const projects: Project[] = [
         text: "Cloudflare Workers and Neon keep operational work small enough for one person. The trade-off is less control over the runtime and some platform limits, which I accepted for a product at this stage.",
       },
       {
-        title: "Telemetry-only agent",
-        text: "Remote execution would be a selling point, but it would also make ITCore a high-value attack target. I left it out on purpose.",
+        title: "Two remote actions, nothing more",
+        text: "General remote execution would be a selling point, but it would also make ITCore a high-value attack target. I left it out on purpose and kept to a restart and an internet test.",
       },
       {
         title: "JSON ticket metadata for now",
@@ -152,7 +159,7 @@ export const projects: Project[] = [
     shots: [
       desk("itcore-features", "ITCore features page", "Features page: helpdesk, device management, health monitoring and reporting."),
       desk("itcore-platform", "ITCore platform overview page", "Platform overview."),
-      desk("itcore-security", "ITCore security page", "Security page describing the telemetry-only agent and access controls."),
+      desk("itcore-security", "ITCore security page", "Security page describing company separation, access controls and the limits on remote actions."),
       phone("itcore-home-mobile", "ITCore website on a phone", "Responsive layout at 390 px."),
     ],
     shotsNote:
@@ -162,14 +169,215 @@ export const projects: Project[] = [
 
   /* ---------------------------------------------------------------- */
   {
-    slug: "enterprise-it-operations",
+    slug: "steppeum-learn",
     index: "02",
+    name: "Steppeum",
+    headline: "A multilingual learning and tourism platform built around Mongolia",
+    discipline: "software",
+    kicker: "Web platform · Learning and tourism",
+    summary:
+      "Steppeum is two connected sites on one Python backend. Steppeum Learn teaches Mongolian language, script, history, culture and arts to learners anywhere, and foreign languages to Mongolian speakers. Steppeum Tour covers travel in Mongolia. This case study is about the learning platform; TravelWeb covers the travel site.",
+    brief: {
+      problem: "Learners abroad have few structured ways to study Mongolian, and common payment providers don't support merchants in Mongolia.",
+      solution: "A course platform in English and Mongolian that shares accounts, orders and staff tools with the Steppeum travel site. Courses unlock only after the server confirms payment.",
+      business: "Both sites are live. Card payments aren't verified in production, and I don't claim any completed transactions.",
+    },
+    status: { label: "Live · payments not verified in production", tone: "progress" },
+    role: "Developer: frontend, backend integration, course structure and checkout",
+    period: "2026 – Present",
+    links: [
+      { href: "https://learn.steppeum.com", label: "learn.steppeum.com" },
+      { href: "https://steppeum.com", label: "steppeum.com" },
+      { href: "https://github.com/PiggyDan/travelweb", label: "Source on GitHub (learn/ and backend/)" },
+    ],
+    stack: [
+      { group: "Frontend", items: ["Next.js (App Router)", "React", "TypeScript", "Tailwind CSS"] },
+      { group: "Backend", items: ["Python", "FastAPI", "Shared with Steppeum Tour"] },
+      { group: "Payments", items: ["Polar (card checkout)", "Manual bank transfer, confirmed by staff"] },
+      { group: "Hosting", items: ["Vercel"] },
+    ],
+    objective: [
+      "Give international learners a structured, serious way to learn Mongolian, and give Mongolian speakers beginner courses in other languages, with every course built lesson by lesson so learners always know what comes next.",
+      "Accept payment in a way that actually works from Mongolia, where several common payment providers aren't available.",
+    ],
+    implemented: [
+      "Bilingual interface (English and Mongolian) with locale-prefixed routes.",
+      "Course catalogue and course pages with level, modules, lessons, duration and price.",
+      "Lesson pages organised by course and module, and a learner area for enrolled courses.",
+      "Registration and sign-in through the shared FastAPI backend, proxied through the site so session cookies stay first-party.",
+      "Checkout with two paths: card payment through Polar, which unlocks a course only after Polar confirms payment to the server, and manual bank transfer that staff confirm in the admin hub.",
+      "Course bundles that unlock each included course.",
+      "Responsive layouts for phone and desktop.",
+    ],
+    architecture: {
+      intro: "A Next.js frontend in front of a FastAPI backend that also serves the Steppeum Tour site and its staff hub.",
+      layers: [
+        { name: "Frontend", items: ["Next.js · EN / MN", "Course and lesson pages", "Checkout and learner area"] },
+        { name: "Proxy", items: ["/api/* proxied to the backend", "First-party session cookies"] },
+        { name: "Backend", items: ["FastAPI", "Accounts, enrolments, orders", "Payment options per course"] },
+        { name: "Payments", items: ["Polar card checkout + server confirmation", "Bank transfer + staff confirmation"] },
+      ],
+    },
+    challenges: [
+      {
+        title: "Payments from Mongolia",
+        text: "Several common payment providers don't support merchants in Mongolia, so checkout supports card payment through Polar plus a manual bank-transfer path.",
+      },
+      {
+        title: "Nothing unlocks from the browser",
+        text: "The checkout page never charges money or unlocks a course on its own. Enrolment changes only after the server receives confirmation from the payment provider or from staff.",
+      },
+      {
+        title: "Two languages, two audiences",
+        text: "The same platform serves English speakers learning Mongolian and Mongolian speakers learning other languages, so navigation, pricing and course copy all have to read well in both.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Share one backend with the travel site",
+        text: "Accounts, orders and staff tools live in one FastAPI service. That avoids running two admin systems, at the cost of tighter coupling between the two products.",
+      },
+      {
+        title: "Server-confirmed enrolment",
+        text: "Unlocking content only after server-side confirmation is slower than trusting the client, but it is the only safe way to handle payments.",
+      },
+    ],
+    progress: [
+      {
+        label: "Implemented",
+        tone: "done",
+        items: ["Course catalogue and lesson structure", "Accounts and learner area", "Checkout flow (card and bank transfer)", "EN / MN interface"],
+      },
+      {
+        label: "Not yet verified",
+        tone: "progress",
+        items: ["Card payments in production. I don't claim any completed transactions."],
+      },
+      {
+        label: "Planned",
+        tone: "planned",
+        items: ["More lesson content and audio across courses"],
+      },
+    ],
+    cover: desk("steppeum-home", "Steppeum Learn home page", "Home page: Mongolian language and culture courses, taught in English and Mongolian."),
+    shots: [
+      desk("steppeum-course", "Mongolian for Beginners A1 course page", "Course page with level, modules, lessons and price."),
+      desk("steppeum-languages", "Steppeum Learn languages page", "Foreign-language courses for Mongolian speakers."),
+      desk("steppeum-pricing", "Steppeum Learn pricing page", "Pricing page."),
+      phone("steppeum-home-mobile", "Steppeum Learn on a phone", "Responsive layout at 390 px."),
+    ],
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    slug: "travelweb",
+    index: "03",
+    name: "TravelWeb",
+    headline: "A multilingual travel website for journeys across Mongolia",
+    discipline: "software",
+    kicker: "Travel website · Steppeum Tour",
+    summary:
+      "TravelWeb is the codebase behind Steppeum Tour, a travel website for Mongolia: destinations, tours, experiences, stays and transfers, a trip planner, and booking requests that staff confirm personally. Nothing is charged online.",
+    brief: {
+      problem: "International travellers need clear information on Mongolia in their own language, and a small team needs requests it can confirm personally.",
+      solution: "A six-language travel site with tours, destinations, a trip builder and booking requests that reach a staff hub.",
+      business: "Live. Staff confirm requests by hand, nothing is charged online, and there are no booking figures to report.",
+    },
+    status: { label: "Live · booking requests only", tone: "live" },
+    role: "Developer: frontend, content architecture, backend integration",
+    period: "2026 – Present",
+    links: [
+      { href: "https://steppeum.com", label: "steppeum.com" },
+      { href: "https://github.com/PiggyDan/travelweb", label: "github.com/PiggyDan/travelweb" },
+    ],
+    stack: [
+      { group: "Frontend", items: ["Next.js (App Router)", "React", "TypeScript (strict)", "Tailwind CSS", "Framer Motion"] },
+      { group: "Maps & 3D", items: ["MapLibre GL", "React Three Fiber (hero scene)"] },
+      { group: "Backend", items: ["Python", "FastAPI", "Staff admin hub"] },
+      { group: "Platform", items: ["Vercel", "Six locales", "Multi-currency display"] },
+    ],
+    objective: [
+      "Present Mongolia's destinations and tours clearly to international travellers, and turn interest into booking requests that a small team can confirm personally.",
+    ],
+    implemented: [
+      "Destination, tour, experience, stay and transfer pages backed by a service layer, so mock data can be swapped for an API without touching components.",
+      "Booking-oriented workflows: tour search by destination, month and travellers; booking request forms; a trip planner whose requests are stored by the FastAPI backend.",
+      "Locale-prefixed routes in six languages, with typed dictionaries so a missing translation fails the build.",
+      "Display currencies converted from cached reference rates, clearly marked as approximate, with USD as a fallback.",
+      "A world explorer with place search and a multi-stop route planner on MapLibre, with API keys kept server-side and rate-limited.",
+      "SEO: canonical URLs, hreflang, Open Graph, JSON-LD structured data and a sitemap.",
+      "A staff area for trip requests and traveller chat, with role-based permissions and an audit log.",
+    ],
+    architecture: {
+      intro: "Pages call async services; components only receive props. The site proxies /api/* to the FastAPI backend.",
+      layers: [
+        { name: "Content", items: ["Destinations, tours, stays", "Service layer over local data"] },
+        { name: "Site", items: ["Next.js · 6 locales", "Booking request and trip planner forms", "Map explorer"] },
+        { name: "Backend", items: ["FastAPI", "Trip requests and chat", "Staff hub with roles and audit log"] },
+        { name: "External services", items: ["Map tiles and geocoding", "Reference exchange rates (cached)"] },
+      ],
+    },
+    challenges: [
+      {
+        title: "A heavy hero without a slow site",
+        text: "The landing scene uses 3D and motion, so it loads as a separate client-only chunk and the content stays server-rendered.",
+      },
+      {
+        title: "Translations that can't drift",
+        text: "Every language dictionary is typed against the English source, so a missing key is a build error rather than a blank label in production.",
+      },
+      {
+        title: "Third-party limits",
+        text: "Free map and geocoding services have fair-use limits, so results are cached at the CDN and in the browser, and each IP is rate-limited.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Requests, not online payment",
+        text: "Every service is confirmed personally by staff and nothing is charged online. That fits how the tours are actually run and removes payment risk at this stage.",
+      },
+      {
+        title: "Service layer before a real API",
+        text: "Content comes from local data through async services, so moving to a database later changes one layer, not every page.",
+      },
+    ],
+    progress: [
+      {
+        label: "Implemented",
+        tone: "done",
+        items: ["Destination, tour and experience pages", "Booking request and trip planner flows", "Six-language routing", "Map explorer", "Staff area for requests"],
+      },
+      {
+        label: "Current stage",
+        tone: "live",
+        items: ["Public website; requests confirmed manually", "No online payments; no booking figures to report"],
+      },
+    ],
+    cover: desk("travelweb-tour", "Gobi Desert Expedition tour page", "Tour page with key facts, itinerary and booking request."),
+    shots: [
+      desk("travelweb-destination", "Gobi Desert destination page", "Destination page."),
+      desk("travelweb-book", "Booking request form", "Booking request form. Staff confirm every request personally."),
+      desk("travelweb-planner", "Trip builder with a map of Mongolia and a list of places", "Trip builder. Planners check the route and reply with a quote."),
+      desk("travelweb-home", "Earlier Steppeum Tour home page with a search form", "An earlier version of the home page, with the 3D opening scene."),
+      phone("travelweb-home-mobile", "Steppeum Tour on a phone", "Responsive layout at 390 px."),
+    ],
+  },
+
+  /* ---------------------------------------------------------------- */
+  {
+    slug: "enterprise-it-operations",
+    index: "04",
     name: "Enterprise IT Operations",
     headline: "Running day-to-day IT for a group of about 11 related companies",
     discipline: "infrastructure",
     kicker: "Professional experience · Current role",
     summary:
       "This isn't a product. It's my current job: supporting the servers, virtualisation, network, security, CCTV, business applications and end users that a group of related companies depends on.",
+    brief: {
+      problem: "About 11 related companies share infrastructure and one IT function. When a disk, VPN tunnel or printer fails, people can't work.",
+      solution: "Hands-on operation of the whole stack, with problems followed across layers and test systems kept apart from production.",
+      business: "Employment, not a product. No uptime, incident or cost figures are published.",
+    },
     status: { label: "Ongoing · current role", tone: "live" },
     role: "System Engineer & IT Manager, Govikhangai Khudulmur LLC",
     period: "Apr 2026 – Present",
@@ -250,109 +458,19 @@ export const projects: Project[] = [
 
   /* ---------------------------------------------------------------- */
   {
-    slug: "steppeum-learn",
-    index: "03",
-    name: "Steppeum Learn",
-    headline: "A bilingual online learning platform for Mongolian language and culture",
-    discipline: "software",
-    kicker: "Web platform · Learning product",
-    summary:
-      "Steppeum Learn teaches Mongolian language, script, history, culture and arts to learners anywhere, and beginner foreign-language courses to Mongolian speakers. It has a course catalogue, structured lessons, learner accounts and a checkout flow backed by a Python API.",
-    status: { label: "Live · payments not verified in production", tone: "progress" },
-    role: "Developer: frontend, backend integration, course structure and checkout",
-    period: "2026 – Present",
-    links: [
-      { href: "https://learn.steppeum.com", label: "learn.steppeum.com" },
-      { href: "https://github.com/PiggyDan/travelweb", label: "Source on GitHub (learn/ and backend/)" },
-    ],
-    stack: [
-      { group: "Frontend", items: ["Next.js (App Router)", "React", "TypeScript", "Tailwind CSS"] },
-      { group: "Backend", items: ["Python", "FastAPI", "Shared with Steppeum Tour"] },
-      { group: "Payments", items: ["Polar (card checkout)", "Manual bank transfer, confirmed by staff"] },
-      { group: "Hosting", items: ["Vercel"] },
-    ],
-    objective: [
-      "Give international learners a structured, serious way to learn Mongolian, and give Mongolian speakers beginner courses in other languages, with every course built lesson by lesson so learners always know what comes next.",
-      "Accept payment in a way that actually works from Mongolia, where several common payment providers aren't available.",
-    ],
-    implemented: [
-      "Bilingual interface (English and Mongolian) with locale-prefixed routes.",
-      "Course catalogue and course pages with level, modules, lessons, duration and price.",
-      "Lesson pages organised by course and module, and a learner area for enrolled courses.",
-      "Registration and sign-in through the shared FastAPI backend, proxied through the site so session cookies stay first-party.",
-      "Checkout with two paths: card payment through Polar, which unlocks a course only after Polar confirms payment to the server, and manual bank transfer that staff confirm in the admin hub.",
-      "Course bundles that unlock each included course.",
-      "Responsive layouts for phone and desktop.",
-    ],
-    architecture: {
-      intro: "A Next.js frontend in front of a FastAPI backend that also serves the Steppeum Tour site and its staff hub.",
-      layers: [
-        { name: "Frontend", items: ["Next.js · EN / MN", "Course and lesson pages", "Checkout and learner area"] },
-        { name: "Proxy", items: ["/api/* proxied to the backend", "First-party session cookies"] },
-        { name: "Backend", items: ["FastAPI", "Accounts, enrolments, orders", "Payment options per course"] },
-        { name: "Payments", items: ["Polar card checkout + server confirmation", "Bank transfer + staff confirmation"] },
-      ],
-    },
-    challenges: [
-      {
-        title: "Payments from Mongolia",
-        text: "Several common payment providers don't support merchants in Mongolia, so checkout supports card payment through Polar plus a manual bank-transfer path.",
-      },
-      {
-        title: "Nothing unlocks from the browser",
-        text: "The checkout page never charges money or unlocks a course on its own. Enrolment changes only after the server receives confirmation from the payment provider or from staff.",
-      },
-      {
-        title: "Two languages, two audiences",
-        text: "The same platform serves English speakers learning Mongolian and Mongolian speakers learning other languages, so navigation, pricing and course copy all have to read well in both.",
-      },
-    ],
-    decisions: [
-      {
-        title: "Share one backend with the travel site",
-        text: "Accounts, orders and staff tools live in one FastAPI service. That avoids running two admin systems, at the cost of tighter coupling between the two products.",
-      },
-      {
-        title: "Server-confirmed enrolment",
-        text: "Unlocking content only after server-side confirmation is slower than trusting the client, but it is the only safe way to handle payments.",
-      },
-    ],
-    progress: [
-      {
-        label: "Implemented",
-        tone: "done",
-        items: ["Course catalogue and lesson structure", "Accounts and learner area", "Checkout flow (card and bank transfer)", "EN / MN interface"],
-      },
-      {
-        label: "Not yet verified",
-        tone: "progress",
-        items: ["Card payments in production. I don't claim any completed transactions."],
-      },
-      {
-        label: "Planned",
-        tone: "planned",
-        items: ["More lesson content and audio across courses"],
-      },
-    ],
-    cover: desk("steppeum-home", "Steppeum Learn home page", "Home page: Mongolian language and culture courses, taught in English and Mongolian."),
-    shots: [
-      desk("steppeum-course", "Mongolian for Beginners A1 course page", "Course page with level, modules, lessons and price."),
-      desk("steppeum-languages", "Steppeum Learn languages page", "Beginner foreign-language courses for Mongolian speakers."),
-      desk("steppeum-pricing", "Steppeum Learn pricing page", "Pricing page."),
-      phone("steppeum-home-mobile", "Steppeum Learn on a phone", "Responsive layout at 390 px."),
-    ],
-  },
-
-  /* ---------------------------------------------------------------- */
-  {
     slug: "andura",
-    index: "04",
+    index: "05",
     name: "ANDURA",
     headline: "An e-commerce platform with supplier integration and an order engine",
     discipline: "software",
     kicker: "E-commerce platform · Development stage",
     summary:
       "ANDURA is an international e-commerce and dropshipping platform: an editorial storefront, an operations admin, a central pricing engine and an order-automation engine with pluggable supplier, sales-channel and payment connectors. It currently runs as a catalogue. Checkout is not open.",
+    brief: {
+      problem: "Prices and stock typed in by hand go stale, and retried orders can charge a customer or a supplier twice.",
+      solution: "A storefront and admin driven by supplier data, with a central pricing engine and an audited order state machine.",
+      business: "Public catalogue only. Checkout is closed, with no customers or sales to report.",
+    },
     status: { label: "Catalogue stage · no live sales", tone: "progress" },
     role: "Sole developer: architecture, database, integrations, storefront and admin",
     period: "2026 – Present",
@@ -438,96 +556,6 @@ export const projects: Project[] = [
 
   /* ---------------------------------------------------------------- */
   {
-    slug: "travelweb",
-    index: "05",
-    name: "TravelWeb",
-    headline: "A multilingual travel website for journeys across Mongolia",
-    discipline: "software",
-    kicker: "Travel website · Steppeum Tour",
-    summary:
-      "TravelWeb is the codebase behind Steppeum Tour, a travel website for Mongolia: destinations, tours, experiences, stays and transfers, a trip planner, and booking requests that staff confirm personally. Nothing is charged online.",
-    status: { label: "Live · booking requests only", tone: "live" },
-    role: "Developer: frontend, content architecture, backend integration",
-    period: "2026 – Present",
-    links: [
-      { href: "https://travelweb-neon.vercel.app", label: "travelweb-neon.vercel.app" },
-      { href: "https://github.com/PiggyDan/travelweb", label: "github.com/PiggyDan/travelweb" },
-    ],
-    stack: [
-      { group: "Frontend", items: ["Next.js (App Router)", "React", "TypeScript (strict)", "Tailwind CSS", "Framer Motion"] },
-      { group: "Maps & 3D", items: ["MapLibre GL", "React Three Fiber (hero scene)"] },
-      { group: "Backend", items: ["Python", "FastAPI", "Staff admin hub"] },
-      { group: "Platform", items: ["Vercel", "Six locales", "Multi-currency display"] },
-    ],
-    objective: [
-      "Present Mongolia's destinations and tours clearly to international travellers, and turn interest into booking requests that a small team can confirm personally.",
-    ],
-    implemented: [
-      "Destination, tour, experience, stay and transfer pages backed by a service layer, so mock data can be swapped for an API without touching components.",
-      "Booking-oriented workflows: tour search by destination, month and travellers; booking request forms; a trip planner whose requests are stored by the FastAPI backend.",
-      "Locale-prefixed routes in six languages, with typed dictionaries so a missing translation fails the build.",
-      "Display currencies converted from cached reference rates, clearly marked as approximate, with USD as a fallback.",
-      "A world explorer with place search and a multi-stop route planner on MapLibre, with API keys kept server-side and rate-limited.",
-      "SEO: canonical URLs, hreflang, Open Graph, JSON-LD structured data and a sitemap.",
-      "A staff area for trip requests and traveller chat, with role-based permissions and an audit log.",
-    ],
-    architecture: {
-      intro: "Pages call async services; components only receive props. The site proxies /api/* to the FastAPI backend.",
-      layers: [
-        { name: "Content", items: ["Destinations, tours, stays", "Service layer over local data"] },
-        { name: "Site", items: ["Next.js · 6 locales", "Booking request and trip planner forms", "Map explorer"] },
-        { name: "Backend", items: ["FastAPI", "Trip requests and chat", "Staff hub with roles and audit log"] },
-        { name: "External services", items: ["Map tiles and geocoding", "Reference exchange rates (cached)"] },
-      ],
-    },
-    challenges: [
-      {
-        title: "A heavy hero without a slow site",
-        text: "The landing scene uses 3D and motion, so it loads as a separate client-only chunk and the content stays server-rendered.",
-      },
-      {
-        title: "Translations that can't drift",
-        text: "Every language dictionary is typed against the English source, so a missing key is a build error rather than a blank label in production.",
-      },
-      {
-        title: "Third-party limits",
-        text: "Free map and geocoding services have fair-use limits, so results are cached at the CDN and in the browser, and each IP is rate-limited.",
-      },
-    ],
-    decisions: [
-      {
-        title: "Requests, not online payment",
-        text: "Every service is confirmed personally by staff and nothing is charged online. That fits how the tours are actually run and removes payment risk at this stage.",
-      },
-      {
-        title: "Service layer before a real API",
-        text: "Content comes from local data through async services, so moving to a database later changes one layer, not every page.",
-      },
-    ],
-    progress: [
-      {
-        label: "Implemented",
-        tone: "done",
-        items: ["Destination, tour and experience pages", "Booking request and trip planner flows", "Six-language routing", "Map explorer", "Staff area for requests"],
-      },
-      {
-        label: "Current stage",
-        tone: "live",
-        items: ["Public website; requests confirmed manually", "No online payments; no booking figures to report"],
-      },
-    ],
-    cover: desk("travelweb-home", "Steppeum Tour home page with a search form", "Home page with tour search by destination, month and travellers."),
-    shots: [
-      desk("travelweb-tour", "Gobi Desert Expedition tour page", "Tour page with itinerary and booking request."),
-      desk("travelweb-destination", "Gobi Desert destination page", "Destination page."),
-      desk("travelweb-book", "Booking request form", "Booking request form. Staff confirm every request personally."),
-      desk("travelweb-planner", "Trip planner page", "Trip planner."),
-      phone("travelweb-home-mobile", "Steppeum Tour on a phone", "Responsive layout at 390 px."),
-    ],
-  },
-
-  /* ---------------------------------------------------------------- */
-  {
     slug: "odoo-migration",
     index: "06",
     name: "Odoo 13 → 19 Migration",
@@ -536,6 +564,11 @@ export const projects: Project[] = [
     kicker: "ERP migration · In progress",
     summary:
       "The company group runs accounting, inventory, HR, payroll, transport and maintenance on a heavily customised Odoo 13. I'm moving it to Odoo 19 Community. The audit is finished; modules are being ported and tested on a separate test server, and Odoo 13 is still the production system.",
+    brief: {
+      problem: "The group's accounting, HR, payroll and transport run on a heavily customised Odoo 13, which is long out of support.",
+      solution: "Audit every module, port only what is used, and prove it on separate Ubuntu and PostgreSQL test servers first.",
+      business: "Internal project in progress. Odoo 13 is still production, and there has been no cutover.",
+    },
     status: { label: "In progress · no production cutover", tone: "progress" },
     role: "Migration lead (System Engineer & IT Manager)",
     period: "Apr 2026 – Present",
@@ -615,6 +648,11 @@ export const projects: Project[] = [
     kicker: "Open source · DevOps",
     summary:
       "InfraScope checks HTTP(S) endpoints on a schedule, stores every measurement in PostgreSQL, and opens and resolves incidents automatically. It ships as a Docker Compose stack with a FastAPI backend, a React dashboard and CI that tests the whole stack end to end.",
+    brief: {
+      problem: "Small IT teams often learn that a service is down when users call.",
+      solution: "A self-hosted monitor that records response times, opens and resolves incidents by itself, and raises tickets in ITCore.",
+      business: "Open source on GitHub. Not a commercial product, and no adoption figures are claimed.",
+    },
     status: { label: "Public on GitHub", tone: "live" },
     role: "Sole author: design, code, tests, CI, documentation",
     period: "Oct 2026 – Present",

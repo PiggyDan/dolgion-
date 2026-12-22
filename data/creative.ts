@@ -93,7 +93,7 @@ export const musicPhotos = [
     src: "/images/beyond/dolgion-guitar.webp",
     width: 1536,
     height: 1024,
-    alt: "Dolgion sitting cross-legged, playing a sunburst acoustic guitar",
+    alt: "Daniel Knight sitting cross-legged, playing a sunburst acoustic guitar",
   },
 ];
 

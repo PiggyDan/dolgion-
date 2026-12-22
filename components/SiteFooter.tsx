@@ -8,6 +8,7 @@ export default function SiteFooter() {
         <div className="footer-top">
           <div className="footer-id">
             <p className="footer-name">{profile.name}</p>
+            <p className="footer-official">{profile.officialName}</p>
             <p className="muted">{profile.title}</p>
             <p className="muted">
               {profile.location} · {profile.availability}
@@ -17,9 +18,6 @@ export default function SiteFooter() {
           <nav aria-label="Footer" className="footer-col">
             <p className="eyebrow">Site</p>
             <ul>
-              <li>
-                <Link href="/">Home</Link>
-              </li>
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href}>{item.label}</Link>
@@ -48,7 +46,7 @@ export default function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href={profile.cv.href} download>
+                <a href={profile.cv.href} download={profile.cv.file}>
                   Resume (PDF)
                 </a>
               </li>

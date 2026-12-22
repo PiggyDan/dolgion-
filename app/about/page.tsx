@@ -7,15 +7,16 @@ import { breadcrumbs, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "About",
   description:
-    "About Dolgion, an IT Systems Engineer and Software Developer in Ulaanbaatar, Mongolia: background, technical philosophy and what I'm looking for next.",
+    "About Daniel Knight (Dolgion Oldokh), an IT Infrastructure Engineer and Software Developer in Ulaanbaatar, Mongolia: background, approach and what I'm looking for next.",
   path: "/about",
 });
 
 const facts = [
+  { label: "Name", value: `${profile.name} (professional name) · ${profile.officialName} (official Mongolian name)` },
   { label: "Based in", value: profile.location },
   { label: "Current role", value: "System Engineer & IT Manager, Govikhangai Khudulmur LLC" },
   { label: "Languages", value: profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(" · ") },
-  { label: "Education", value: `${education.field} studies, ${education.school}. 3+ years; degree not completed.` },
+  { label: "Education", value: `${education.degree}, ${education.field}, ${education.school}` },
   { label: "Looking for", value: "Systems, infrastructure, IT support engineering or software roles with an international team" },
   { label: "Availability", value: profile.availabilityLong },
 ];
@@ -28,7 +29,7 @@ export default function AboutPage() {
           "@context": "https://schema.org",
           "@type": "ProfilePage",
           url: `${profile.site}/about`,
-          mainEntity: { "@type": "Person", name: profile.name, jobTitle: profile.title },
+          mainEntity: { "@type": "Person", name: profile.name, alternateName: profile.officialName, jobTitle: profile.titles },
         }}
       />
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "About" }])} />
@@ -37,7 +38,8 @@ export default function AboutPage() {
       <section className="shell about" aria-label="Background">
         <div className="about-text">
           <p className="lead-lg">
-            I&apos;m Dolgion, an IT systems engineer and software developer based in Ulaanbaatar, Mongolia.
+            I&apos;m Daniel Knight, an IT infrastructure engineer and software developer based in Ulaanbaatar, Mongolia. My official Mongolian name
+            is Dolgion Oldokh.
           </p>
           <p>
             I started in IT support at a mining exploration company. On a remote site there was often nobody to escalate to: if something

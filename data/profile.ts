@@ -2,9 +2,11 @@
 // no invented metrics, dates, degrees, certifications or endorsements.
 
 export const profile = {
-  name: "Dolgion",
-  shortName: "Dolgion",
-  title: "IT Systems Engineer & Software Developer",
+  // Two genuine names: the English professional name and the official Mongolian one. Show both.
+  name: "Daniel Knight",
+  officialName: "Dolgion Oldokh",
+  title: "IT Infrastructure Engineer | Software Developer",
+  titles: ["IT Infrastructure Engineer", "Software Developer"],
   statement: "Building systems. Solving problems. Delivering technology.",
   description:
     "I design, build, manage, and maintain technology solutions — from enterprise IT infrastructure and systems administration to full-stack applications and SaaS platforms.",
@@ -20,7 +22,7 @@ export const profile = {
     { name: "Mongolian", level: "Native" },
     { name: "English", level: "Professional working proficiency" },
   ],
-  cv: { href: "/Dolgion_CV.pdf", file: "Dolgion_CV.pdf" },
+  cv: { href: "/Dolgion_CV.pdf", file: "Daniel_Knight_Dolgion_Oldokh_CV.pdf" },
 };
 
 export const nav = [
@@ -47,6 +49,8 @@ export type Role = {
   summary: string;
   bullets: string[];
   tags: string[];
+  /** The same responsibilities grouped by area, for the web pages (the CV prints `bullets`). */
+  scope?: { area: string; work: string; tools: string[] }[];
 };
 
 export const experience: Role[] = [
@@ -68,6 +72,38 @@ export const experience: Role[] = [
       "Manage IT equipment and endpoints, and coordinate day-to-day technology operations with staff across the companies.",
     ],
     tags: ["Windows Server", "Active Directory", "Ubuntu", "VMware ESXi", "Check Point", "VPN", "CCTV / NVR", "Odoo"],
+    scope: [
+      {
+        area: "Servers & virtualisation",
+        work: "Maintain Dell PowerEdge hosts and the Windows Server and Ubuntu machines on them: disk replacement, operating system reinstalls and host health checks.",
+        tools: ["VMware ESXi", "Dell PowerEdge", "Windows Server", "Ubuntu"],
+      },
+      {
+        area: "Network & security edge",
+        work: "Work with the Check Point firewall, NAT, routing and Remote Access VPN. Troubleshoot connectivity across offices and for remote users.",
+        tools: ["Check Point", "Remote Access VPN", "NAT & routing", "Grandstream GWN.Cloud"],
+      },
+      {
+        area: "Users & endpoints",
+        work: "Administer Windows 10/11 computers, accounts and access for staff, plus printers, Wi-Fi and IP telephony.",
+        tools: ["Active Directory", "Windows 10 / 11", "Microsoft 365"],
+      },
+      {
+        area: "CCTV & access systems",
+        work: "Look after cameras and NVR recorders across sites, including recording, storage and remote viewing.",
+        tools: ["CCTV", "NVR", "Access systems"],
+      },
+      {
+        area: "Business applications",
+        work: "Support the Odoo ERP and lead its in-progress migration from Odoo 13 to 19 Community on separate test servers. Production is untouched.",
+        tools: ["Odoo", "PostgreSQL", "Python"],
+      },
+      {
+        area: "IT management",
+        work: "Manage equipment, set priorities by business impact and coordinate day-to-day technology operations with staff in each company.",
+        tools: ["Multi-company operations", "ITCore helpdesk"],
+      },
+    ],
   },
   {
     role: "IT Specialist",
@@ -127,7 +163,7 @@ export const otherExperience = [
 export const education = {
   school: "Mongolian International University",
   field: "Computer Science",
-  detail: "More than three years of university study in Computer Science. Degree not completed.",
+  degree: "Bachelor's degree",
 };
 
 /* ------------------------------------------------------------------ */

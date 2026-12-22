@@ -1,6 +1,6 @@
-# Dolgion: Portfolio
+# Daniel Knight (Dolgion Oldokh): Portfolio
 
-Next.js 15 (App Router) portfolio for an IT Systems Engineer & Software Developer. Every page is statically
+Next.js 15 (App Router) portfolio for an IT Infrastructure Engineer and Software Developer. Every page is statically
 prerendered; there is no database, API route or secret. Deployed on Netlify with `@netlify/plugin-nextjs`.
 
 ## Run locally
@@ -49,8 +49,8 @@ How it stays fast and accessible:
 - `components/three/quality.ts` picks a tier: **high** (shadows, DPR up to 2), **low** for phones and weak devices
   (no shadow maps, fewer segments, DPR ≤ 1.5), **none** without WebGL or with Save-Data (poster image only).
   `AdaptiveDpr` lowers resolution if frames run slow. Force a tier with `?tier=high|low|none`.
-- Phones get a different layout, not a shrunk one: the 3D sits in a band above the hero, and the later chapters
-  show rendered stills of the same scene.
+- Below 900 px the home page uses rendered stills of the scene and never downloads three.js. Building the scene blocked
+  a mid-range phone for about two seconds.
 - `prefers-reduced-motion`: no scroll-driven camera, no idle animation, no reveals; the scene renders once.
 - The canvases are decorative (`aria-hidden`); every fact is in the HTML text.
 - If the motion script never starts, a timer in `app/layout.tsx` un-hides all content after 4 s.
@@ -64,6 +64,14 @@ npm run posters              # terminal 2, then restart npm start
 ```
 
 `public/images/scene/tex-*.jpg` are 1024×640 crops of the real screenshots, used as textures on the software panes.
+
+## Identity and claims
+
+- Two genuine names, both always shown: **Daniel Knight** (English professional name) and **Dolgion Oldokh** (official
+  Mongolian name). They come from `name` and `officialName` in `data/profile.ts`.
+- Each project has a `brief` (problem, solution, business status). Keep the business status honest: no customers,
+  sales or usage figures that don't exist.
+- The current role's `scope` feeds the home and experience pages; its `bullets` feed the CV.
 
 ## Beyond Technology (/talent)
 
@@ -108,6 +116,8 @@ Commit the regenerated PDF after any change to `data/profile.ts` or `app/resume/
 ```bash
 npm start                          # terminal 1
 npm run qa -- ./qa-screens         # terminal 2
+WIDTHS=1440,390 SCENES=0 npm run qa -- ./qa-a   # or split it: pages at some widths
+WIDTHS=none npm run qa -- ./qa-b                 # and the 3D checks
 ```
 
 Checks 15 routes at 1440/1280/1024/768/390/360 px: HTTP status, horizontal overflow, broken images, one `h1` per

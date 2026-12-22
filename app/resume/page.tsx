@@ -7,7 +7,7 @@ import { breadcrumbs, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Resume",
   description:
-    "Resume of Dolgion, IT Systems Engineer & Software Developer: experience, technical skills, selected projects and education. Download as an ATS-friendly PDF.",
+    "Resume of Daniel Knight (Dolgion Oldokh), IT Infrastructure Engineer and Software Developer: experience, skills, projects and education. Download as a PDF.",
   path: "/resume",
 });
 
@@ -16,8 +16,8 @@ export const metadata = pageMeta({
 const selected = [
   { slug: "itcore", url: "itcore.dev" },
   { slug: "steppeum-learn", url: "learn.steppeum.com" },
+  { slug: "travelweb", url: "steppeum.com" },
   { slug: "andura", url: "andura-five.vercel.app" },
-  { slug: "travelweb", url: "github.com/PiggyDan/travelweb" },
   { slug: "odoo-migration", url: "" },
   { slug: "infrascope", url: "github.com/PiggyDan/infrascope" },
 ].map((s) => ({ ...s, project: getProject(s.slug)! }));
@@ -26,7 +26,7 @@ const oneLine: Record<string, string> = {
   itcore:
     "Multi-tenant IT helpdesk and Windows device-inventory SaaS: ticketing, device enrolment and health reporting, support chat, three languages. React, Cloudflare Workers, PostgreSQL. Live; used in an internal multi-company pilot.",
   "steppeum-learn":
-    "Bilingual language-learning platform with course and lesson structure, learner accounts and a checkout flow (card via Polar, bank transfer). Next.js, TypeScript, FastAPI.",
+    "Learning and tourism platform. The learning side has English and Mongolian interfaces, course and lesson structure, learner accounts and a checkout flow (card via Polar, bank transfer). Next.js, TypeScript, FastAPI.",
   andura:
     "E-commerce platform with CJdropshipping supplier API integration, product sync, pricing engine and an audited order state machine. Next.js, Prisma, PostgreSQL. Catalogue stage; checkout not open.",
   travelweb:
@@ -56,6 +56,7 @@ export default function ResumePage() {
         <article className="cv" aria-label={`Resume of ${profile.name}`}>
           <header className="cv-head">
             <h2 className="cv-name">{profile.name}</h2>
+            <p className="cv-official">{profile.officialName}</p>
             <p className="cv-title">{profile.title}</p>
             <p className="cv-contact">
               <span>{profile.location}</span>
@@ -77,7 +78,7 @@ export default function ResumePage() {
           <section>
             <h3 className="cv-h">Summary</h3>
             <p>
-              IT Systems Engineer and Software Developer with hands-on experience across enterprise IT operations and full-stack
+              IT Infrastructure Engineer and Software Developer with hands-on experience across enterprise IT operations and full-stack
               development. Currently supporting IT operations for a group of about 11 related companies: Windows and Linux systems,
               VMware ESXi, networking, Check Point firewall and VPN, CCTV and business applications. Independently built and operate ITCore,
               an IT helpdesk and device-inventory SaaS, plus learning, travel and e-commerce platforms using Next.js, TypeScript, PostgreSQL
@@ -141,10 +142,10 @@ export default function ResumePage() {
             <h3 className="cv-h">Education</h3>
             <p className="cv-job-head">
               <strong>
-                {education.school}: {education.field}
+                {education.degree}, {education.field}
               </strong>
             </p>
-            <p>{education.detail}</p>
+            <p>{education.school}</p>
           </section>
 
           <section>
