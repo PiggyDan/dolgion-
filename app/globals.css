@@ -589,6 +589,17 @@ main:focus {
 .hero-copy {
   max-width: 640px;
 }
+.portrait {
+  width: clamp(112px, 10vw, 144px);
+  height: auto;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background: #23262d;
+}
+.portrait-lg {
+  width: 240px;
+  border-radius: var(--radius);
+}
 .hero-name {
   display: block;
   font-size: clamp(3rem, 5.4vw, 4.75rem);
@@ -1946,11 +1957,6 @@ main:focus {
 }
 .about-text .btn-row {
   margin-top: 36px;
-}
-.avatar {
-  border-radius: 50%;
-  margin-bottom: 28px;
-  filter: grayscale(0.15);
 }
 .facts > div {
   padding: 14px 0;

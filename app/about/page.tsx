@@ -68,7 +68,7 @@ export default function AboutPage() {
         </div>
 
         <aside className="about-side" aria-label="Quick facts">
-          <Image src="/dolgion-avatar.webp" alt={`Portrait of ${profile.name}`} width={96} height={96} className="avatar" />
+          <Image src="/images/dolgion-portrait.webp" alt={`Portrait of ${profile.name}`} width={640} height={640} sizes="240px" className="portrait portrait-lg" />
           <dl className="facts">
             {facts.map((f) => (
               <div key={f.label}>
