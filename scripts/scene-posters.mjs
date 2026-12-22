@@ -17,14 +17,12 @@ const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../publi
 // Show only the scene being captured.
 const ISOLATE = `
   body * { visibility: hidden !important; }
-  .scene-slot, .scene-slot *, .home-stage, .home-stage * { visibility: visible !important; }
-  .scene-slot::after, .home-stage::after { display: none !important; }
+  .scene-slot, .scene-slot * { visibility: visible !important; }
+  .scene-slot::after { display: none !important; }
   .scene-poster { display: none !important; }
 `;
 
 const jobs = [
-  { file: "poster-home-wide.jpg", url: "/", selector: ".home-stage", viewport: { width: 1440, height: 900 }, full: true },
-  { file: "poster-home.jpg", url: "/", selector: ".home-stage", viewport: { width: 860, height: 1000 } },
   { file: "poster-topology.jpg", url: "/infrastructure", selector: ".scene-slot" },
   { file: "poster-layers.jpg", url: "/software", selector: ".scene-slot" },
   { file: "poster-itcore.jpg", url: "/projects/itcore", selector: ".scene-slot" },
@@ -34,6 +32,7 @@ const jobs = [
   // Beyond Technology
   { file: "poster-exhibit.jpg", url: "/talent", selector: '.scene-slot[data-scene="exhibit"]' },
   { file: "poster-studio.jpg", url: "/talent", selector: '.scene-slot[data-scene="studio"]' },
+  { file: "poster-cinema.jpg", url: "/talent", selector: '.scene-slot[data-scene="cinema"]' },
   { file: "poster-globe.jpg", url: "/talent", selector: '.scene-slot[data-scene="globe"]' },
   { file: "poster-drone.jpg", url: "/talent", selector: '.scene-slot[data-scene="drone"]' },
 ];

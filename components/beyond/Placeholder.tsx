@@ -26,7 +26,7 @@ export default function Placeholder({
 /** Credit line for licensed stand-in media. Always visible: samples are never passed off as Dolgion's work. */
 export function SampleCredit({ sample, className = "" }: { sample: { by: string; license: string; source: string }; className?: string }) {
   return (
-    <span className={`sample-credit mono ${className}`}>
+    <span className={`sample-credit ${className}`}>
       <span className="ph-tag">Sample</span>{" "}
       <a href={sample.source} target="_blank" rel="noopener noreferrer">
         {sample.by}, {sample.license}
@@ -38,5 +38,5 @@ export function SampleCredit({ sample, className = "" }: { sample: { by: string;
 
 /** Section note shown when any media in it is a sample. */
 export function SampleNote({ children }: { children: React.ReactNode }) {
-  return <p className="sample-note mono">{children}</p>;
+  return <p className="sample-note">{children}</p>;
 }

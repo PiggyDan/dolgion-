@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { RotateCcw, RotateCw, Undo2 } from "lucide-react";
-import { droneNote, droneWork } from "@/data/creative";
+import { droneWork } from "@/data/creative";
 import CreativeSlot, { useControl } from "./CreativeSlot";
 import Placeholder, { SampleCredit, SampleNote } from "./Placeholder";
 
@@ -27,13 +27,10 @@ export default function DroneBay() {
 
   return (
     <div className="bx-drone">
-      <div className="bx-split">
-        <div className="bx-panel" data-reveal>
-          <p className="bx-panel-label mono" id="drone-label">
-            The aircraft
-          </p>
-          <p className="bx-caption">{droneNote}</p>
-          <div className="bx-choices" role="group" aria-labelledby="drone-label">
+      <div className="bx-unit" data-reveal>
+        <CreativeSlot scene="drone" className="bx-stage" draggable control={control} />
+        <div className="bx-panel">
+          <div className="bx-choices" role="group" aria-label="Drone controls">
             <button type="button" className="bx-choice" onClick={() => turn(-0.5)} aria-label="Turn the drone left">
               <RotateCcw size={15} aria-hidden="true" /> Left
             </button>
@@ -47,9 +44,8 @@ export default function DroneBay() {
               <Undo2 size={15} aria-hidden="true" /> Reset
             </button>
           </div>
-          <p className="bx-hint mono">Drag the model to look around it. Illustrative model, not a specific aircraft.</p>
+          <p className="bx-caption">Drag to look around. Illustrative model, not a specific aircraft.</p>
         </div>
-        <CreativeSlot scene="drone" className="bx-stage" draggable control={control} />
       </div>
 
       {droneWork.some((d) => d.sample) && (

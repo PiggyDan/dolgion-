@@ -4,7 +4,6 @@
 // Hover or focus a discipline to light its plinth; choose one (in the list or in 3D) to go there.
 
 import { useState } from "react";
-import { ArrowDown } from "lucide-react";
 import { disciplines } from "@/data/creative";
 import CreativeSlot from "./CreativeSlot";
 
@@ -23,16 +22,17 @@ export default function Exhibition() {
   const [active, setActive] = useState<string | null>(null);
   return (
     <section className="bx-hero" aria-labelledby="beyond-title">
-      <CreativeSlot scene="exhibit" className="bx-hero-stage" selected={active} onSelect={go} onHover={setActive} />
       <div className="shell bx-hero-copy">
-        <p className="eyebrow bx-rise">Beyond Technology</p>
         <h1 id="beyond-title" className="bx-title bx-rise">
           Beyond Technology
         </h1>
-        <p className="bx-sub bx-rise">A life shaped by creativity, exploration, and curiosity.</p>
-        <p className="bx-intro bx-rise">
-          Outside infrastructure and code, I play music, take photographs, film and edit, travel, and fly a drone. Five rooms, one person.
-        </p>
+        <div className="bx-rise">
+          <p className="bx-sub">A life shaped by creativity, exploration, and curiosity.</p>
+          <p className="bx-intro">Outside infrastructure and code, I play music, take photographs, film and edit, travel, and fly a drone.</p>
+        </div>
+      </div>
+      <div className="shell">
+        <CreativeSlot scene="exhibit" className="bx-hero-stage" selected={active} onSelect={go} onHover={setActive} />
       </div>
       <nav className="shell bx-index" aria-label="Creative disciplines">
         <ol>
@@ -50,10 +50,8 @@ export default function Exhibition() {
                   go(d.key);
                 }}
               >
-                <span className="mono bx-index-n">{d.index}</span>
                 <span className="bx-index-t">{d.title}</span>
                 <span className="bx-index-l">{d.line}</span>
-                <ArrowDown size={14} aria-hidden="true" className="bx-index-a" />
               </a>
             </li>
           ))}

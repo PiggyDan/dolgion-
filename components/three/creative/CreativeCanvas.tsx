@@ -12,7 +12,7 @@ import { Bow, Guitar, Harmonica, Piano, Violin } from "./Instruments";
 import { CinemaCamera, Drone, Globe, StillsCamera, type GlobeMarker } from "./Objects";
 import { useCreativeMaterials, WARM, type CreativeMaterials } from "./materials";
 
-export type CreativeScene = "exhibit" | "studio" | "globe" | "drone";
+export type CreativeScene = "exhibit" | "studio" | "cinema" | "globe" | "drone";
 
 export type CreativeControl = {
   /** accumulated drag rotation, radians */
@@ -191,7 +191,7 @@ function Exhibit({ tier, still, selected, onSelect, onHover }: Pick<CreativeCanv
           const col = front ? i / 2 - 1 : (i - 1) / 2 - 0.5;
           return [col * 1.02, 0, front ? 0.72 : -0.72] as THREE.Vector3Tuple;
         }
-        return [(i - 2) * 1.16, 0, -Math.abs(i - 2) * 0.38] as THREE.Vector3Tuple;
+        return [(i - 2) * 1.16, 0, 0] as THREE.Vector3Tuple;
       }),
     [narrow],
   );
@@ -209,14 +209,15 @@ function Exhibit({ tier, still, selected, onSelect, onHover }: Pick<CreativeCanv
     });
   });
 
-  const camPos: THREE.Vector3Tuple = narrow ? [0, 2.1, 4.4 / Math.max(0.5, aspect)] : [0, 2.05, 5.9];
-  const look: THREE.Vector3Tuple = narrow ? [0, 0.85, 0] : [0, 1.22, -0.25];
+  // wide: 5.8 units across, so each plinth stands over its column in the index below
+  const camPos = useMemo<THREE.Vector3Tuple>(() => (narrow ? [0, 2.1, 5.2 / Math.max(0.5, aspect)] : [0, 1.5, 5.8 / aspect / 0.6306]), [narrow, aspect]);
+  const look = useMemo<THREE.Vector3Tuple>(() => (narrow ? [0, 0.85, 0] : [0, 0.68, 0]), [narrow]);
 
   return (
     <>
       <Lights shadows={shadows} />
       <FollowSpot at={spotAt} intensity={idx >= 0 ? 26 : 10} shadows={false} />
-      <Floor shadows={shadows} grid={false} blob={0} />
+      <Floor shadows={shadows} grid={false} matte blob={0} />
       <CameraRig pos={camPos} look={look} still={still} parallax={0.22} />
       {EXHIBIT_KEYS.map((k, i) => (
         <group key={k} position={layout[i]}>
@@ -270,11 +271,11 @@ function Studio({ tier, still, selected, onSelect }: Pick<CreativeCanvasProps, "
   const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
   // pull the camera back on tall screens so the room still fits
   const pos = useMemo<THREE.Vector3Tuple>(() => {
-    const k = aspect < 1.2 ? Math.min(1.45, 1.05 / Math.max(0.5, aspect)) : 1;
+    const k = aspect < 1.4 ? Math.min(1.8, (selected ? 1.05 : 1.4) / Math.max(0.5, aspect)) : aspect > 1.8 && !selected ? 0.82 : 1; // closer on wide stages
     const [x, y, z] = view.pos;
     const [lx, ly, lz] = view.look;
     return [lx + (x - lx) * k, ly + (y - ly) * k, lz + (z - lz) * k];
-  }, [view, aspect]);
+  }, [view, aspect, selected]);
 
   const pick = (id: string) => (e: { stopPropagation(): void }) => {
     e.stopPropagation();
@@ -289,7 +290,7 @@ function Studio({ tier, still, selected, onSelect }: Pick<CreativeCanvasProps, "
     <>
       <Lights shadows={shadows} />
       <FollowSpot at={view.spot} intensity={selected ? 30 : 14} shadows={false} />
-      <Floor shadows={shadows} grid={false} blob={shadows ? 0 : 4} />
+      <Floor shadows={shadows} grid={false} matte blob={shadows ? 0 : 4} />
       <CameraRig pos={pos} look={view.look} still={still} parallax={selected ? 0.08 : 0.2} />
       <group position={[0.1, 0, -0.85]} rotation-y={-0.55} onClick={pick("piano")} {...hover}>
         <Piano m={m} shadows={shadows} />
@@ -381,6 +382,34 @@ function GlobeScene({ still, selected, onSelect, markers = [], routes = [], cont
 }
 
 /* ------------------------------------------------------------------ */
+/* Cinema camera                                                       */
+/* ------------------------------------------------------------------ */
+
+const CINEMA_POS: THREE.Vector3Tuple = [0, 1.28, 2.5];
+const CINEMA_LOOK: THREE.Vector3Tuple = [0, 0.86, 0];
+
+function CinemaScene({ tier, still }: { tier: Exclude<Tier, "none">; still: boolean }) {
+  const m = useCreativeMaterials(tier);
+  const shadows = tier === "high";
+  const rig = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => {
+    if (rig.current && !still) rig.current.rotation.y = -0.75 + Math.sin(clock.elapsedTime * 0.25) * 0.4;
+  });
+  return (
+    <>
+      <Lights shadows={shadows} extent={2} />
+      <spotLight position={[0.8, 4.5, 1.6]} angle={0.4} penumbra={0.9} intensity={18} distance={9} decay={1.6} color="#fff3e2" />
+      <Floor shadows={shadows} grid={false} matte blob={shadows ? 0 : 1.6} />
+      <CameraRig pos={CINEMA_POS} look={CINEMA_LOOK} still={still} parallax={0.1} />
+      <Plinth m={m} size={[0.8, 0.5, 0.8]} shadows={shadows} />
+      <group ref={rig} position-y={0.84} rotation-y={-0.75} scale={4}>
+        <CinemaCamera m={m} shadows={shadows} />
+      </group>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Drone                                                               */
 /* ------------------------------------------------------------------ */
 
@@ -407,8 +436,8 @@ function DroneScene({ tier, still, control }: Pick<CreativeCanvasProps, "control
     <>
       <Lights shadows={shadows} extent={2} />
       <spotLight position={[0.8, 4.5, 1.6]} angle={0.4} penumbra={0.9} intensity={18} distance={9} decay={1.6} color="#fff3e2" />
-      <Floor shadows={shadows} grid={false} blob={shadows ? 0 : 1.6} />
-      <CameraRig pos={[0.4, 1.45, dist]} look={[0, 1.18, 0]} still={still} parallax={0.1} />
+      <Floor shadows={shadows} grid={false} matte blob={shadows ? 0 : 1.6} />
+      <CameraRig pos={[0.4, 1.4, dist]} look={[0, 1.06, 0]} still={still} parallax={0.1} />
       <group ref={rig} position-y={1}>
         <group scale={2.2}>
           <Drone m={m} shadows={shadows} spin={spin} />
@@ -467,6 +496,7 @@ export default function CreativeCanvas(props: CreativeCanvasProps) {
       <StudioEnvironment intensity={scene === "globe" ? 0.25 : 0.5} />
       {scene === "exhibit" && <Exhibit tier={tier} still={still} selected={props.selected} onSelect={props.onSelect} onHover={props.onHover} />}
       {scene === "studio" && <Studio tier={tier} still={still} selected={props.selected} onSelect={props.onSelect} />}
+      {scene === "cinema" && <CinemaScene tier={tier} still={still} />}
       {scene === "globe" && <GlobeScene still={still} selected={props.selected} onSelect={props.onSelect} markers={props.markers} routes={props.routes} control={control} />}
       {scene === "drone" && <DroneScene tier={tier} still={still} control={control} />}
       <AdaptiveDpr min={1} max={maxDpr} enabled={!poster && !still} />

@@ -157,6 +157,13 @@ export const projects: Project[] = [
     ],
     cover: desk("itcore-home", "The ITCore website home page with a product preview", "itcore.dev, the product website. The app preview on the page uses sample data."),
     shots: [
+      {
+        src: "/images/projects/itcore-app.jpg",
+        width: 2238,
+        height: 1054,
+        alt: "ITCore helpdesk screen with tickets, device health and a weekly chart",
+        caption: "The helpdesk screen as previewed on itcore.dev, with sample data.",
+      },
       desk("itcore-features", "ITCore features page", "Features page: helpdesk, device management, health monitoring and reporting."),
       desk("itcore-platform", "ITCore platform overview page", "Platform overview."),
       desk("itcore-security", "ITCore security page", "Security page describing company separation, access controls and the limits on remote actions."),

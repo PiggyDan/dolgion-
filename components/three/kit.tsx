@@ -142,7 +142,7 @@ function blobTexture(): THREE.CanvasTexture {
   return new THREE.CanvasTexture(c);
 }
 
-export function Floor({ shadows, grid = true, size = 60, blob = 0 }: { shadows: boolean; grid?: boolean; size?: number; blob?: number }) {
+export function Floor({ shadows, grid = true, matte = false, size = 60, blob = 0 }: { shadows: boolean; /** no specular: keeps rim lights from glaring off the floor */ matte?: boolean; grid?: boolean; size?: number; blob?: number }) {
   const gridHelper = useMemo(() => {
     if (!grid) return null;
     const g = new THREE.GridHelper(40, 40, "#3a4a66", "#1d2330");
@@ -169,7 +169,7 @@ export function Floor({ shadows, grid = true, size = 60, blob = 0 }: { shadows: 
     <group>
       <mesh rotation-x={-Math.PI / 2} receiveShadow={shadows}>
         <planeGeometry args={[size, size]} />
-        <meshStandardMaterial color="#0d0f13" metalness={0.55} roughness={0.55} />
+        {matte ? <meshLambertMaterial color="#1c1d21" /> : <meshStandardMaterial color="#0d0f13" metalness={0.55} roughness={0.55} />}
       </mesh>
       {gridHelper && <primitive object={gridHelper} />}
       {blobTex && (

@@ -18,15 +18,15 @@ export default function PhotoGallery() {
 
   return (
     <div className="bx-gallery">
-      {photos.some((p) => p.sample) && (
-        <SampleNote>Sample photographs (public domain / CC0, credited under each) stand in until my own are up. They are not my work.</SampleNote>
-      )}
-      <div className="bx-filter" role="group" aria-label="Filter photographs by category">
-        {(["All", ...used] as const).map((c) => (
-          <button key={c} type="button" className="bx-chip" aria-pressed={cat === c} onClick={() => setCat(c)}>
-            {c}
-          </button>
-        ))}
+      <div className="bx-gallery-head">
+        <div className="bx-filter bx-choices" role="group" aria-label="Filter photographs by category">
+          {(["All", ...used] as const).map((c) => (
+            <button key={c} type="button" className="bx-choice" aria-pressed={cat === c} onClick={() => setCat(c)}>
+              {c}
+            </button>
+          ))}
+        </div>
+        {photos.some((p) => p.sample) && <SampleNote>Sample photographs (public domain / CC0), not my work. My own will replace them.</SampleNote>}
       </div>
       <p className="sr-only" aria-live="polite">
         {list.length} {list.length === 1 ? "photograph" : "photographs"} shown
@@ -43,12 +43,12 @@ export default function PhotoGallery() {
               }}
               aria-label={`View ${p.placeholder ? "placeholder: " : p.sample ? "sample photo: " : ""}${p.title} full screen`}
             >
-              <Frame p={p} sizes="(min-width: 1000px) 60vw, 100vw" />
+              <Frame p={p} sizes="(min-width: 1000px) 50vw, 100vw" />
               <Maximize2 size={16} aria-hidden="true" className="bx-photo-zoom" />
             </button>
             <span className="bx-photo-meta">
               <span>{p.title}</span>
-              <span className="mono muted">{[p.category !== p.title && p.category, p.location, p.year].filter(Boolean).join(" · ")}</span>
+              <span className="muted">{[p.category !== p.title && p.category, p.location, p.year].filter(Boolean).join(" · ")}</span>
             </span>
             {p.sample && <SampleCredit sample={p.sample} />}
           </li>

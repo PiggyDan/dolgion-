@@ -1,36 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
-import HomeStage from "@/components/scene/HomeStage";
-import { ContactBand, LayerDiagram, ScopeGrid, StatusBadge, Tags, TextLink } from "@/components/ui";
+import { ContactBand, ScopeGrid, StatusBadge, Tags, TextLink } from "@/components/ui";
 import { worldInfrastructure, worldSoftware, type WorldItem } from "@/data/disciplines";
 import { experience, profile } from "@/data/profile";
-import { getProject, type Project } from "@/data/projects";
+import { getProject, projects, type Project } from "@/data/projects";
 
-// The home page is one continuous story over a single 3D scene (components/scene/HomeStage):
-// hero → experience → infrastructure → software → selected work.
-// Each [data-chapter] tells the scene which arrangement to move to.
+// Home: who I am and real work first, then experience, the two disciplines and the projects.
+// No 3D here on purpose: the hero shows the actual ITCore product screen.
 
 function WorldList({ items }: { items: WorldItem[] }) {
   return (
     <ul className="world-list">
       {items.map((it) => (
-        <li key={it.name} data-reveal>
+        <li key={it.name}>
           <span className="world-item">{it.name}</span>
           <span className="world-note">{it.note}</span>
         </li>
       ))}
     </ul>
-  );
-}
-
-function Still({ scene, caption }: { scene: "topology" | "layers"; caption: string }) {
-  return (
-    <figure className="world-still" aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/images/scene/poster-${scene}.jpg`} alt="" loading="lazy" decoding="async" width={1440} height={810} />
-      <figcaption className="sr-only">{caption}</figcaption>
-    </figure>
   );
 }
 
@@ -99,25 +87,17 @@ function Reel({ project, flip }: { project: Project; flip: boolean }) {
 export default function HomePage() {
   const reel = ["itcore", "steppeum-learn", "travelweb", "andura"].map((s) => getProject(s)!);
   const [current, ...previous] = experience;
-  const ops = getProject("enterprise-it-operations")!;
 
   return (
     <>
-      <HomeStage />
-
       {/* ------------------------------------------------------------ hero */}
-      <section className="hero chapter" data-chapter="0" aria-labelledby="hero-title">
+      <section className="hero" aria-labelledby="hero-title">
         <div className="shell hero-inner">
           <div className="hero-copy">
-            <div className="hero-id">
-              <div className="hero-portrait">
-                <Image src="/images/dolgion-portrait.webp" width={640} height={640} alt={`Portrait of ${profile.name}`} priority sizes="(max-width: 900px) 88px, 128px" />
-              </div>
-              <h1 id="hero-title" className="hero-heading">
-                <span className="hero-name">{profile.name}</span>
-                <span className="hero-official">{profile.officialName}</span>
-              </h1>
-            </div>
+            <h1 id="hero-title" className="hero-heading">
+              <span className="hero-name">{profile.name}</span>
+              <span className="hero-official">{profile.officialName}</span>
+            </h1>
             <p className="hero-role">
               {profile.titles.map((t) => (
                 <span key={t}>{t}</span>
@@ -155,10 +135,40 @@ export default function HomePage() {
               {profile.location}. Open to remote work, relocation and international contracts.
             </p>
           </div>
+          <figure className="hero-shot">
+            <Link href="/projects/itcore" aria-label="ITCore case study">
+              <Image
+                src="/images/projects/itcore-app.jpg"
+                width={2238}
+                height={1054}
+                alt="ITCore helpdesk screen with ticket counts, recent tickets, device health and tickets per day"
+                priority
+                sizes="(max-width: 1000px) 100vw, 760px"
+              />
+            </Link>
+            <figcaption>ITCore, the IT helpdesk SaaS I designed and built. Shown with sample data.</figcaption>
+          </figure>
         </div>
-        <span className="scroll-cue mono" aria-hidden="true">
-          Scroll
-        </span>
+        <div className="shell">
+          <dl className="glance">
+            <div>
+              <dt>Related companies supported</dt>
+              <dd>About 11</dd>
+            </div>
+            <div>
+              <dt>IT roles since 2022</dt>
+              <dd>{experience.length}</dd>
+            </div>
+            <div>
+              <dt>Documented case studies</dt>
+              <dd>{projects.length}</dd>
+            </div>
+            <div>
+              <dt>Working languages</dt>
+              <dd>{profile.languages.map((l) => l.name).join(", ")}</dd>
+            </div>
+          </dl>
+        </div>
       </section>
 
       {/* ------------------------------------------------------------ experience */}
@@ -196,66 +206,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ------------------------------------------------------------ world 01 */}
-      <section id="infrastructure-world" className="chapter world" data-chapter="1" aria-labelledby="w1-title">
-        <div className="shell world-grid">
-          <div className="world-copy">
-            <p className="world-kicker" data-reveal>
-              <span className="mono">IT infrastructure &amp; enterprise operations</span>
-            </p>
-            <h2 id="w1-title" className="world-title" data-reveal>
-              The systems a business runs on.
-            </h2>
-            <p className="world-lead" data-reveal>
-              This is my day job: servers and virtualisation, the network edge, endpoints, cameras and business applications, down to the
-              person whose laptop won&apos;t boot.
-            </p>
-            <Still scene="topology" caption="Rendered still of the infrastructure scene: an abstract network, not a real topology." />
-            <WorldList items={worldInfrastructure} />
-            <div className="world-diagram" data-reveal>
-              <LayerDiagram layers={ops.architecture.layers} note="Anonymised: the kinds of systems in my current role, not the real topology." label="Anonymised infrastructure layers" />
-            </div>
-            <div className="btn-row" data-reveal>
-              <TextLink href="/infrastructure">Infrastructure portfolio</TextLink>
-              <TextLink href="/projects/enterprise-it-operations">Enterprise IT operations case study</TextLink>
-            </div>
+      {/* ------------------------------------------------------------ disciplines */}
+      <section className="section" aria-labelledby="skills-title">
+        <div className="shell">
+          <div className="section-head">
+            <h2 id="skills-title">Two disciplines, one engineer</h2>
           </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ world 02 */}
-      <section id="software-world" className="chapter world" data-chapter="2" aria-labelledby="w2-title">
-        <div className="shell world-grid">
-          <div className="world-copy">
-            <p className="world-kicker" data-reveal>
-              <span className="mono">Software engineering</span>
-            </p>
-            <h2 id="w2-title" className="world-title" data-reveal>
-              Software built on that foundation.
-            </h2>
-            <p className="world-lead" data-reveal>
-              I build complete applications: data model, API, interface, deployment and upkeep. The panes in the scene carry real screenshots
-              of ITCore, Steppeum and ANDURA.
-            </p>
-            <Still scene="layers" caption="Rendered still of the software scene, with real screenshots of ITCore, Steppeum and ANDURA." />
-            <WorldList items={worldSoftware} />
-            <div className="btn-row" data-reveal>
+          <div className="worlds">
+            <div>
+              <h3 className="worlds-title">IT infrastructure &amp; enterprise operations</h3>
+              <p className="muted">My day job: the systems a business runs on, down to the person whose laptop won&apos;t boot.</p>
+              <WorldList items={worldInfrastructure} />
+              <TextLink href="/infrastructure">Infrastructure portfolio</TextLink>
+            </div>
+            <div>
+              <h3 className="worlds-title">Software engineering</h3>
+              <p className="muted">Complete applications: data model, API, interface, deployment and upkeep.</p>
+              <WorldList items={worldSoftware} />
               <TextLink href="/software">Software portfolio</TextLink>
-              <TextLink href={profile.github} external>
-                GitHub
-              </TextLink>
             </div>
           </div>
         </div>
       </section>
 
       {/* ------------------------------------------------------------ work */}
-      <section id="work" className="chapter chapter-work" data-chapter="3" aria-labelledby="work-title">
+      <section id="work" className="chapter-work" aria-labelledby="work-title">
         <div className="shell">
           <div className="work-head">
-            <p className="world-kicker" data-reveal>
-              <span className="mono">Selected work</span> Real products, described honestly
-            </p>
             <h2 id="work-title" className="world-title" data-reveal>
               What I&apos;ve built and run.
             </h2>
@@ -263,7 +240,7 @@ export default function HomePage() {
               Each project states the problem, the solution and where it really stands, including what hasn&apos;t happened yet.
             </p>
           </div>
-          <div className="reels" data-scene-dim>
+          <div className="reels">
             {reel.map((p, i) => (
               <Reel key={p.slug} project={p} flip={i % 2 === 1} />
             ))}

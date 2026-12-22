@@ -14,14 +14,12 @@ export default function MusicRoom() {
 
   return (
     <div className="bx-music">
-      <div className="bx-split">
-        <div className="bx-panel" data-reveal>
-          <p className="bx-panel-label mono" id="inst-label">
-            Instruments
-          </p>
-          <div className="bx-choices" role="group" aria-labelledby="inst-label">
+      <div className="bx-unit" data-reveal>
+        <CreativeSlot scene="studio" className="bx-stage" selected={sel} onSelect={(id) => setSel(id as InstrumentKey)} />
+        <div className="bx-panel">
+          <div className="bx-choices" role="group" aria-label="Instruments">
             <button type="button" className="bx-choice" aria-pressed={sel === null} onClick={() => setSel(null)}>
-              The room
+              Overview
             </button>
             {instruments.map((i) => (
               <button key={i.key} type="button" className="bx-choice" aria-pressed={sel === i.key} onClick={() => setSel(i.key)}>
@@ -35,18 +33,17 @@ export default function MusicRoom() {
                 <strong>{current.name}.</strong> {current.note}
               </>
             ) : (
-              "Choose an instrument to walk over to it, or select one in the room."
+              "Or select one in the scene."
             )}
           </p>
         </div>
-        <CreativeSlot scene="studio" className="bx-stage" selected={sel} onSelect={(id) => setSel(id as InstrumentKey)} />
       </div>
 
       <div className="bx-music-row">
         {photo && (
           <figure className="bx-music-photo" data-reveal>
             <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 1000px) 55vw, 100vw" />
-            <figcaption className="mono">With my guitar.</figcaption>
+            <figcaption>Playing the guitar.</figcaption>
           </figure>
         )}
         <div className="bx-recordings" data-reveal>
@@ -126,7 +123,7 @@ function Player({ tracks }: { tracks: Recording[] }) {
               <button type="button" className="bx-track" onClick={() => toggle(i)} aria-pressed={on}>
                 {on ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
                 <span className="bx-track-t">{t.title}</span>
-                <span className="mono muted">
+                <span className="muted small">
                   {instruments.find((x) => x.key === t.instrument)?.name}
                   {t.year ? ` · ${t.year}` : ""}
                   {t.duration ? ` · ${t.duration}` : ""}

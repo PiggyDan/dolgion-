@@ -26,7 +26,7 @@ npm start          # serve the build
 | SEO helpers, social cards | `lib/seo.ts`, `lib/og.tsx`, `app/sitemap.ts`, `app/robots.ts` |
 | Old `/work/*` URLs | redirects in `next.config.ts` |
 | 3D scenes | `components/three/*` (see below) |
-| 3D placement on pages | `components/scene/HomeStage.tsx`, `components/scene/SceneSlot.tsx` |
+| 3D placement on inner pages | `components/scene/SceneSlot.tsx` |
 | Scroll reveals and image transitions | `components/motion/ScrollFx.tsx` |
 
 ## 3D and motion
@@ -36,7 +36,7 @@ are no model or HDR downloads; reflections come from three's `RoomEnvironment`.
 
 | Scene | Where | File |
 | --- | --- | --- |
-| The Lattice: tower → network topology → software layers (real screenshots on the panes) → tower | home (scroll-driven), /infrastructure, /software, enterprise IT case study | `components/three/Lattice.tsx` |
+| The Lattice: tower → network topology → software layers (real screenshots on the panes) → tower | /infrastructure, /software, enterprise IT case study | `components/three/Lattice.tsx` |
 | Server rack | /projects/itcore | `components/three/Variants.tsx` (`Rack`) |
 | Arch colonnade with a stack of lessons | /projects/steppeum-learn | `Variants.tsx` (`Arches`) |
 | Turned-metal product on a plinth | /projects/andura | `Variants.tsx` (`Vessel`) |
@@ -44,13 +44,12 @@ are no model or HDR downloads; reflections come from three's `RoomEnvironment`.
 
 How it stays fast and accessible:
 
-- three.js is never in the initial bundle: `next/dynamic` with `ssr: false`, loaded on idle (home) or when a band nears
+- three.js is never in the initial bundle: `next/dynamic` with `ssr: false`, loaded when a band nears
   the viewport (inner pages). Render loops pause off-screen and in hidden tabs.
 - `components/three/quality.ts` picks a tier: **high** (shadows, DPR up to 2), **low** for phones and weak devices
   (no shadow maps, fewer segments, DPR ≤ 1.5), **none** without WebGL or with Save-Data (poster image only).
   `AdaptiveDpr` lowers resolution if frames run slow. Force a tier with `?tier=high|low|none`.
-- Below 900 px the home page uses rendered stills of the scene and never downloads three.js. Building the scene blocked
-  a mid-range phone for about two seconds.
+- The home page has no 3D. Its hero shows the real ITCore screen (`public/images/projects/itcore-app.jpg`, sample data).
 - `prefers-reduced-motion`: no scroll-driven camera, no idle animation, no reveals; the scene renders once.
 - The canvases are decorative (`aria-hidden`); every fact is in the HTML text.
 - If the motion script never starts, a timer in `app/layout.tsx` un-hides all content after 4 s.
@@ -82,7 +81,7 @@ change is in **`data/creative.ts`**; the page rebuilds itself from it.
 | --- | --- | --- |
 | A recording | `public/media/audio/` (MP3) | add to `recordings`; the player appears on its own and never autoplays |
 | A photo | `public/media/photos/` (JPG/WebP, ~2400px long edge) | replace a placeholder in `photos`: set `src`, real `width`/`height`, `alt`; delete `placeholder: true`. `camera`/`lens` show only if filled in |
-| A video | `public/media/video/` (H.264 MP4) or a YouTube id | edit `videos`: `src` or `youtube`, optional `poster`, `role`, `year` |
+| A video | `public/media/video/` (H.264 MP4) or a YouTube id | edit `videos`: `src` or `youtube`, optional `poster`, `role`, `year`; delete `placeholder: true`. Until then it is listed by name under "Coming soon" |
 | A place you visited | (nothing) | add to `destinations` with `lat`/`lng`, `kind: "visited"`; link `photoIds`/`videoIds`; add `routes` only for real trips |
 | Drone work | `public/media/drone/` | replace a placeholder in `droneWork` |
 
@@ -97,7 +96,7 @@ When no samples are left, delete `public/media/samples/`.
 3D: `components/three/creative/` (instruments, cameras, drone and globe are built in code, no
 model downloads); page components: `components/beyond/`. The globe's land mask
 (`public/images/beyond/earth-mask.png`, 4 KB) comes from Natural Earth (public domain) via
-`scripts/earth-mask.mjs`. Posters for devices without WebGL: `ONLY=exhibit,studio,globe,drone npm run posters`.
+`scripts/earth-mask.mjs`. Posters for devices without WebGL: `ONLY=exhibit,studio,cinema,globe,drone npm run posters`.
 
 ## Resume PDF
 
@@ -122,8 +121,8 @@ WIDTHS=none npm run qa -- ./qa-b                 # and the 3D checks
 
 Checks 15 routes at 1440/1280/1024/768/390/360 px: HTTP status, horizontal overflow, broken images, one `h1` per
 page, missing `alt`, console errors, mobile menu (open, Escape, close on navigation), skip link, every internal
-link, external link status, the PDF download, and content left hidden by a scroll reveal. 3D checks: the home
-canvas in cinematic mode (desktop) and hero-band mode (phone), reduced motion, the no-WebGL poster fallback, all five
+link, external link status, the PDF download, and content left hidden by a scroll reveal. Then: the home
+hero screenshot (desktop, phone, reduced motion), all five
 case-study scenes, and the navigation. WebGL runs through SwiftShader, so a full run takes 10+ minutes.
 
 ## Screenshots

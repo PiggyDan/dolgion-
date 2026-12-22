@@ -25,10 +25,10 @@ export default function TravelAtlas() {
   };
 
   return (
-    <div className="bx-split bx-split-flip">
+    <div className="bx-unit is-side" data-reveal>
       <CreativeSlot scene="globe" className="bx-stage bx-globe" draggable control={control} markers={markers} routes={routeCoords} selected={sel} onSelect={choose} />
-      <div className="bx-panel" data-reveal>
-        <p className="bx-panel-label mono" id="dest-label">
+      <div className="bx-panel">
+        <p className="bx-panel-label" id="dest-label">
           Places
         </p>
         <ul className="bx-dests" aria-labelledby="dest-label">
@@ -37,7 +37,7 @@ export default function TravelAtlas() {
               <button type="button" className="bx-dest" aria-pressed={sel === x.id} onClick={() => (sel === x.id ? setSel(null) : choose(x.id))}>
                 <span className={`bx-pin${x.kind === "home" ? " is-home" : ""}`} aria-hidden="true" />
                 <span>{x.name}</span>
-                <span className="mono muted small">{x.kind === "home" ? "Home base" : x.country}</span>
+                <span className="muted small">{x.kind === "home" ? "Home base" : x.country}</span>
               </button>
             </li>
           ))}
@@ -48,7 +48,7 @@ export default function TravelAtlas() {
               <p className="bx-dest-t">
                 {d.name}, {d.country}
               </p>
-              <p className="mono muted small">{[d.kind === "home" ? "Home base" : d.company, d.year].filter(Boolean).join(" · ")}</p>
+              <p className="muted small">{[d.kind === "home" ? "Home base" : d.company, d.year].filter(Boolean).join(" · ")}</p>
               {d.story && <p>{d.story}</p>}
               <Linked ids={d.photoIds} videoIds={d.videoIds} />
             </>
@@ -56,11 +56,11 @@ export default function TravelAtlas() {
             <p className="muted">
               {visited.length
                 ? "Select a place to read about it."
-                : "The places I have travelled to, on my own and with others, will be pinned here with photos, video and short stories. For now, only home is marked."}
+                : "The places I have visited will be added here. For now, only home is marked."}
             </p>
           )}
         </div>
-        <p className="bx-hint mono">Drag the globe to turn it.</p>
+        <p className="bx-hint">Drag the globe to turn it.</p>
       </div>
     </div>
   );

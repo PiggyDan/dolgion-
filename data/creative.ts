@@ -24,9 +24,9 @@ export type Discipline = {
 };
 
 export const disciplines: Discipline[] = [
-  { key: "music", index: "01", title: "Music", line: "Piano, guitar, harmonica, violin and more." },
+  { key: "music", index: "01", title: "Music", line: "Piano, guitar, violin, harmonica." },
   { key: "photography", index: "02", title: "Photography", line: "Landscapes, places and moments." },
-  { key: "film", index: "03", title: "Film", line: "Recording, editing and producing video." },
+  { key: "film", index: "03", title: "Film", line: "Recording, editing, producing." },
   { key: "travel", index: "04", title: "Travel", line: "On my own and with others." },
   { key: "drone", index: "05", title: "Drone", line: "Aerial photography and video." },
 ];
@@ -45,10 +45,10 @@ export type Instrument = {
 };
 
 export const instruments: Instrument[] = [
-  { key: "piano", name: "Piano", note: "Keys. Melody and harmony in one instrument." },
+  { key: "piano", name: "Piano", note: "Keyboard." },
   { key: "guitar", name: "Guitar", note: "Steel-string acoustic." },
-  { key: "violin", name: "Violin", note: "Four strings and a bow." },
-  { key: "harmonica", name: "Harmonica", note: "Free reeds. Fits in a pocket." },
+  { key: "violin", name: "Violin", note: "Bowed strings." },
+  { key: "harmonica", name: "Harmonica", note: "Free reed." },
 ];
 
 export type Recording = {

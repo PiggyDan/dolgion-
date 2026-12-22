@@ -7,7 +7,7 @@ import MusicRoom from "@/components/beyond/MusicRoom";
 import PhotoGallery from "@/components/beyond/PhotoGallery";
 import TravelAtlas from "@/components/beyond/TravelAtlas";
 import { TextLink } from "@/components/ui";
-import { disciplines, type DisciplineKey } from "@/data/creative";
+import { disciplines, droneNote, type DisciplineKey } from "@/data/creative";
 import { breadcrumbs, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -18,11 +18,11 @@ export const metadata = pageMeta({
 });
 
 const LEADS: Record<DisciplineKey, string> = {
-  music: "Piano, guitar, harmonica and violin, plus whatever else is in reach. Step into the room and choose an instrument.",
-  photography: "Landscapes, nature, streets, people, buildings and the places in between. Open any frame to view it full screen.",
-  film: "I record, edit and produce video: from planning a shot to the final cut.",
-  travel: "I travel on my own and with others. Places I have been, pinned on the globe with what I brought back.",
-  drone: "Aerial photography and video: the same places, seen from above.",
+  music: "Piano, guitar, violin and harmonica. Select an instrument to look closer.",
+  photography: "Landscapes, nature, streets, people and architecture.",
+  film: "I record, edit and produce video, from planning a shot to the final cut.",
+  travel: "I travel on my own and with others.",
+  drone: droneNote,
 };
 
 function Chapter({ k, children }: { k: DisciplineKey; children: ReactNode }) {
@@ -30,9 +30,6 @@ function Chapter({ k, children }: { k: DisciplineKey; children: ReactNode }) {
   return (
     <section id={k} className="bx-chapter" aria-labelledby={`${k}-title`}>
       <header className="shell bx-chapter-head">
-        <p className="bx-chapter-n mono" data-reveal>
-          {d.index} / 05
-        </p>
         <h2 id={`${k}-title`} className="bx-chapter-t" data-reveal>
           {d.title}
         </h2>
@@ -67,11 +64,8 @@ export default function BeyondPage() {
       </Chapter>
       <section className="shell bx-outro" aria-labelledby="bx-outro-title">
         <h2 id="bx-outro-title" data-reveal>
-          Back to the work
+          My professional work
         </h2>
-        <p className="muted" data-reveal>
-          The same curiosity goes into the systems I run and the software I build.
-        </p>
         <div className="btn-row" data-reveal>
           <TextLink href="/projects">Projects</TextLink>
           <TextLink href="/infrastructure">Infrastructure</TextLink>

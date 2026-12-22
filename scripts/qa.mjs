@@ -117,43 +117,14 @@ async function scene(label, url, opts, fn) {
 const desk = { viewport: { width: 1440, height: 900 } };
 const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
 
-await scene("home desktop", "/", desk, async (page) => {
-  await page.locator(".home-stage[data-ready]").waitFor({ timeout: 30000 });
-  if ((await page.locator(".home-stage canvas").count()) !== 1) throw new Error("no canvas");
-  const cls = await page.evaluate(() => document.documentElement.className);
-  if (!cls.includes("scene-cinematic")) throw new Error("not in cinematic mode at 1440px");
-  if (await page.locator(".world-still").first().isVisible()) throw new Error("static stills shown in cinematic mode");
-  for (let i = 0; i < 40; i++) { await page.mouse.wheel(0, 250); await page.waitForTimeout(40); }
-  await page.waitForTimeout(1200);
-  await page.screenshot({ path: path.join(outDir, "3d-home-scrolled@1440.png") });
-  notes.push("home desktop: canvas ready, cinematic mode, scroll story ran");
-});
-await scene("home phone", "/", phone, async (page) => {
-  await page.waitForTimeout(3000);
-  if (await page.locator("canvas").count()) throw new Error("canvas on a phone: the hero should use the poster");
-  if (!(await page.locator(".home-stage img.scene-poster").evaluate((i) => i.complete && i.naturalWidth > 0))) throw new Error("poster not shown");
-  const cls = await page.evaluate(() => document.documentElement.className);
-  if (cls.includes("scene-cinematic")) throw new Error("cinematic mode on a phone");
-  const pos = await page.locator(".home-stage").evaluate((el) => getComputedStyle(el).position);
-  if (pos !== "absolute") throw new Error(`stage position ${pos}, expected a hero band`);
-  if (!(await page.locator(".world-still").first().isVisible())) throw new Error("stills hidden on phone");
-  notes.push("home phone: poster in the hero band, stills for the later chapters, no three.js");
-});
-await scene("reduced motion", "/", { ...desk, reducedMotion: "reduce" }, async (page) => {
-  await page.locator(".home-stage[data-ready]").waitFor({ timeout: 30000 });
-  const cls = await page.evaluate(() => document.documentElement.className);
-  if (cls.includes("scene-cinematic")) throw new Error("scroll-driven 3D active under reduced motion");
-  const hidden = await page.evaluate(() => [...document.querySelectorAll("[data-reveal]")].filter((el) => getComputedStyle(el).opacity !== "1").length);
-  if (hidden) throw new Error(`${hidden} elements hidden without scrolling`);
-  notes.push("reduced motion: static scene, no scroll story, all content visible");
-});
-await scene("no WebGL fallback", "/?tier=none", desk, async (page) => {
-  await page.waitForTimeout(2500);
-  if (await page.locator("canvas").count()) throw new Error("canvas rendered with tier=none");
-  const ok = await page.locator(".home-stage img.scene-poster").evaluate((i) => i.complete && i.naturalWidth > 0);
-  if (!ok) throw new Error("poster not shown");
-  notes.push("no-WebGL: poster image, no canvas");
-});
+for (const [label, opts] of [["home desktop", desk], ["home phone", phone], ["home reduced motion", { ...desk, reducedMotion: "reduce" }]]) {
+  await scene(label, "/", opts, async (page) => {
+    await page.waitForTimeout(1500);
+    if (await page.locator("canvas").count()) throw new Error("the home page should not load 3D");
+    if (!(await page.locator(".hero-shot img").evaluate((i) => i.complete && i.naturalWidth > 0))) throw new Error("hero screenshot not shown");
+    notes.push(`${label}: product screenshot in the hero, no canvas`);
+  });
+}
 for (const slug of ["itcore", "steppeum-learn", "andura", "travelweb", "enterprise-it-operations"]) {
   await scene(`case ${slug}`, `/projects/${slug}`, desk, async (page) => {
     await page.locator(".scene-slot").scrollIntoViewIfNeeded();
@@ -188,7 +159,7 @@ await scene("beyond desktop", "/talent", desk, async (page) => {
   if ((await page.evaluate(() => document.activeElement?.id)) !== "travel") throw new Error("focus not on the Travel chapter");
   // music: every instrument selectable, studio renders
   await showSel(page, "#music .bx-panel");
-  for (const n of ["Piano", "Guitar", "Violin", "Harmonica", "The room"]) {
+  for (const n of ["Piano", "Guitar", "Violin", "Harmonica", "Overview"]) {
     const b = page.getByRole("button", { name: n, exact: true });
     await b.click();
     if ((await pressed(b)) !== "true") throw new Error(`${n} not pressed after click`);
@@ -220,10 +191,13 @@ await scene("beyond desktop", "/talent", desk, async (page) => {
   if (await dlg.count()) throw new Error("Escape did not close the viewer");
   if (!(await first.evaluate((el) => el === document.activeElement))) throw new Error("focus did not return to the photo");
   // film: switching videos, nothing autoplays
-  await showSel(page, "#film .bx-reel-list");
+  await showSel(page, "#film .bx-unit");
+  await page.locator('.creative-slot[data-scene="cinema"][data-ready]').waitFor({ timeout: 30000 });
   const second = page.locator(".bx-reel-item").nth(1);
-  await second.click();
-  if ((await pressed(second)) !== "true") throw new Error("video switch failed");
+  if (await second.count()) {
+    await second.click();
+    if ((await pressed(second)) !== "true") throw new Error("video switch failed");
+  } else if (!(await page.locator(".bx-soon li").count())) throw new Error("film section is empty");
   const playing = await page.evaluate(() => [...document.querySelectorAll("audio,video")].filter((m) => !m.paused || m.autoplay).length);
   if (playing) throw new Error(`${playing} media elements playing on their own`);
   // travel: choosing a place fills the card
@@ -250,8 +224,8 @@ await scene("beyond desktop", "/talent", desk, async (page) => {
   const unnamed = await page.evaluate(() => [...document.querySelectorAll("button")].filter((b) => !(b.getAttribute("aria-label") || b.textContent || "").trim()).length);
   if (unnamed) throw new Error(`${unnamed} buttons without a name`);
   const canvases = await page.locator(".creative-slot canvas").count();
-  if (canvases !== 4) throw new Error(`${canvases} creative canvases, expected 4`);
-  notes.push("beyond desktop: index jump + focus, 5 instrument states, filter, viewer (keys, wrap, Esc, focus return), video switch, no autoplay, globe pick, drone controls + drag, 4 lazy canvases");
+  if (canvases !== 5) throw new Error(`${canvases} creative canvases, expected 5`);
+  notes.push("beyond desktop: index jump + focus, 5 instrument states, filter, viewer (keys, wrap, Esc, focus return), film list, no autoplay, globe pick, drone controls + drag, 5 lazy canvases");
 });
 await scene("beyond phone", "/talent", phone, async (page) => {
   await page.locator('.creative-slot[data-scene="exhibit"][data-ready]').waitFor({ timeout: 30000 });
