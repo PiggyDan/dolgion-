@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -37,7 +38,7 @@ export default function SiteHeader() {
     <header className="header">
       <div className="shell header-inner">
         <Link className="brand" href="/" aria-label={`${profile.name}, home`}>
-          <span className="brand-mark" aria-hidden="true" />
+          <Image className="brand-photo" src="/dolgion-avatar.webp" alt="" width={36} height={36} priority />
           <span className="brand-name">{profile.name}</span>
         </Link>
 

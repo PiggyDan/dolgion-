@@ -290,12 +290,12 @@ main:focus {
   font-size: 0.9375rem;
   letter-spacing: -0.01em;
 }
-.brand-mark {
-  width: 9px;
-  height: 9px;
-  border: 1.5px solid var(--text);
-  transform: rotate(45deg);
-  box-shadow: inset 0 0 0 1.5px var(--bg), inset 0 0 0 9px var(--accent);
+.brand-photo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #23262d;
 }
 .brand-role {
   font-size: 0.8125rem;
