@@ -94,7 +94,6 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="shell hero-inner">
           <div className="hero-copy">
-            <Image src="/images/dolgion-portrait.webp" alt={`Portrait of ${profile.name}`} width={640} height={640} sizes="144px" className="portrait" priority />
             <h1 id="hero-title" className="hero-heading">
               <span className="hero-name">{profile.name}</span>
               <span className="hero-official">{profile.officialName}</span>
