@@ -33,7 +33,7 @@ export default function AboutPage() {
         }}
       />
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "About" }])} />
-      <PageIntro eyebrow="About" title="I fix what's broken, and build what's missing" />
+      <PageIntro shape="laptop" eyebrow="About" title="I fix things. When there's no tool for it, I build one." />
 
       <section className="shell about" aria-label="Background">
         <div className="about-text">
@@ -42,27 +42,25 @@ export default function AboutPage() {
             is Dolgion Oldokh.
           </p>
           <p>
-            I started in IT support at a mining exploration company. On a remote site there was often nobody to escalate to: if something
-            broke, I had to work it out. That habit of following a problem until I understand it is still the one I rely on most.
+            I started in IT support at a mining exploration company. Out on site there was often nobody to call. If something broke, I had
+            to work it out myself. I still work that way: I stay with a problem until I understand it.
           </p>
           <p>
-            From there I supported POS terminals, self-service kiosks and branch systems across a KFC restaurant network, where downtime
-            happens in front of customers. Today I&apos;m System Engineer &amp; IT Manager at Govikhangai Khudulmur LLC, supporting IT operations
-            across a group of about 11 related companies, from Dell PowerEdge servers and the Check Point firewall to CCTV and the laptop
-            that won&apos;t boot.
+            After that I looked after the tills, kiosks and branch systems at KFC restaurants, where everyone sees it when something stops
+            working. Now I&apos;m System Engineer &amp; IT Manager at Govikhangai Khudulmur LLC. I look after IT for about 11 related companies:
+            the servers, the firewall, the cameras, and the laptop that won&apos;t turn on.
           </p>
           <p>
-            I also write software when there&apos;s a gap no tool fills. ITCore, my helpdesk and device inventory SaaS, came directly out of
-            my support work. Alongside it I&apos;ve built learning, travel and e-commerce platforms, and I&apos;m leading the group&apos;s ERP migration
-            from Odoo 13 to Odoo 19.
+            I also write software. ITCore, my helpdesk app, exists because requests kept coming in by phone and chat and nobody wrote them
+            down. I&apos;ve also built learning, travel and online shop websites, and I&apos;m leading our move from Odoo 13 to Odoo 19.
           </p>
           <p>
-            Next, I want to do this work with an international team: systems, infrastructure or software engineering, remote or with
-            relocation.
+            Next, I&apos;d like to do this with an international team. It could be systems, infrastructure or software. Remote is good, and
+            I&apos;m happy to move.
           </p>
           <div className="btn-row">
             <TextLink href="/experience">Experience</TextLink>
-            <TextLink href="/projects">Projects</TextLink>
+            <TextLink href="/projects">Work</TextLink>
             <TextLink href="/resume">Resume</TextLink>
           </div>
         </div>
@@ -81,7 +79,7 @@ export default function AboutPage() {
       </section>
 
       <section className="section shell" aria-labelledby="philosophy">
-        <SectionHead id="philosophy" index="Technical philosophy" title="How I approach the work" />
+        <SectionHead id="philosophy" index="How I work" title="Four things I stick to" />
         <div className="principles">
           {principles.map((p, i) => (
             <div key={p.title} className="principle">

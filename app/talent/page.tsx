@@ -18,10 +18,10 @@ export const metadata = pageMeta({
 });
 
 const LEADS: Record<DisciplineKey, string> = {
-  music: "Piano, guitar, violin and harmonica. Select an instrument to look closer.",
-  photography: "Landscapes, nature, streets, people and architecture.",
-  film: "I record, edit and produce video, from planning a shot to the final cut.",
-  travel: "I travel on my own and with others.",
+  music: "I play piano, guitar, violin and harmonica. Pick one to look closer.",
+  photography: "I shoot landscapes, nature, streets, people and buildings.",
+  film: "I plan the shot, film it and edit it myself.",
+  travel: "Sometimes alone, sometimes with other people.",
   drone: droneNote,
 };
 
@@ -64,12 +64,11 @@ export default function BeyondPage() {
       </Chapter>
       <section className="shell bx-outro" aria-labelledby="bx-outro-title">
         <h2 id="bx-outro-title" data-reveal>
-          My professional work
+          Back to my day job
         </h2>
         <div className="btn-row" data-reveal>
-          <TextLink href="/projects">Projects</TextLink>
-          <TextLink href="/infrastructure">Infrastructure</TextLink>
-          <TextLink href="/software">Software</TextLink>
+          <TextLink href="/projects">Work</TextLink>
+          <TextLink href="/experience">Experience</TextLink>
           <TextLink href="/contact">Contact</TextLink>
         </div>
       </section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import Title3D from "@/components/Title3D";
 import JsonLd from "@/components/JsonLd";
 import SceneSlot from "@/components/scene/SceneSlot";
 import type { SceneKey } from "@/components/three/SceneCanvas";
@@ -52,14 +53,14 @@ export default async function ProjectPage({ params }: Props) {
   const scene = SCENES[p.slug];
 
   const toc = [
-    ["objective", "Objective"],
-    ["role", "My contribution"],
-    ["architecture", "Architecture"],
-    ["stack", "Technology"],
+    ["objective", "The problem"],
+    ["role", "What I did"],
+    ["architecture", "How it works"],
+    ["stack", "What I used"],
     ...(p.shots.length ? [["screens", "Screenshots"]] : []),
-    ["challenges", "Challenges"],
-    ["decisions", "Decisions"],
-    ["status", "Status"],
+    ["challenges", "The hard parts"],
+    ["decisions", "Choices"],
+    ["status", "Where it stands"],
   ];
 
   const work = {
@@ -77,18 +78,20 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article className="case">
       <JsonLd data={work} />
-      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Projects", path: "/projects" }, { name: p.name }])} />
+      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Work", path: "/projects" }, { name: p.name }])} />
 
-      <header className="case-head shell">
+      <header className="case-head shell" data-shape={p.discipline === "infrastructure" ? "rack" : "windows"} data-top="">
         <nav aria-label="Breadcrumb" className="crumbs">
           <Link href="/projects" className="text-link text-link-back">
-            <ArrowLeft size={14} aria-hidden="true" /> All projects
+            <ArrowLeft size={14} aria-hidden="true" /> All my work
           </Link>
         </nav>
         <p className="eyebrow">
           <span className="mono">{p.index}</span> · {p.kicker}
         </p>
-        <h1 className="display case-title">{p.name}</h1>
+        <h1 className="display case-title">
+          <Title3D>{p.name}</Title3D>
+        </h1>
         <p className="case-headline">{p.headline}</p>
         <p className="lead">{p.summary}</p>
 
@@ -117,7 +120,7 @@ export default async function ProjectPage({ params }: Props) {
                   </TextLink>
                 ))
               ) : (
-                <span className="muted">Internal work: no public link</span>
+                <span className="muted">Internal work, so no public link</span>
               )}
             </dd>
           </div>
@@ -135,7 +138,7 @@ export default async function ProjectPage({ params }: Props) {
             <dd>{p.brief.solution}</dd>
           </div>
           <div>
-            <dt>Business status</dt>
+            <dt>Where it stands</dt>
             <dd>{p.brief.business}</dd>
           </div>
         </dl>
@@ -149,7 +152,7 @@ export default async function ProjectPage({ params }: Props) {
               <Figure shot={p.cover} priority sizes="(max-width: 1280px) 100vw, 1100px" />
             </div>
           ) : (
-            <p className="shell scene-note">Abstract 3D illustration of connected systems. Not a real network map.</p>
+            <p className="shell scene-note">Just a 3D picture of connected systems, not a real network map.</p>
           )}
         </div>
       ) : (
@@ -174,14 +177,14 @@ export default async function ProjectPage({ params }: Props) {
 
         <div className="case-body">
           <section aria-labelledby="objective">
-            <h2 id="objective">Problem and objective</h2>
+            <h2 id="objective">The problem</h2>
             {p.objective.map((t) => (
               <p key={t}>{t}</p>
             ))}
           </section>
 
           <section aria-labelledby="role">
-            <h2 id="role">My contribution</h2>
+            <h2 id="role">What I did</h2>
             <p className="muted">{p.role}</p>
             <ul className="bullets">
               {p.implemented.map((t) => (
@@ -191,13 +194,13 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           <section aria-labelledby="architecture">
-            <h2 id="architecture">Technical architecture</h2>
+            <h2 id="architecture">How it&apos;s put together</h2>
             <p>{p.architecture.intro}</p>
             <LayerDiagram layers={p.architecture.layers} note={p.architecture.note} label={`${p.name} architecture, layer by layer`} />
           </section>
 
           <section aria-labelledby="stack">
-            <h2 id="stack">Technology stack</h2>
+            <h2 id="stack">What I used</h2>
             <dl className="stack-table">
               {p.stack.map((g) => (
                 <div key={g.group}>
@@ -221,7 +224,7 @@ export default async function ProjectPage({ params }: Props) {
           {p.shotsNote && <p className="note">{p.shotsNote}</p>}
 
           <section aria-labelledby="challenges">
-            <h2 id="challenges">Technical challenges</h2>
+            <h2 id="challenges">The hard parts</h2>
             <div className="pairs">
               {p.challenges.map((c) => (
                 <div key={c.title} className="pair">
@@ -233,7 +236,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           <section aria-labelledby="decisions">
-            <h2 id="decisions">Decisions and trade-offs</h2>
+            <h2 id="decisions">Choices I made, and why</h2>
             <div className="pairs">
               {p.decisions.map((d) => (
                 <div key={d.title} className="pair">
@@ -245,7 +248,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           <section aria-labelledby="status">
-            <h2 id="status">Current status</h2>
+            <h2 id="status">Where it stands now</h2>
             <div className="progress-grid">
               {p.progress.map((g) => (
                 <div key={g.label} className="progress-col">

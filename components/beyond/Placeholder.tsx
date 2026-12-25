@@ -23,7 +23,17 @@ export default function Placeholder({
   );
 }
 
-/** Credit line for licensed stand-in media. Always visible: samples are never passed off as Dolgion's work. */
+/** Marks stand-in photos and footage without naming the author (all are CC0 / public domain, no credit required).
+ *  Authors and sources stay on record in data/creative.ts. */
+export function SampleTag() {
+  return (
+    <span className="sample-credit">
+      <span className="ph-tag">Sample</span>
+    </span>
+  );
+}
+
+/** Full credit line, used for the sample recordings. */
 export function SampleCredit({ sample, className = "" }: { sample: { by: string; license: string; source: string }; className?: string }) {
   return (
     <span className={`sample-credit ${className}`}>

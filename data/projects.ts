@@ -53,15 +53,15 @@ export const projects: Project[] = [
     slug: "itcore",
     index: "01",
     name: "ITCore",
-    headline: "An IT helpdesk and device-inventory SaaS, built and operated end to end",
+    headline: "A helpdesk app I built because nothing was being written down",
     discipline: "software",
     kicker: "SaaS product · Independently developed",
     summary:
-      "ITCore is a multi-tenant IT helpdesk and Windows endpoint inventory platform. Staff raise requests from a Windows app, a phone or a browser; IT gets tickets, chat, announcements, device health and reports in one place, separated per company. I designed, built and run it myself.",
+      "When something breaks, staff send a request from a Windows app, a phone or a browser. IT sees the tickets, the chat and the health of every PC in one place, and each company only sees its own. I designed it, built it and run it myself.",
     brief: {
-      problem: "Several companies shared one IT function, but requests came in by phone and chat. Nothing recorded what was fixed, or what state each computer was in.",
-      solution: "One multi-tenant platform for tickets, chat, Windows device inventory and health, in three languages, with each company's data kept separate.",
-      business: "Live, with public pricing. Used in an internal pilot across related companies. No external paying customers yet.",
+      problem: "Several companies shared one IT team, and requests came in by phone and chat. Nobody had a record of what was fixed, or what shape each computer was in.",
+      solution: "One app for tickets, chat and checking on every Windows PC. It works in three languages and keeps each company's data separate.",
+      business: "It's live, with public pricing. Our related companies use it as a pilot. No outside paying customers yet.",
     },
     status: { label: "Live · internal multi-company pilot", tone: "pilot" },
     role: "Sole developer: product design, data model, code, infrastructure, releases",
@@ -77,8 +77,8 @@ export const projects: Project[] = [
       { group: "Clients", items: ["Windows desktop app (Electron)", "ITCore Sentinel agent (Go)"] },
     ],
     objective: [
-      "Supporting several companies at once, IT requests arrived by phone calls and messages with no shared record. There was no history of what had been fixed and no single view of each computer's condition.",
-      "Off-the-shelf helpdesks didn't fit a group where each company's data must stay separate and staff need the interface in Mongolian, English or Chinese. I built ITCore to solve that for my own work, and designed it so other organisations could use it.",
+      "I was supporting several companies at once, and requests came by phone calls and messages. There was no history of what I'd fixed, and no one place to see how each computer was doing.",
+      "Ready-made helpdesks didn't fit. Each company's data has to stay separate, and staff need it in Mongolian, English or Chinese. So I built ITCore for my own work, and made it so other companies could use it too.",
     ],
     implemented: [
       "Multi-tenant data model: organisations, users and four roles, with company separation enforced in the API rather than the interface.",
@@ -90,7 +90,7 @@ export const projects: Project[] = [
       "Deployment on Cloudflare Workers with PostgreSQL on Neon, and the public marketing site at itcore.dev.",
     ],
     architecture: {
-      intro: "Managed, serverless building blocks, chosen so one engineer can operate the whole product.",
+      intro: "I picked services that look after themselves, so one person can run the whole thing.",
       layers: [
         { name: "Clients", items: ["Web app", "Windows desktop app", "Sentinel agent on each PC"] },
         { name: "API", items: ["Cloudflare Workers", "Tenant-scoped sessions and roles", "CSRF checks · rate limits"] },
@@ -101,30 +101,30 @@ export const projects: Project[] = [
     },
     challenges: [
       {
-        title: "Tenant isolation that can be proven",
-        text: "Every request is scoped to a company on the server. Integration tests cover cross-tenant access to tickets and attachments, so isolation is tested rather than assumed.",
+        title: "Proving companies can't see each other's data",
+        text: "The server ties every request to one company. I also wrote tests that try to open another company's tickets and files, so I know it holds instead of hoping it does.",
       },
       {
         title: "Getting an agent approved by IT teams",
-        text: "Sentinel enrols with a token and reports device details and health. IT can start only two actions: a restart after a 5-minute on-screen warning, and an internet test. There is no command line, file access or screen control, which limits the damage if an account is ever compromised.",
+        text: "The Sentinel agent joins with a token and reports how the PC is doing. IT can only do two things with it: restart the PC after a 5-minute warning on screen, or run an internet test. No command line, no files, no screen control. If an account is ever stolen, there isn't much it can do.",
       },
       {
         title: "Three languages from the start",
-        text: "Interface text, notifications and invoices work in Mongolian, English and Chinese, so translations had to be part of the data model, not added later.",
+        text: "The app, the notifications and the invoices all work in Mongolian, English and Chinese. That had to be planned from day one, not added at the end.",
       },
     ],
     decisions: [
       {
         title: "Serverless API and managed PostgreSQL",
-        text: "Cloudflare Workers and Neon keep operational work small enough for one person. The trade-off is less control over the runtime and some platform limits, which I accepted for a product at this stage.",
+        text: "Cloudflare Workers and Neon mean one person can keep it running. I get less control and some limits in return. For now, that's fine.",
       },
       {
         title: "Two remote actions, nothing more",
-        text: "General remote execution would be a selling point, but it would also make ITCore a high-value attack target. I left it out on purpose and kept to a restart and an internet test.",
+        text: "Running any command on any PC would sell well, but it would also make ITCore a great target for hackers. I left it out on purpose.",
       },
       {
         title: "JSON ticket metadata for now",
-        text: "Ticket metadata is stored as a JSON document, which suits a small helpdesk. The documented next step for larger installations is indexed relational tables and object storage for attachments.",
+        text: "Ticket details are stored as JSON, which is fine for a small helpdesk. For bigger customers, the next step is proper indexed tables and separate file storage.",
       },
     ],
     progress: [
@@ -179,15 +179,15 @@ export const projects: Project[] = [
     slug: "steppeum-learn",
     index: "02",
     name: "Steppeum",
-    headline: "A multilingual learning and tourism platform built around Mongolia",
+    headline: "Learn Mongolian online, or plan a trip to Mongolia",
     discipline: "software",
     kicker: "Web platform · Learning and tourism",
     summary:
-      "Steppeum is two connected sites on one Python backend. Steppeum Learn teaches Mongolian language, script, history, culture and arts to learners anywhere, and foreign languages to Mongolian speakers. Steppeum Tour covers travel in Mongolia. This case study is about the learning platform; TravelWeb covers the travel site.",
+      "Steppeum is two websites that share one Python backend. Steppeum Learn teaches Mongolian language, script, history, culture and arts to anyone, and foreign languages to Mongolians. Steppeum Tour is about travel. This page is about the learning site; TravelWeb is the travel one.",
     brief: {
-      problem: "Learners abroad have few structured ways to study Mongolian, and common payment providers don't support merchants in Mongolia.",
-      solution: "A course platform in English and Mongolian that shares accounts, orders and staff tools with the Steppeum travel site. Courses unlock only after the server confirms payment.",
-      business: "Both sites are live. Card payments aren't verified in production, and I don't claim any completed transactions.",
+      problem: "There aren't many good ways to study Mongolian from abroad, and many payment companies don't work with sellers in Mongolia.",
+      solution: "A course site in English and Mongolian that shares accounts, orders and staff tools with the travel site. A course opens only after the server confirms the payment.",
+      business: "Both sites are live. I haven't confirmed card payments on the live site yet, so I don't claim any sales.",
     },
     status: { label: "Live · payments not verified in production", tone: "progress" },
     role: "Developer: frontend, backend integration, course structure and checkout",
@@ -204,8 +204,8 @@ export const projects: Project[] = [
       { group: "Hosting", items: ["Vercel"] },
     ],
     objective: [
-      "Give international learners a structured, serious way to learn Mongolian, and give Mongolian speakers beginner courses in other languages, with every course built lesson by lesson so learners always know what comes next.",
-      "Accept payment in a way that actually works from Mongolia, where several common payment providers aren't available.",
+      "I wanted people abroad to have a proper way to learn Mongolian, and Mongolians to have beginner courses in other languages. Every course goes lesson by lesson, so you always know what comes next.",
+      "It also had to take payments in a way that works from Mongolia, where several of the usual companies don't.",
     ],
     implemented: [
       "Bilingual interface (English and Mongolian) with locale-prefixed routes.",
@@ -217,7 +217,7 @@ export const projects: Project[] = [
       "Responsive layouts for phone and desktop.",
     ],
     architecture: {
-      intro: "A Next.js frontend in front of a FastAPI backend that also serves the Steppeum Tour site and its staff hub.",
+      intro: "The site is built with Next.js. Behind it is a FastAPI backend that also runs the travel site and its staff area.",
       layers: [
         { name: "Frontend", items: ["Next.js · EN / MN", "Course and lesson pages", "Checkout and learner area"] },
         { name: "Proxy", items: ["/api/* proxied to the backend", "First-party session cookies"] },
@@ -228,25 +228,25 @@ export const projects: Project[] = [
     challenges: [
       {
         title: "Payments from Mongolia",
-        text: "Several common payment providers don't support merchants in Mongolia, so checkout supports card payment through Polar plus a manual bank-transfer path.",
+        text: "Several of the usual payment companies don't support sellers in Mongolia. So you can pay by card through Polar, or by bank transfer that staff check by hand.",
       },
       {
         title: "Nothing unlocks from the browser",
-        text: "The checkout page never charges money or unlocks a course on its own. Enrolment changes only after the server receives confirmation from the payment provider or from staff.",
+        text: "The checkout page can't charge you or open a course by itself. That only happens after the payment company or a staff member confirms it to the server.",
       },
       {
         title: "Two languages, two audiences",
-        text: "The same platform serves English speakers learning Mongolian and Mongolian speakers learning other languages, so navigation, pricing and course copy all have to read well in both.",
+        text: "English speakers come to learn Mongolian, and Mongolians come to learn other languages. The menus, prices and courses have to make sense to both.",
       },
     ],
     decisions: [
       {
         title: "Share one backend with the travel site",
-        text: "Accounts, orders and staff tools live in one FastAPI service. That avoids running two admin systems, at the cost of tighter coupling between the two products.",
+        text: "Accounts, orders and staff tools are in one place, so there aren't two admin systems to run. The downside is that a change for one site can affect the other.",
       },
       {
         title: "Server-confirmed enrolment",
-        text: "Unlocking content only after server-side confirmation is slower than trusting the client, but it is the only safe way to handle payments.",
+        text: "Waiting for the server to confirm is a bit slower than trusting the browser, but with money it's the only safe way.",
       },
     ],
     progress: [
@@ -280,15 +280,15 @@ export const projects: Project[] = [
     slug: "travelweb",
     index: "03",
     name: "TravelWeb",
-    headline: "A multilingual travel website for journeys across Mongolia",
+    headline: "A travel website for Mongolia, in six languages",
     discipline: "software",
     kicker: "Travel website · Steppeum Tour",
     summary:
-      "TravelWeb is the codebase behind Steppeum Tour, a travel website for Mongolia: destinations, tours, experiences, stays and transfers, a trip planner, and booking requests that staff confirm personally. Nothing is charged online.",
+      "TravelWeb is the code behind Steppeum Tour. You can look through places, tours, stays and transfers, plan a trip, and send a booking request. A real person confirms it, and nothing is charged online.",
     brief: {
-      problem: "International travellers need clear information on Mongolia in their own language, and a small team needs requests it can confirm personally.",
-      solution: "A six-language travel site with tours, destinations, a trip builder and booking requests that reach a staff hub.",
-      business: "Live. Staff confirm requests by hand, nothing is charged online, and there are no booking figures to report.",
+      problem: "Travellers want clear information about Mongolia in their own language, and a small team needs requests it can answer personally.",
+      solution: "A travel site in six languages, with tours, places, a trip builder and booking requests that go straight to the staff.",
+      business: "It's live. Staff confirm requests by hand and nothing is charged online. I have no booking numbers to share.",
     },
     status: { label: "Live · booking requests only", tone: "live" },
     role: "Developer: frontend, content architecture, backend integration",
@@ -304,7 +304,7 @@ export const projects: Project[] = [
       { group: "Platform", items: ["Vercel", "Six locales", "Multi-currency display"] },
     ],
     objective: [
-      "Present Mongolia's destinations and tours clearly to international travellers, and turn interest into booking requests that a small team can confirm personally.",
+      "I wanted to show Mongolia's places and tours clearly to people abroad, and make it easy to ask for a trip that a small team can confirm personally.",
     ],
     implemented: [
       "Destination, tour, experience, stay and transfer pages backed by a service layer, so mock data can be swapped for an API without touching components.",
@@ -316,7 +316,7 @@ export const projects: Project[] = [
       "A staff area for trip requests and traveller chat, with role-based permissions and an audit log.",
     ],
     architecture: {
-      intro: "Pages call async services; components only receive props. The site proxies /api/* to the FastAPI backend.",
+      intro: "Pages get their content from one service layer, and anything under /api/* goes to the FastAPI backend.",
       layers: [
         { name: "Content", items: ["Destinations, tours, stays", "Service layer over local data"] },
         { name: "Site", items: ["Next.js · 6 locales", "Booking request and trip planner forms", "Map explorer"] },
@@ -327,25 +327,25 @@ export const projects: Project[] = [
     challenges: [
       {
         title: "A heavy hero without a slow site",
-        text: "The landing scene uses 3D and motion, so it loads as a separate client-only chunk and the content stays server-rendered.",
+        text: "The opening scene is 3D, so it loads separately. The text and content show up without waiting for it.",
       },
       {
         title: "Translations that can't drift",
-        text: "Every language dictionary is typed against the English source, so a missing key is a build error rather than a blank label in production.",
+        text: "Every language is checked against the English one. If a translation is missing, the site won't build, so nobody ever sees a blank label.",
       },
       {
         title: "Third-party limits",
-        text: "Free map and geocoding services have fair-use limits, so results are cached at the CDN and in the browser, and each IP is rate-limited.",
+        text: "Free map services only allow so much use. So I save results in the browser and on the CDN, and limit how often each visitor can ask.",
       },
     ],
     decisions: [
       {
         title: "Requests, not online payment",
-        text: "Every service is confirmed personally by staff and nothing is charged online. That fits how the tours are actually run and removes payment risk at this stage.",
+        text: "Staff confirm every trip personally and nothing is charged online. That's how the tours really work, and there's no payment risk for now.",
       },
       {
         title: "Service layer before a real API",
-        text: "Content comes from local data through async services, so moving to a database later changes one layer, not every page.",
+        text: "Content comes from local files through one layer. If I move it to a database later, I change that layer and not every page.",
       },
     ],
     progress: [
@@ -375,15 +375,15 @@ export const projects: Project[] = [
     slug: "enterprise-it-operations",
     index: "04",
     name: "Enterprise IT Operations",
-    headline: "Running day-to-day IT for a group of about 11 related companies",
+    headline: "My day job: IT for about 11 related companies",
     discipline: "infrastructure",
     kicker: "Professional experience · Current role",
     summary:
-      "This isn't a product. It's my current job: supporting the servers, virtualisation, network, security, CCTV, business applications and end users that a group of related companies depends on.",
+      "This one isn't a product, it's my job. I look after the servers, network, security, cameras and business apps for a group of related companies, and the people who use them.",
     brief: {
-      problem: "About 11 related companies share infrastructure and one IT function. When a disk, VPN tunnel or printer fails, people can't work.",
-      solution: "Hands-on operation of the whole stack, with problems followed across layers and test systems kept apart from production.",
-      business: "Employment, not a product. No uptime, incident or cost figures are published.",
+      problem: "About 11 related companies share the same systems and one IT team. When a disk, the VPN or a printer fails, people can't work.",
+      solution: "I work on all of it myself, follow problems wherever they lead, and keep testing away from the live systems.",
+      business: "It's my job, not a product. I don't publish uptime, incident or cost numbers.",
     },
     status: { label: "Ongoing · current role", tone: "live" },
     role: "System Engineer & IT Manager, Govikhangai Khudulmur LLC",
@@ -396,8 +396,8 @@ export const projects: Project[] = [
       { group: "Endpoints & sites", items: ["CCTV / NVR", "Printers", "IP telephony", "Business applications (Odoo)"] },
     ],
     objective: [
-      "About 11 related companies share infrastructure and an IT function. When something fails, whether a disk, a VPN tunnel or a printer at the front desk, people can't work.",
-      "The job is to keep that environment working and to follow problems across layers instead of handing them off.",
+      "About 11 related companies share the same systems and IT team. When something fails, even just the printer at the front desk, people can't work.",
+      "My job is to keep it all working, and to follow a problem to the end instead of passing it on.",
     ],
     implemented: [
       "Windows endpoint administration and user support: accounts, email, Office, rebuilds and hardware swaps.",
@@ -409,7 +409,7 @@ export const projects: Project[] = [
       "Business application support, and the Odoo 13 → 19 migration on separate test servers.",
     ],
     architecture: {
-      intro: "An anonymised view of the layers I work across. It shows the kinds of systems, not the real topology.",
+      intro: "The kinds of systems I look after. It isn't the real network map.",
       layers: [
         { name: "Users & sites", items: ["Office PCs and laptops", "Printers · IP phones", "CCTV cameras"] },
         { name: "Edge & remote access", items: ["Check Point security gateway", "Firewall policy · NAT", "Remote Access VPN"] },
@@ -421,30 +421,30 @@ export const projects: Project[] = [
     },
     challenges: [
       {
-        title: "Hardware failures on production servers",
-        text: "Replacing failed SSDs and HDDs and reinstalling operating systems on PowerEdge hosts while keeping downtime for the companies as short as possible.",
+        title: "When a live server breaks",
+        text: "Swapping dead disks and reinstalling systems on PowerEdge servers, while keeping the companies offline for as short a time as I can.",
       },
       {
         title: "Remote access across companies",
-        text: "Keeping VPN access working for staff who need to reach internal systems from outside the office, without widening what the firewall allows.",
+        text: "Staff need to reach our systems from outside the office. I keep the VPN working for them without opening more of the firewall than we need.",
       },
       {
-        title: "Breadth in a single day",
-        text: "One day can cover an ESXi host, a firewall rule, an NVR that stopped recording and a laptop that won't boot. Prioritising by business impact matters as much as technical depth.",
+        title: "No two hours are the same",
+        text: "One day can be a server, a firewall rule, a camera recorder that stopped and a laptop that won't turn on. Knowing what to fix first matters as much as knowing how.",
       },
     ],
     decisions: [
       {
         title: "Troubleshoot by layer",
-        text: "Start at what the user sees and work down through application, database, operating system, network and firewall until the cause is found.",
+        text: "I start with what the person sees, then check the app, database, system, network and firewall until I find the cause.",
       },
       {
         title: "Separate test from production",
-        text: "The ERP migration runs on its own test application and database servers. Production isn't touched until data has been validated and a rollback plan exists.",
+        text: "The ERP move happens on its own test servers. I won't touch the live system until the data is checked and there's a way back.",
       },
       {
         title: "Publish nothing sensitive",
-        text: "I don't publish uptime, incident or cost figures for this environment, because I can't share the data behind them.",
+        text: "I don't share uptime, incident or cost numbers, because I can't show the data behind them.",
       },
     ],
     progress: [
@@ -460,7 +460,7 @@ export const projects: Project[] = [
       },
     ],
     shots: [],
-    shotsNote: "No screenshots of internal systems are published. The diagram above is anonymised.",
+    shotsNote: "I don't show screenshots of internal systems, and the diagram above leaves out the private details.",
   },
 
   /* ---------------------------------------------------------------- */
@@ -468,15 +468,15 @@ export const projects: Project[] = [
     slug: "andura",
     index: "05",
     name: "ANDURA",
-    headline: "An e-commerce platform with supplier integration and an order engine",
+    headline: "An online shop that gets its prices and stock from the supplier",
     discipline: "software",
     kicker: "E-commerce platform · Development stage",
     summary:
-      "ANDURA is an international e-commerce and dropshipping platform: an editorial storefront, an operations admin, a central pricing engine and an order-automation engine with pluggable supplier, sales-channel and payment connectors. It currently runs as a catalogue. Checkout is not open.",
+      "ANDURA is an international dropshipping shop. I built the store, the admin side, the part that works out prices and the part that handles orders. Right now you can look around, but you can't buy yet.",
     brief: {
-      problem: "Prices and stock typed in by hand go stale, and retried orders can charge a customer or a supplier twice.",
-      solution: "A storefront and admin driven by supplier data, with a central pricing engine and an audited order state machine.",
-      business: "Public catalogue only. Checkout is closed, with no customers or sales to report.",
+      problem: "Prices and stock typed in by hand go out of date, and an order sent twice can charge someone twice.",
+      solution: "A shop and admin that use the supplier's own data, set prices in one place, and keep a record of every step of an order.",
+      business: "You can browse it, but checkout is closed. No customers or sales yet.",
     },
     status: { label: "Catalogue stage · no live sales", tone: "progress" },
     role: "Sole developer: architecture, database, integrations, storefront and admin",
@@ -489,8 +489,8 @@ export const projects: Project[] = [
       { group: "Quality", items: ["Vitest", "Browser end-to-end smoke tests", "Secret scanning"] },
     ],
     objective: [
-      "Build a store whose catalogue, prices and stock come from supplier data rather than manual entry, and whose orders move through a defined, audited lifecycle from payment to delivery.",
-      "Do it in a way that can't double-charge a customer, oversell stock or place a duplicate supplier order.",
+      "I wanted a shop where products, prices and stock come from the supplier instead of being typed in, and where you can follow every order from payment to delivery.",
+      "And it must never charge someone twice, sell something that's out of stock, or order the same thing twice from the supplier.",
     ],
     implemented: [
       "Product catalogue architecture: categories, collections, variants, images and per-region delivery.",
@@ -502,7 +502,7 @@ export const projects: Project[] = [
       "Admin dashboard with two-factor sign-in, and a database-backed job queue for background work.",
     ],
     architecture: {
-      intro: "One Next.js application. Business logic sits in framework-independent modules that take a database client, so it can be tested against an in-memory PostgreSQL.",
+      intro: "It's one Next.js app. The rules for prices and orders are kept separate from the website, so I can test them on their own with an in-memory database.",
       layers: [
         { name: "Storefront & admin", items: ["Server-rendered storefront", "Admin dashboard (2FA)", "API routes"] },
         { name: "Commerce engine", items: ["Pricing engine", "Order state machine + audit log", "Fulfilment and ledger"] },
@@ -513,25 +513,25 @@ export const projects: Project[] = [
     challenges: [
       {
         title: "No blind retries with money involved",
-        text: "Supplier-order jobs are not retried automatically. A failure moves the order to Failed with the error recorded, and a person retries it under the same idempotency key.",
+        text: "If an order to the supplier fails, the system doesn't just try again. It marks it as failed and saves the error. A person then retries it safely, without ordering twice.",
       },
       {
         title: "Payments from Mongolia",
-        text: "Common payment providers either don't support Mongolian merchants or need approvals I don't have yet. Adapters exist in sandbox mode, and live payments stay switched off until eligibility is confirmed in writing.",
+        text: "The usual payment companies either don't support sellers in Mongolia or need approvals I don't have yet. It works in test mode, and real payments stay off until I have a yes in writing.",
       },
       {
-        title: "Honest integration status",
-        text: "Each supplier and marketplace is marked as implemented, awaiting credentials, awaiting approval or not possible, based on official documentation rather than guesses.",
+        title: "Being honest about what's connected",
+        text: "Each supplier and marketplace is marked as done, waiting for access, waiting for approval or not possible. I check the official docs instead of guessing.",
       },
     ],
     decisions: [
       {
         title: "Supplier order creation disabled by default",
-        text: "The CJdropshipping order call exists but is behind a switch. Nothing is ordered from a supplier until the business side is ready.",
+        text: "The code to order from CJdropshipping is there, but it's switched off. Nothing gets ordered until the business side is ready.",
       },
       {
         title: "Integer money maths",
-        text: "All prices are handled as integer cents and basis points. It's more verbose than floats, but rounding errors in prices aren't acceptable.",
+        text: "Prices are stored in whole cents. It takes a bit more code, but I don't want rounding mistakes with money.",
       },
     ],
     progress: [
@@ -566,15 +566,15 @@ export const projects: Project[] = [
     slug: "odoo-migration",
     index: "06",
     name: "Odoo 13 → 19 Migration",
-    headline: "Migrating a customised ERP from Odoo 13 to Odoo 19 Community",
+    headline: "Moving a heavily customised ERP from Odoo 13 to 19",
     discipline: "infrastructure",
     kicker: "ERP migration · In progress",
     summary:
-      "The company group runs accounting, inventory, HR, payroll, transport and maintenance on a heavily customised Odoo 13. I'm moving it to Odoo 19 Community. The audit is finished; modules are being ported and tested on a separate test server, and Odoo 13 is still the production system.",
+      "Accounting, inventory, HR, payroll, transport and maintenance for the whole group run on a heavily customised Odoo 13. I'm moving it to Odoo 19 Community. The audit is done, and I'm now moving and testing the modules on a separate server. Everyone still works on Odoo 13.",
     brief: {
-      problem: "The group's accounting, HR, payroll and transport run on a heavily customised Odoo 13, which is long out of support.",
-      solution: "Audit every module, port only what is used, and prove it on separate Ubuntu and PostgreSQL test servers first.",
-      business: "Internal project in progress. Odoo 13 is still production, and there has been no cutover.",
+      problem: "Accounting, HR, payroll and transport all run on a heavily customised Odoo 13, and that version hasn't been supported for a long time.",
+      solution: "Check every module, move only what people use, and prove it works on separate test servers first.",
+      business: "Still in progress. The companies still use Odoo 13, and we haven't switched over.",
     },
     status: { label: "In progress · no production cutover", tone: "progress" },
     role: "Migration lead (System Engineer & IT Manager)",
@@ -586,7 +586,7 @@ export const projects: Project[] = [
       { group: "Process", items: ["Git / GitLab", "Throw-away test databases"] },
     ],
     objective: [
-      "Odoo 13 is long out of Odoo's support window, and the group's business processes live inside it. Many APIs its custom modules use no longer exist in Odoo 19, so a plain database upgrade isn't possible.",
+      "Odoo stopped supporting version 13 a long time ago, but the group's daily work lives inside it. Much of what our custom modules rely on is gone in Odoo 19, so we can't just press upgrade.",
     ],
     implemented: [
       "Audited 375 module manifests and traced the real dependency chain of the custom modules: 46 third-party modules.",
@@ -596,7 +596,7 @@ export const projects: Project[] = [
       "Porting custom modules (Python models, XML views, security rules, reports) and runtime-testing them on fresh Odoo 19 databases.",
     ],
     architecture: {
-      intro: "The migration happens entirely beside production. Odoo 13 keeps running and nothing is installed on it.",
+      intro: "All of this happens next to the live system. Odoo 13 keeps running, and I install nothing on it.",
       layers: [
         { name: "Production (unchanged)", items: ["Odoo 13 Community", "Production database", "Filestore"] },
         { name: "Code", items: ["Custom modules in Git", "Ported module by module"] },
@@ -608,25 +608,25 @@ export const projects: Project[] = [
     challenges: [
       {
         title: "Enterprise code inside Community modules",
-        text: "Through one assets module, Enterprise code was a dependency of transport, stock, timetable and salary modules. That has to be unpicked before those modules can move.",
+        text: "One assets module pulled Enterprise code into transport, stock, timetable and salary. I have to untangle that before those can move.",
       },
       {
         title: "HR contracts became versions",
-        text: "Odoo 19 merges hr.contract into hr.version, so every HR and payroll module that read contracts, including raw SQL reports, has to be re-pointed.",
+        text: "Odoo 19 merges hr.contract into hr.version. Every HR and payroll module that reads contracts has to change, including the raw SQL reports.",
       },
       {
         title: "Bugs that only happened on the server",
-        text: "Some failures appeared only on the test server because modules installed in a different order. I traced and fixed each one and recorded it in the deployment log.",
+        text: "Some things broke only on the test server, because the modules installed in a different order there. I tracked down each one, fixed it and wrote it in the log.",
       },
     ],
     decisions: [
       {
         title: "Community, not Enterprise",
-        text: "Enterprise-sourced modules will be replaced with Community or OCA alternatives, or rewritten.",
+        text: "Anything that came from Enterprise will be replaced with a Community or OCA version, or rewritten.",
       },
       {
         title: "Migrate only what is used",
-        text: "Tracing the real dependency chain cut the scope from everything installed to a defined set of modules.",
+        text: "I traced which modules are really needed. That cut the job from everything installed down to a clear list.",
       },
     ],
     progress: [
@@ -642,7 +642,7 @@ export const projects: Project[] = [
       caption: "Odoo 19 Community test environment with migrated modules installed. The address bar is cropped out.",
     },
     shots: [],
-    shotsNote: "A new home screen isn't proof the migration works. The evidence is the module installs and runtime tests on the test databases.",
+    shotsNote: "A nice new home screen doesn't prove the move works. The proof is the modules installing and passing tests on the test databases.",
   },
 
   /* ---------------------------------------------------------------- */
@@ -650,15 +650,15 @@ export const projects: Project[] = [
     slug: "infrascope",
     index: "07",
     name: "InfraScope",
-    headline: "Open-source infrastructure monitoring and incident detection",
+    headline: "A free tool that tells you when a website or service goes down",
     discipline: "software",
     kicker: "Open source · DevOps",
     summary:
-      "InfraScope checks HTTP(S) endpoints on a schedule, stores every measurement in PostgreSQL, and opens and resolves incidents automatically. It ships as a Docker Compose stack with a FastAPI backend, a React dashboard and CI that tests the whole stack end to end.",
+      "InfraScope checks your websites and services on a schedule and saves every result. When one goes down it opens an incident, and closes it when the service is back. It runs with Docker Compose, with a FastAPI backend, a React dashboard and automatic tests for the whole thing.",
     brief: {
-      problem: "Small IT teams often learn that a service is down when users call.",
-      solution: "A self-hosted monitor that records response times, opens and resolves incidents by itself, and raises tickets in ITCore.",
-      business: "Open source on GitHub. Not a commercial product, and no adoption figures are claimed.",
+      problem: "In a small IT team, you often find out something is down because someone calls you.",
+      solution: "A monitor you run yourself. It records response times, opens and closes incidents on its own, and creates tickets in ITCore.",
+      business: "Free and open on GitHub. It isn't for sale, and I don't claim any user numbers.",
     },
     status: { label: "Public on GitHub", tone: "live" },
     role: "Sole author: design, code, tests, CI, documentation",
@@ -670,7 +670,7 @@ export const projects: Project[] = [
       { group: "Delivery", items: ["Docker Compose", "GitHub Actions", "nginx"] },
     ],
     objective: [
-      "In a small IT environment, monitoring is often the first thing missing: people find out a service is down when users call. I wanted a monitor I fully understand, that records real response times, avoids false alarms and can feed a ticketing system.",
+      "Small IT teams often have no monitoring, so they learn something is down when the phone rings. I wanted a monitor I fully understand. It should record real response times, not cry wolf, and be able to open tickets.",
     ],
     implemented: [
       "FastAPI REST API, a background monitor engine and incident rules.",
@@ -681,7 +681,7 @@ export const projects: Project[] = [
       "CI that runs linting, the pytest suite against real PostgreSQL, the frontend build and an end-to-end Docker Compose check.",
     ],
     architecture: {
-      intro: "One command, docker compose up. The database sits on an internal network with no internet access.",
+      intro: "One command starts it: docker compose up. The database sits on its own network with no internet access.",
       layers: [
         { name: "Edge", items: ["nginx + React build", "Bound to localhost by default"] },
         { name: "API & monitor", items: ["FastAPI", "Scheduler + worker pool", "HTTP checks with timeouts"] },
@@ -692,17 +692,17 @@ export const projects: Project[] = [
     challenges: [
       {
         title: "No alerts for one dropped packet",
-        text: "A target goes down after two consecutive failed checks and recovers after two successes, and a database index guarantees at most one open incident per target.",
+        text: "It takes two failed checks in a row to call something down, and two good ones to call it back up. The database allows only one open incident per service.",
       },
       {
-        title: "A URL fetcher that can't be abused",
-        text: "Only allowlisted hostnames are checked by default. Loopback, link-local, metadata and reserved addresses are always refused, which closes off SSRF.",
+        title: "Making sure nobody can misuse it",
+        text: "By default it only checks addresses on an approved list. It always refuses internal and reserved ones, so nobody can use it to poke around a private network (SSRF).",
       },
     ],
     decisions: [
       {
         title: "Single host by design",
-        text: "InfraScope runs as a single API instance. That keeps it simple to deploy and reason about, at the cost of horizontal scaling.",
+        text: "It runs on one server. That keeps it simple to set up and understand, but it can't spread across many machines.",
       },
     ],
     progress: [
@@ -737,21 +737,21 @@ export const otherWork = [
   {
     name: "gkllc.mn",
     kind: "Corporate website",
-    text: "Company website whose job listings are published from the ERP. Applicants' CVs reach Odoo HR through a custom jobs API.",
+    text: "Our company website. Job openings come straight from the ERP, and CVs go back into Odoo HR.",
     stack: ["React", "Vite", "Odoo API"],
     href: "https://www.gkllc.mn",
   },
   {
     name: "Sakers Resources Mongolia",
     kind: "Corporate website",
-    text: "Bilingual (MN / EN) site for the group's coal mining company: projects, sustainability, procurement and careers.",
+    text: "A website in Mongolian and English for the group's coal mining company: projects, sustainability, procurement and jobs.",
     stack: ["Next.js", "Vercel"],
     href: "https://saker-resources.vercel.app/mn",
   },
   {
     name: "Manlai Trading",
     kind: "Client project",
-    text: "Car import platform for a client importing used cars from Korea: search, listings with inspection history, prices in won and tögrög, and an import cost calculator.",
+    text: "For a client who imports used cars from Korea. You can search cars, see their inspection history, see prices in won and tögrög, and work out the import cost.",
     stack: ["Next.js", "Vercel"],
     href: "https://manlaitrading.com",
   },

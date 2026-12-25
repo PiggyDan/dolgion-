@@ -28,10 +28,10 @@ export default function ContactPage() {
         }}
       />
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Contact" }])} />
-      <PageIntro
+      <PageIntro shape="envelope"
         eyebrow="Contact"
         title="Let's talk"
-        lead="If you're hiring for infrastructure, systems administration, IT support engineering or software development, email is the best way to reach me."
+        lead="Got a job, a project or a question? Email is the best way to reach me."
       />
 
       <section className="shell contact" aria-label="Contact details">
@@ -50,7 +50,7 @@ export default function ContactPage() {
             </a>
           </div>
           <p className="muted small contact-hint">
-            Helpful to include: the role, the team, whether it&apos;s remote or on-site, and the country of employment.
+            If it&apos;s about a job, tell me the role, the team, the country, and if it&apos;s remote or on-site.
           </p>
         </div>
 

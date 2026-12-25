@@ -41,11 +41,11 @@ export default function ResumePage() {
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Resume" }])} />
-      <div className="shell resume-toolbar">
+      <div className="shell resume-toolbar" data-shape="doc" data-top="">
         <div>
           <p className="eyebrow">Resume</p>
           <h1 className="resume-page-title">Curriculum vitae</h1>
-          <p className="muted">ATS-friendly, single column, two pages. Updated December 2026.</p>
+          <p className="muted">Two pages, plain and easy to read. Updated December 2026.</p>
         </div>
         <a className="btn btn-primary" href={profile.cv.href} download={profile.cv.file}>
           <Download size={16} aria-hidden="true" /> Download PDF

@@ -3,6 +3,7 @@
 // Opening of the page: the five disciplines on plinths, with an index that drives the scene.
 // Hover or focus a discipline to light its plinth; choose one (in the list or in 3D) to go there.
 
+import Title3D from "@/components/Title3D";
 import { useState } from "react";
 import { disciplines } from "@/data/creative";
 import CreativeSlot from "./CreativeSlot";
@@ -21,14 +22,14 @@ function go(id: string) {
 export default function Exhibition() {
   const [active, setActive] = useState<string | null>(null);
   return (
-    <section className="bx-hero" aria-labelledby="beyond-title">
+    <section className="bx-hero" data-shape="note" data-glow="0.8" data-top="" aria-labelledby="beyond-title">
       <div className="shell bx-hero-copy">
         <h1 id="beyond-title" className="bx-title bx-rise">
-          Beyond Technology
+          <Title3D>Beyond Technology</Title3D>
         </h1>
         <div className="bx-rise">
-          <p className="bx-sub">A life shaped by creativity, exploration, and curiosity.</p>
-          <p className="bx-intro">Outside infrastructure and code, I play music, take photographs, film and edit, travel, and fly a drone.</p>
+          <p className="bx-sub">What I do when I&apos;m not fixing servers.</p>
+          <p className="bx-intro">I play music, take photos, make videos, travel and fly a drone.</p>
         </div>
       </div>
       <div className="shell">

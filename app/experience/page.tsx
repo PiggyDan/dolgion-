@@ -14,10 +14,10 @@ export default function ExperiencePage() {
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Experience" }])} />
-      <PageIntro
+      <PageIntro shape="steps"
         eyebrow="Experience"
-        title="Four technical roles, from remote-site support to group IT"
-        lead="I started with IT support at a mining exploration company and now support IT operations for a group of related companies. Along the way I've built software for the problems I kept running into."
+        title="From a mining site to IT for 11 companies"
+        lead="Four IT jobs so far. I started at a mining exploration company, and now I look after IT for a group of about 11 related companies. When I kept running into the same problem, I wrote software for it."
       />
 
       <section className="section shell" aria-label="Employment history">
@@ -55,7 +55,7 @@ export default function ExperiencePage() {
       </section>
 
       <section className="section shell" aria-labelledby="other-exp">
-        <SectionHead id="other-exp" index="Earlier" title="Other experience" />
+        <SectionHead id="other-exp" index="Earlier" title="Before IT" />
         <ul className="roles roles-compact">
           {otherExperience.map((o) => (
             <li key={o.role} className="role">
@@ -72,7 +72,7 @@ export default function ExperiencePage() {
       </section>
 
       <section className="section shell" aria-labelledby="edu">
-        <SectionHead id="edu" index="Education" title="Education" />
+        <SectionHead id="edu" index="Education" title="What I studied" />
         <div className="role">
           <div className="role-side">
             <p className="mono role-period">{education.degree}</p>

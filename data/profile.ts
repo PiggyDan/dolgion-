@@ -25,12 +25,11 @@ export const profile = {
   cv: { href: "/Dolgion_CV.pdf", file: "Daniel_Knight_Dolgion_Oldokh_CV.pdf" },
 };
 
-export const nav = [
+export const nav: { label: string; href: string; also?: string[] }[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Infrastructure", href: "/infrastructure" },
-  { label: "Software", href: "/software" },
-  { label: "Projects", href: "/projects" },
+  // one entry for all the work: /infrastructure and /software are detail pages linked from it
+  { label: "Work", href: "/projects", also: ["/infrastructure", "/software"] },
   { label: "Experience", href: "/experience" },
   { label: "Talent", href: "/talent" },
   { label: "Contact", href: "/contact" },
@@ -61,7 +60,7 @@ export const experience: Role[] = [
     period: "Apr 2026 – Present",
     context: "IT operations for a group of about 11 related companies",
     summary:
-      "I support IT operations across a group of related companies that share infrastructure, business systems and an IT function. The work runs from server hardware and the network edge down to individual users.",
+      "About 11 related companies share the same servers, systems and IT team, and I keep it all running. One hour it's a server disk or the firewall, the next it's someone's laptop.",
     bullets: [
       "Support infrastructure and end users across about 11 related companies, including Sakers Resources Mongolia, IDMN, MNService, Guulingovi, Erkhet Tunsh, Unud Tunsh, Tsagaankhad, Urnukh Undes and Zasagchandimani.",
       "Administer Windows 10/11 endpoints, Windows Server and Ubuntu Linux systems, including the servers behind the group's ERP.",
@@ -75,32 +74,32 @@ export const experience: Role[] = [
     scope: [
       {
         area: "Servers & virtualisation",
-        work: "Maintain Dell PowerEdge hosts and the Windows Server and Ubuntu machines on them: disk replacement, operating system reinstalls and host health checks.",
+        work: "I look after the Dell PowerEdge servers and the Windows Server and Ubuntu machines on them: swapping dead disks, reinstalling systems and checking their health.",
         tools: ["VMware ESXi", "Dell PowerEdge", "Windows Server", "Ubuntu"],
       },
       {
         area: "Network & security edge",
-        work: "Work with the Check Point firewall, NAT, routing and Remote Access VPN. Troubleshoot connectivity across offices and for remote users.",
+        work: "I work with the Check Point firewall, routing, NAT and VPN. When an office or someone at home can't connect, I find out why.",
         tools: ["Check Point", "Remote Access VPN", "NAT & routing", "Grandstream GWN.Cloud"],
       },
       {
         area: "Users & endpoints",
-        work: "Administer Windows 10/11 computers, accounts and access for staff, plus printers, Wi-Fi and IP telephony.",
+        work: "Windows computers, accounts and access for staff. Also the printers, the Wi-Fi and the phones.",
         tools: ["Active Directory", "Windows 10 / 11", "Microsoft 365"],
       },
       {
         area: "CCTV & access systems",
-        work: "Look after cameras and NVR recorders across sites, including recording, storage and remote viewing.",
+        work: "I look after the cameras and recorders at our sites, and make sure they're recording and can be viewed remotely.",
         tools: ["CCTV", "NVR", "Access systems"],
       },
       {
         area: "Business applications",
-        work: "Support the Odoo ERP and lead its in-progress migration from Odoo 13 to 19 Community on separate test servers. Production is untouched.",
+        work: "I support the Odoo ERP and lead its move from version 13 to 19 Community. It's still in progress, on separate test servers. The live system hasn't been touched.",
         tools: ["Odoo", "PostgreSQL", "Python"],
       },
       {
         area: "IT management",
-        work: "Manage equipment, set priorities by business impact and coordinate day-to-day technology operations with staff in each company.",
+        work: "I manage the equipment, decide what gets fixed first, and work with people in each company day to day.",
         tools: ["Multi-company operations", "ITCore helpdesk"],
       },
     ],
@@ -112,7 +111,7 @@ export const experience: Role[] = [
     period: "Mar 2025 – Mar 2026",
     context: "Multi-branch restaurant network",
     summary:
-      "Technology support for a restaurant network where downtime happens in front of customers: branch servers, point-of-sale terminals, self-service kiosks and back-office systems.",
+      "I kept the tech running in KFC restaurants: branch servers, tills, self-service kiosks and back-office systems. When something broke, customers saw it right away.",
     bullets: [
       "Kept branch servers, POS terminals, self-service kiosks and back-office systems running across the restaurant network.",
       "Set up the Macromatix back-office system (inventory, ordering, reporting): initial data import, configuration and user accounts, then supported it day to day.",
@@ -127,7 +126,7 @@ export const experience: Role[] = [
     location: "Ulaanbaatar, Mongolia",
     period: "Nov 2024 – Mar 2025",
     context: "Short-term role",
-    summary: "General IT support and a server rollout for a growing office.",
+    summary: "Everyday IT support for a growing office, and helping set up its new server.",
     bullets: [
       "Helped set up the company's new server and brought the office's computers onto it.",
       "Handled day-to-day technical support for staff.",
@@ -142,7 +141,7 @@ export const experience: Role[] = [
     period: "2022 – 2024",
     context: "Mining exploration company",
     summary:
-      "A combined IT support and operations role: office technology, user support and troubleshooting, alongside driving and operational support for the team.",
+      "Half IT, half driving. I looked after the office computers and network, helped people when things broke, and drove for the team.",
     bullets: [
       "Provided IT support for users, workstations, printers and the office network.",
       "Ran office technology operations and fixed problems on site, often without anyone to escalate to.",
@@ -156,7 +155,7 @@ export const otherExperience = [
   {
     role: "Delivery Truck Driver",
     period: "2017 – 2019",
-    text: "Commercial delivery driving. Early work experience in logistics, responsibility and keeping to a schedule.",
+    text: "I drove deliveries. It taught me to show up on time and take care of what people trust me with.",
   },
 ];
 
@@ -175,7 +174,7 @@ export type SkillGroup = { group: string; context: string; items: string[] };
 export const skills: SkillGroup[] = [
   {
     group: "Infrastructure",
-    context: "Used in my current and previous IT roles",
+    context: "What I've used at work, now and in earlier jobs.",
     items: [
       "Windows 10 / 11",
       "Windows Server",
@@ -192,7 +191,7 @@ export const skills: SkillGroup[] = [
   },
   {
     group: "Development",
-    context: "Used in ITCore, InfraScope, Steppeum, ANDURA and client sites",
+    context: "What I used to build ITCore, InfraScope, Steppeum, ANDURA and client sites.",
     items: [
       "TypeScript",
       "JavaScript",
@@ -218,19 +217,19 @@ export const skills: SkillGroup[] = [
 
 export const principles = [
   {
-    title: "Troubleshoot by layer",
-    text: "Start with what the user sees, then work down through application, database, operating system, network and firewall. Most problems that look like application bugs live somewhere else.",
+    title: "Work down, one layer at a time",
+    text: "I start with what the person sees, then check the app, the database, the system, the network and the firewall. A lot of \"the app is broken\" turns out to be something else.",
   },
   {
-    title: "Fix the cause, then write it down",
-    text: "Service comes back first. A problem is closed only when I know why it happened and have done what I can to stop it coming back.",
+    title: "Fix the real cause, then write it down",
+    text: "First I get people working again. Then I find out why it broke, and do what I can so it doesn't happen twice.",
   },
   {
-    title: "Keep test away from production",
-    text: "New systems are built and tested on separate servers and databases, never on the systems a business runs on.",
+    title: "Never test on the live system",
+    text: "I build and try new things on separate servers. The systems people are working on stay out of it.",
   },
   {
-    title: "Be precise about status",
-    text: "Planned, in progress and done are different things. I describe my work the way it actually is.",
+    title: "Say where things really stand",
+    text: "Planned, half done and done are three different things. If something isn't finished, I say so.",
   },
 ];

@@ -1,4 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import { ContactBand, PageIntro, ProjectCard, SectionHead, Tags } from "@/components/ui";
 import { otherWork, projects } from "@/data/projects";
@@ -6,11 +7,26 @@ import { profile } from "@/data/profile";
 import { breadcrumbs, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Projects",
+  title: "Work",
   description:
     "Case studies by Daniel Knight (Dolgion Oldokh): ITCore helpdesk SaaS, Steppeum, TravelWeb, enterprise IT operations, ANDURA, an Odoo migration and InfraScope.",
   path: "/projects",
 });
+
+const sides = [
+  {
+    href: "/infrastructure",
+    title: "The IT side",
+    text: "Servers, networks, firewall, cameras and helping people. What I look after, and how I find out what's wrong.",
+    tools: ["Windows Server", "VMware ESXi", "Check Point", "Ubuntu"],
+  },
+  {
+    href: "/software",
+    title: "The software side",
+    text: "Apps I plan, write, put online and look after, from the database to the screen.",
+    tools: ["TypeScript", "React", "Next.js", "PostgreSQL", "Python"],
+  },
+];
 
 export default function ProjectsPage() {
   const list = {
@@ -21,11 +37,11 @@ export default function ProjectsPage() {
   return (
     <>
       <JsonLd data={list} />
-      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Projects" }])} />
-      <PageIntro
-        eyebrow="Projects"
-        title="Work across infrastructure and software"
-        lead="Products I've built, systems I run and a migration in progress. Each case study says what I did myself and what state the project is really in."
+      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Work" }])} />
+      <PageIntro shape="windows"
+        eyebrow="Work"
+        title="Things I run and things I built"
+        lead="Some of this is my IT job, some of it is my own software. Each one tells you what I did myself and how finished it really is."
       />
 
       <section className="section shell" aria-label="Case studies">
@@ -36,8 +52,26 @@ export default function ProjectsPage() {
         </div>
       </section>
 
+      <section className="section shell" aria-labelledby="sides-title">
+        <SectionHead id="sides-title" index="In detail" title="Two sides of the same job" lead="Want more detail? Pick a side." />
+        <div className="sides">
+          {sides.map((s) => (
+            <article key={s.href} className="side">
+              <h3>
+                <Link href={s.href} className="stretched">
+                  {s.title}
+                </Link>
+              </h3>
+              <p>{s.text}</p>
+              <Tags items={s.tools} />
+              <ArrowRight size={22} aria-hidden="true" className="side-arrow" />
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="section shell" aria-labelledby="other-title">
-        <SectionHead id="other-title" index="Also built" title="Company and client websites" lead="Smaller projects without a full case study." />
+        <SectionHead id="other-title" index="Also built" title="Smaller websites" lead="For companies and one client." />
         <ul className="other-list">
           {otherWork.map((w) => (
             <li key={w.name} className="other-row">

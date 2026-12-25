@@ -20,28 +20,29 @@ export default function InfrastructurePage() {
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Infrastructure" }])} />
-      <PageIntro
-        eyebrow="01 — Infrastructure & Systems"
-        title="Keeping the technology a business runs on working"
-        lead="Day to day, I support IT operations for a group of about 11 related companies: servers and virtualisation, the network edge, endpoints, cameras and business applications, down to the person whose laptop won't boot."
+      <PageIntro shape="rack"
+        eyebrow="Work · The IT side"
+        title="I keep the systems running"
+        lead="I look after IT for about 11 related companies: the servers, the network, the firewall, the cameras, the business apps, and the person whose laptop won't turn on."
       >
         <div className="btn-row">
-          <TextLink href="/projects/enterprise-it-operations">Enterprise IT operations case study</TextLink>
-          <TextLink href="/experience">Experience</TextLink>
+          <TextLink href="/projects">All my work</TextLink>
+          <TextLink href="/projects/enterprise-it-operations">More about this job</TextLink>
+          <TextLink href="/software">The software side</TextLink>
         </div>
       </PageIntro>
 
       <div className="page-stage">
         <SceneSlot scene="topology" />
-        <p className="shell scene-note">Abstract 3D illustration of connected systems. Not a real network map.</p>
+        <p className="shell scene-note">Just a 3D picture of connected systems, not a real network map.</p>
       </div>
 
       <section className="section shell" aria-labelledby="env-title">
         <SectionHead
           id="env-title"
-          index="Environment"
-          title="The layers I work across"
-          lead="An anonymised view of the environment in my current role. It shows the kinds of systems involved, not the real topology."
+          index="Where I work"
+          title="What I look after"
+          lead="The kinds of systems in my current job, with the private details left out."
         />
         <LayerDiagram layers={ops.architecture.layers} note={ops.architecture.note} label="Anonymised infrastructure layers" />
       </section>
@@ -52,7 +53,7 @@ export default function InfrastructurePage() {
       </div>
 
       <section className="section shell" aria-labelledby="layers-title">
-        <SectionHead id="layers-title" index="Method" title="Troubleshooting by layer" lead="How I approach a problem I haven't seen before." />
+        <SectionHead id="layers-title" index="How I fix things" title="What I ask first" lead="When I see a problem for the first time, I go through these in order." />
         <ol className="trouble">
           {troubleshootingLayers.map((l, i) => (
             <li key={l.name} className="trouble-row">
@@ -65,7 +66,7 @@ export default function InfrastructurePage() {
       </section>
 
       <section className="section shell" aria-labelledby="inf-skills-title">
-        <SectionHead id="inf-skills-title" index="Skills" title="Infrastructure toolkit" lead={infra.context} />
+        <SectionHead id="inf-skills-title" index="Tools" title="What I work with" lead={infra.context} />
         <ul className="pill-cloud">
           {infra.items.map((s) => (
             <li key={s}>{s}</li>

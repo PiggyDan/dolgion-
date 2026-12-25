@@ -10,9 +10,13 @@ import { AdaptiveDpr, damp, Floor, StudioEnvironment, usePointer } from "../kit"
 import { isPosterMode, type Tier } from "../quality";
 import { Bow, Guitar, Harmonica, Piano, Violin } from "./Instruments";
 import { CinemaCamera, Drone, Globe, StillsCamera, type GlobeMarker } from "./Objects";
+import { FlightScene } from "./Flight";
 import { useCreativeMaterials, WARM, type CreativeMaterials } from "./materials";
 
 export type CreativeScene = "exhibit" | "studio" | "cinema" | "globe" | "drone";
+
+/** metres, metres per second, degrees */
+export type Telemetry = { alt: number; speed: number; heading: number; tilt: number };
 
 export type CreativeControl = {
   /** accumulated drag rotation, radians */
@@ -20,6 +24,8 @@ export type CreativeControl = {
   pitch: number;
   /** drone propellers: 0 parked, 1 flying */
   spin: number;
+  /** drone camera view: live readings for the on-screen display */
+  onTelemetry?: (t: Telemetry) => void;
   invalidate?: () => void;
 };
 
@@ -35,6 +41,8 @@ export type CreativeCanvasProps = {
   markers?: GlobeMarker[];
   routes?: [number, number][][];
   control?: MutableRefObject<CreativeControl>;
+  /** drone scene only: see through the drone's own camera */
+  onboard?: boolean;
 };
 
 const BG = "#08090b";
@@ -498,7 +506,8 @@ export default function CreativeCanvas(props: CreativeCanvasProps) {
       {scene === "studio" && <Studio tier={tier} still={still} selected={props.selected} onSelect={props.onSelect} />}
       {scene === "cinema" && <CinemaScene tier={tier} still={still} />}
       {scene === "globe" && <GlobeScene still={still} selected={props.selected} onSelect={props.onSelect} markers={props.markers} routes={props.routes} control={control} />}
-      {scene === "drone" && <DroneScene tier={tier} still={still} control={control} />}
+      {scene === "drone" && !props.onboard && <DroneScene tier={tier} still={still} control={control} />}
+      {scene === "drone" && props.onboard && <FlightScene high={tier === "high"} still={still} control={control} />}
       <AdaptiveDpr min={1} max={maxDpr} enabled={!poster && !still} />
       <Bridge control={control} />
       <FirstFrame onReady={onReady} />

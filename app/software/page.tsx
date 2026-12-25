@@ -1,7 +1,7 @@
 import AreaList, { AreaIndex } from "@/components/AreaList";
 import JsonLd from "@/components/JsonLd";
 import SceneSlot from "@/components/scene/SceneSlot";
-import { ContactBand, Figure, PageIntro, ProjectCard, SectionHead } from "@/components/ui";
+import { ContactBand, Figure, PageIntro, ProjectCard, SectionHead, TextLink } from "@/components/ui";
 import { softwareAreas } from "@/data/disciplines";
 import { getProject } from "@/data/projects";
 import { skills } from "@/data/profile";
@@ -20,15 +20,20 @@ export default function SoftwarePage() {
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Software" }])} />
-      <PageIntro
-        eyebrow="02 — Software Engineering"
-        title="Building complete applications, end to end"
-        lead="I build the tools that are missing: a helpdesk SaaS, learning and travel platforms, an e-commerce engine and open-source monitoring. I design the data model, write the code, deploy it and keep it running."
-      />
+      <PageIntro shape="code"
+        eyebrow="Work · The software side"
+        title="I build the whole app"
+        lead="A helpdesk, a language-learning site, a travel site, an online shop and a monitoring tool. I plan the data, write the code, put it online and look after it."
+      >
+        <div className="btn-row">
+          <TextLink href="/projects">All my work</TextLink>
+          <TextLink href="/infrastructure">The IT side</TextLink>
+        </div>
+      </PageIntro>
 
       <div className="page-stage">
         <SceneSlot scene="layers" />
-        <p className="shell scene-note">3D panes carry real screenshots of ITCore, Steppeum Learn and ANDURA. Full-size captures follow below.</p>
+        <p className="shell scene-note">The screens in this 3D picture are real: ITCore, Steppeum Learn and ANDURA. Bigger versions are below.</p>
       </div>
 
       <section className="shell showcase" aria-label="Screenshots of live products">
@@ -47,7 +52,7 @@ export default function SoftwarePage() {
       </div>
 
       <section className="section shell" aria-labelledby="sw-projects-title">
-        <SectionHead id="sw-projects-title" index="Case studies" title="Software I've built" />
+        <SectionHead id="sw-projects-title" index="Projects" title="What I've built" />
         <div className="work-grid">
           {built.map((p, i) => (
             <ProjectCard key={p.slug} project={p} large={i === 0} />
@@ -56,7 +61,7 @@ export default function SoftwarePage() {
       </section>
 
       <section className="section shell" aria-labelledby="sw-skills-title">
-        <SectionHead id="sw-skills-title" index="Skills" title="Development toolkit" lead={dev.context} />
+        <SectionHead id="sw-skills-title" index="Tools" title="What I build with" lead={dev.context} />
         <ul className="pill-cloud">
           {dev.items.map((s) => (
             <li key={s}>{s}</li>

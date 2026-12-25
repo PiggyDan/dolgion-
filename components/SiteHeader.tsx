@@ -18,6 +18,9 @@ export default function SiteHeader() {
   useEffect(() => {
     if (!open) return;
     document.documentElement.classList.add("menu-open");
+    // the menu covers the page, so the keyboard stays out of what is behind it
+    const behind = document.querySelectorAll<HTMLElement>("#main, .footer");
+    behind.forEach((el) => (el.inert = true));
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -27,12 +30,14 @@ export default function SiteHeader() {
     window.addEventListener("keydown", onKey);
     return () => {
       document.documentElement.classList.remove("menu-open");
+      behind.forEach((el) => (el.inert = false));
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
   const close = () => setOpen(false);
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
+  const isActive = (href: string, also: string[] = []) =>
+    href === "/" ? pathname === "/" : [href, ...also].some((h) => pathname === h || pathname.startsWith(`${h}/`));
 
   return (
     <header className="header">
@@ -42,22 +47,6 @@ export default function SiteHeader() {
           <span className="brand-name">{profile.name}</span>
         </Link>
 
-        <nav className="nav" aria-label="Main">
-          <ul>
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <Link className="btn btn-sm btn-ghost header-cta" href="/resume" aria-current={isActive("/resume") ? "page" : undefined}>
-          Resume
-        </Link>
-
         <button
           ref={buttonRef}
           type="button"
@@ -65,17 +54,18 @@ export default function SiteHeader() {
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          aria-controls="mobile-menu"
+          aria-controls="site-menu"
         >
-          {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          {open ? "Close" : "Menu"}
+          {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
         </button>
       </div>
 
-      <nav id="mobile-menu" className="mobile-menu" hidden={!open} aria-label="Mobile">
+      <nav id="site-menu" className="site-menu" hidden={!open} aria-label="Main">
         <ul className="shell">
           {nav.map((item) => (
             <li key={item.href}>
-              <Link onClick={close} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+              <Link onClick={close} href={item.href} aria-current={isActive(item.href, item.also) ? "page" : undefined}>
                 {item.label}
               </Link>
             </li>
@@ -86,7 +76,7 @@ export default function SiteHeader() {
             </Link>
           </li>
         </ul>
-        <p className="shell mobile-meta">
+        <p className="shell site-menu-meta">
           {profile.location} · {profile.availability}
         </p>
       </nav>

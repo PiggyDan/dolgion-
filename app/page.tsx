@@ -1,283 +1,240 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
-import { ContactBand, ScopeGrid, StatusBadge, Tags, TextLink } from "@/components/ui";
-import { worldInfrastructure, worldSoftware, type WorldItem } from "@/data/disciplines";
+import { ArrowUpRight } from "lucide-react";
+import LocalClock from "@/components/home/LocalClock";
+import Title3D from "@/components/Title3D";
+import { worldInfrastructure, worldSoftware } from "@/data/disciplines";
 import { experience, profile } from "@/data/profile";
-import { getProject, projects, type Project } from "@/data/projects";
+import { getProject, type Project } from "@/data/projects";
 
-// Home: who I am and real work first, then experience, the two disciplines and the projects.
-// No 3D here on purpose: the hero shows the actual ITCore product screen.
+// Home: name and role first, then the work, the two disciplines, experience and contact.
+// The look (dots, bracket labels, big capitals) lives in theme.css. data-shape picks the 3D object
+// behind each section (components/scene/DotScene).
 
-function WorldList({ items }: { items: WorldItem[] }) {
-  return (
-    <ul className="world-list">
-      {items.map((it) => (
-        <li key={it.name}>
-          <span className="world-item">{it.name}</span>
-          <span className="world-note">{it.note}</span>
-        </li>
-      ))}
-    </ul>
-  );
+const ORDER = ["itcore", "enterprise-it-operations", "steppeum-learn", "travelweb", "andura", "odoo-migration", "infrascope"];
+
+function Label({ children }: { children: React.ReactNode }) {
+  return <p className="hx-label">[ {children} ]</p>;
 }
 
-function Reel({ project, flip }: { project: Project; flip: boolean }) {
-  const live = project.links.find((l) => l.href.startsWith("http") && !l.href.includes("github.com"));
-  const tags = project.stack.flatMap((g) => g.items).slice(0, 6);
+function Row({ project }: { project: Project }) {
+  const live = project.links.find((l) => l.href.startsWith("http"));
+  const shots = [project.cover, ...project.shots].filter((s) => s !== undefined);
+  const tools = project.stack.flatMap((g) => g.items).slice(0, 6);
   return (
-    <article className={`reel reel-${project.slug}${flip ? " reel-flip" : ""}`}>
-      <div className="reel-media" data-clip>
-        <div className="reel-media-inner">
-          <Image
-            src={project.cover!.src}
-            width={project.cover!.width}
-            height={project.cover!.height}
-            alt={project.cover!.alt}
-            sizes="(max-width: 900px) 100vw, 720px"
-          />
+    <details className="hx-row" name="work">
+      <summary>
+        <h3>{project.name}</h3>
+        <span className="hx-chips">
+          {project.kicker.split(" · ").map((k) => (
+            <span key={k}>{k}</span>
+          ))}
+        </span>
+        <span className="hx-plus" aria-hidden="true" />
+        <span className="hx-strip" aria-hidden="true">
+          {shots.length > 0
+            ? shots.map((s) => <Image key={s.src} src={s.src} alt="" width={s.width} height={s.height} sizes="220px" />)
+            : tools.map((t) => (
+                <span key={t} className="hx-tile">
+                  {t}
+                </span>
+              ))}
+        </span>
+      </summary>
+      <div className="hx-open">
+        <div className="hx-open-copy">
+          <p className="hx-open-head">{project.headline}</p>
+          <dl>
+            <div>
+              <dt>Problem</dt>
+              <dd>{project.brief.problem}</dd>
+            </div>
+            <div>
+              <dt>Solution</dt>
+              <dd>{project.brief.solution}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>{project.status.label}</dd>
+            </div>
+          </dl>
+          <div className="hx-btns">
+            <Link className="hx-btn is-solid" href={`/projects/${project.slug}`}>
+              Case study<span className="sr-only">: {project.name}</span>
+            </Link>
+            {live && (
+              <a className="hx-btn" href={live.href} target="_blank" rel="noopener noreferrer">
+                {live.href.includes("github.com") ? "GitHub" : "Live site"} <ArrowUpRight size={12} aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+          </div>
         </div>
+        {project.cover && (
+          <Image src={project.cover.src} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} sizes="(min-width: 900px) 55vw, 100vw" />
+        )}
       </div>
-      <div className="reel-copy">
-        <p className="reel-index" data-reveal>
-          <span className="mono">{project.index}</span>
-          <span>{project.kicker}</span>
-        </p>
-        <h3 className="reel-title" data-reveal>
-          <Link href={`/projects/${project.slug}`}>{project.name}</Link>
-        </h3>
-        <p className="reel-headline" data-reveal>
-          {project.headline}
-        </p>
-        <dl className="reel-brief" data-reveal>
-          <div>
-            <dt>Problem</dt>
-            <dd>{project.brief.problem}</dd>
-          </div>
-          <div>
-            <dt>Solution</dt>
-            <dd>{project.brief.solution}</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd>
-              <StatusBadge label={project.status.label} tone={project.status.tone} />
-            </dd>
-          </div>
-        </dl>
-        <div data-reveal>
-          <Tags items={tags} />
-        </div>
-        <div className="btn-row reel-links" data-reveal>
-          <Link className="btn btn-sm btn-ghost" href={`/projects/${project.slug}`}>
-            Case study <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-          {live && (
-            <a className="text-link" href={live.href} target="_blank" rel="noopener noreferrer">
-              Live site <ArrowUpRight size={14} aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          )}
-        </div>
-      </div>
-    </article>
+    </details>
   );
 }
 
 export default function HomePage() {
-  const reel = ["itcore", "steppeum-learn", "travelweb", "andura"].map((s) => getProject(s)!);
-  const [current, ...previous] = experience;
-
   return (
-    <>
+    <div className="hx">
       {/* ------------------------------------------------------------ hero */}
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="shell hero-inner">
-          <div className="hero-copy">
-            <h1 id="hero-title" className="hero-heading">
-              <span className="hero-name">{profile.name}</span>
-              <span className="hero-official">{profile.officialName}</span>
-            </h1>
-            <p className="hero-role">
+      <section className="hx-hero" aria-labelledby="hero-title" data-shape="rack" data-x="0.63" data-top="">
+        <div className="hx-wrap hx-hero-main">
+          <div>
+            <p className="hx-label hx-roles">
               {profile.titles.map((t) => (
-                <span key={t}>{t}</span>
+                <span key={t}>[ {t} ]</span>
               ))}
             </p>
-            <p className="hero-lead">
-              I manage and support IT for a group of about 11 related companies, from VMware hosts and the Check Point firewall to the people who use them. I
-              also build and ship full-stack software, including ITCore, my own helpdesk SaaS.
+            <h1 id="hero-title">
+              <Title3D>{profile.name}</Title3D>
+            </h1>
+            <p className="hx-official">{profile.officialName}</p>
+          </div>
+          <div className="hx-intro">
+            <p>
+              I look after IT for a group of about 11 related companies. I also build my own software, like ITCore, a helpdesk app.
             </p>
-            <div className="btn-row hero-ctas">
-              <Link className="btn btn-primary" href="/projects">
-                See my work <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <a className="btn btn-ghost" href={profile.cv.href} download={profile.cv.file}>
-                <Download size={16} aria-hidden="true" /> Download CV
+            <div className="hx-btns">
+              <a className="hx-btn is-solid" href="#work">
+                See my work
+              </a>
+              <a className="hx-btn" href={profile.cv.href} download={profile.cv.file}>
+                Download CV
               </a>
             </div>
-            <ul className="hero-links" aria-label="Contact and profiles">
-              <li>
-                <a href={`mailto:${profile.email}`}>Email</a>
-              </li>
-              <li>
-                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-                  LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-              <li>
-                <a href={profile.github} target="_blank" rel="noopener noreferrer">
-                  GitHub<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            </ul>
-            <p className="hero-meta">
-              <span className="avail-dot" aria-hidden="true" />
-              {profile.location}. Open to remote work, relocation and international contracts.
-            </p>
           </div>
-          <figure className="hero-shot">
-            <Link href="/projects/itcore" aria-label="ITCore case study">
-              <Image
-                src="/images/projects/itcore-app.jpg"
-                width={2238}
-                height={1054}
-                alt="ITCore helpdesk screen with ticket counts, recent tickets, device health and tickets per day"
-                priority
-                sizes="(max-width: 1000px) 100vw, 760px"
-              />
-            </Link>
-            <figcaption>ITCore, the IT helpdesk SaaS I designed and built. Shown with sample data.</figcaption>
-          </figure>
         </div>
-        <div className="shell">
-          <dl className="glance">
-            <div>
-              <dt>Related companies supported</dt>
-              <dd>About 11</dd>
-            </div>
-            <div>
-              <dt>IT roles since 2022</dt>
-              <dd>{experience.length}</dd>
-            </div>
-            <div>
-              <dt>Documented case studies</dt>
-              <dd>{projects.length}</dd>
-            </div>
-            <div>
-              <dt>Working languages</dt>
-              <dd>{profile.languages.map((l) => l.name).join(", ")}</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ experience */}
-      <section className="section home-exp" aria-labelledby="exp-title">
-        <div className="shell">
-          <div className="section-head">
-            <div>
-              <p className="eyebrow">Professional experience</p>
-              <h2 id="exp-title">IT management across about 11 related companies</h2>
-            </div>
-            <TextLink href="/experience">Full experience</TextLink>
-          </div>
-          <div className="now">
-            <div className="now-side">
-              <p className="mono now-period">{current.period}</p>
-              <h3 className="now-role">{current.role}</h3>
-              <p className="now-company">{current.company}</p>
-              <p className="muted now-summary">{current.summary}</p>
-              <TextLink href="/projects/enterprise-it-operations">Read the case study</TextLink>
-            </div>
-            <ScopeGrid scope={current.scope!} />
-          </div>
-          <ol className="timeline" aria-label="Previous roles">
-            {previous.map((r) => (
-              <li key={r.company + r.period} className="timeline-row">
-                <span className="timeline-period mono">{r.period}</span>
-                <span>
-                  <span className="timeline-role">{r.role}</span>
-                  <span className="timeline-company">{r.company}</span>
-                </span>
-                <span className="timeline-text">{r.summary}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ disciplines */}
-      <section className="section" aria-labelledby="skills-title">
-        <div className="shell">
-          <div className="section-head">
-            <h2 id="skills-title">Two disciplines, one engineer</h2>
-          </div>
-          <div className="worlds">
-            <div>
-              <h3 className="worlds-title">IT infrastructure &amp; enterprise operations</h3>
-              <p className="muted">My day job: the systems a business runs on, down to the person whose laptop won&apos;t boot.</p>
-              <WorldList items={worldInfrastructure} />
-              <TextLink href="/infrastructure">Infrastructure portfolio</TextLink>
-            </div>
-            <div>
-              <h3 className="worlds-title">Software engineering</h3>
-              <p className="muted">Complete applications: data model, API, interface, deployment and upkeep.</p>
-              <WorldList items={worldSoftware} />
-              <TextLink href="/software">Software portfolio</TextLink>
-            </div>
+        <div className="hx-wrap">
+          <div className="hx-bar">
+            <span>{profile.location}</span>
+            <LocalClock />
+            <span>Open to remote &amp; relocation</span>
+            <span className="hx-bar-links">
+              <a href={`mailto:${profile.email}`}>Email +</a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn +<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer">
+                GitHub +<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </span>
           </div>
         </div>
       </section>
 
       {/* ------------------------------------------------------------ work */}
-      <section id="work" className="chapter-work" aria-labelledby="work-title">
-        <div className="shell">
-          <div className="work-head">
-            <h2 id="work-title" className="world-title" data-reveal>
-              What I&apos;ve built and run.
-            </h2>
-            <p className="world-lead" data-reveal>
-              Each project states the problem, the solution and where it really stands, including what hasn&apos;t happened yet.
-            </p>
+      <section id="work" className="hx-work" data-shape="windows" data-glow="0.5" aria-labelledby="work-title">
+        <div className="hx-wrap hx-statement">
+          <h2 id="work-title" className="hx-lead lit">
+            I keep companies online, and I build my own software. These are the real projects: what works, and what still isn&apos;t finished.
+          </h2>
+          <Label>Projects ({ORDER.length})</Label>
+        </div>
+        <div className="hx-rows">
+          {ORDER.map((slug) => (
+            <Row key={slug} project={getProject(slug)!} />
+          ))}
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------ disciplines */}
+      <section className="hx-wrap hx-do" aria-labelledby="do-title" data-shape="code" data-x="0.72">
+        <h2 id="do-title" className="hx-big">
+          <Title3D>What I actually do.</Title3D>
+        </h2>
+        <p className="hx-lead lit">
+          At work, I look after servers, networks and the laptop that won&apos;t turn on. When I write software, I do the whole thing: the database, the screens,
+          putting it online, and fixing it later.
+        </p>
+        <div className="hx-cols">
+          <div>
+            <h3 className="hx-label">[ Infrastructure ]</h3>
+            <ul>
+              {worldInfrastructure.map((w) => (
+                <li key={w.name}>{w.name}</li>
+              ))}
+            </ul>
+            <Link className="hx-btn" href="/infrastructure">
+              Infrastructure <ArrowUpRight size={12} aria-hidden="true" />
+            </Link>
           </div>
-          <div className="reels">
-            {reel.map((p, i) => (
-              <Reel key={p.slug} project={p} flip={i % 2 === 1} />
-            ))}
-          </div>
-          <div className="work-more" data-reveal>
-            <TextLink href="/projects">All seven projects</TextLink>
+          <div>
+            <h3 className="hx-label">[ Software ]</h3>
+            <ul>
+              {worldSoftware.map((w) => (
+                <li key={w.name}>{w.name}</li>
+              ))}
+            </ul>
+            <Link className="hx-btn" href="/software">
+              Software <ArrowUpRight size={12} aria-hidden="true" />
+            </Link>
           </div>
         </div>
+      </section>
+
+      {/* ------------------------------------------------------------ experience */}
+      <section className="hx-exp" data-shape="steps" data-glow="0.28" aria-labelledby="exp-title">
+        <div className="hx-wrap hx-exp-head">
+          <h2 id="exp-title" className="hx-big">
+            <Title3D>Experience.</Title3D>
+          </h2>
+          <Link className="hx-btn" href="/experience">
+            Full experience <ArrowUpRight size={12} aria-hidden="true" />
+          </Link>
+        </div>
+        <ol>
+          {experience.map((r) => (
+            <li key={r.company + r.period}>
+              <div className="hx-wrap hx-job">
+                <span className="hx-label">{r.period}</span>
+                <div>
+                  <h3>{r.role}</h3>
+                  <p>{r.company}</p>
+                </div>
+                <p className="hx-job-text">{r.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* ------------------------------------------------------------ beyond technology */}
-      <section className="home-beyond" aria-labelledby="beyond-teaser-title">
-        <div className="shell home-beyond-inner">
-          <div className="home-beyond-photo" data-reveal>
-            <Image src="/images/beyond/dolgion-guitar.webp" alt="Daniel Knight playing an acoustic guitar" width={1536} height={1024} sizes="(min-width: 900px) 45vw, 100vw" />
-          </div>
-          <div>
-            <p className="eyebrow">Beyond Technology</p>
-            <h2 id="beyond-teaser-title" data-reveal>
-              A life shaped by creativity, exploration, and curiosity.
-            </h2>
-            <p className="muted" data-reveal>
-              Away from servers and code, I play music, take photographs, film, travel and fly a drone.
-            </p>
-            <ul data-reveal>
-              {["Music", "Photography", "Film", "Travel", "Drone"].map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-            <div data-reveal>
-              <TextLink href="/talent">Step inside</TextLink>
-            </div>
+      <section className="hx-wrap hx-beyond" data-shape="note" data-x="0.3" data-glow="0.6" aria-labelledby="beyond-title">
+        <div>
+          <Label>Beyond technology</Label>
+          <h2 id="beyond-title" className="hx-lead lit">
+            Away from servers and code, I play music, take photographs, film, travel and fly a drone.
+          </h2>
+          <Link className="hx-btn" href="/talent">
+            Step inside <ArrowUpRight size={12} aria-hidden="true" />
+          </Link>
+        </div>
+        <Image src="/images/beyond/dolgion-guitar.webp" alt="Daniel Knight playing an acoustic guitar" width={1536} height={1024} sizes="(min-width: 900px) 55vw, 100vw" />
+      </section>
+
+      {/* ------------------------------------------------------------ contact */}
+      <section className="hx-wrap hx-contact" data-shape="envelope" data-x="0.68" aria-labelledby="contact-title">
+        <h2 id="contact-title" className="hx-big">
+          <Title3D>{"Let's work together."}</Title3D>
+        </h2>
+        <div>
+          <Label>Get in touch</Label>
+          <p>Need someone for IT or software? I can work remotely or move, and I&apos;m open to international contracts.</p>
+          <div className="hx-btns">
+            <a className="hx-btn is-solid" href={`mailto:${profile.email}?subject=Opportunity%20for%20Daniel%20Knight`}>
+              Email me
+            </a>
+            <a className="hx-btn" href={profile.cv.href} download={profile.cv.file}>
+              Download CV
+            </a>
           </div>
         </div>
       </section>
-
-      <ContactBand />
-    </>
+    </div>
   );
 }

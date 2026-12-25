@@ -6,12 +6,12 @@
 // - Anything with `placeholder: true` is shown as an empty, clearly labelled frame. Replace the
 //   entry with your real file and remove the flag. Never point a placeholder at someone else's work.
 // - Anything with `sample` is licensed stock media (public domain / CC0, from Wikimedia Commons)
-//   standing in until you have your own. It is always labelled "Sample" with its author and
-//   licence on the page. Replace it with your own file and delete the `sample` field.
+//   standing in until you have your own. It is always labelled "Sample" on the page (recordings also
+//   show the author). Keep the author and source here. Replace it with your own file and delete the `sample` field.
 // - Only add facts you can stand behind: real places you visited, real gear, real recordings.
 //   Leave optional fields out rather than guessing (camera, lens, year, location...).
 
-/** Licensed stand-in media: shown with a visible "Sample" label and credit. */
+/** Licensed stand-in media: shown with a visible "Sample" label. */
 export type Sample = { by: string; license: "CC0" | "Public domain"; source: string };
 
 export type DisciplineKey = "music" | "photography" | "film" | "travel" | "drone";
@@ -272,4 +272,4 @@ export const droneWork: DroneItem[] = [
 ];
 
 /** Shown under the drone model. Keep it to what you can verify. */
-export const droneNote = "I fly a drone for aerial photography and video.";
+export const droneNote = "I fly a drone to take photos and video from above. Try the camera view.";

@@ -74,22 +74,22 @@ for (const w of widths) {
     const name = (r === "/" ? "home" : r.slice(1).replaceAll("/", "_")) + `@${w}.png`;
     if ([1440, 390].includes(w) || r === "/") await page.screenshot({ path: path.join(outDir, name), fullPage: true });
   }
-  // mobile menu
-  if (w <= 768) {
+  // menu: one button at every width
+  {
     await page.goto(base + "/", { waitUntil: "networkidle" });
     const btn = page.getByRole("button", { name: "Open menu" });
     if (!(await btn.isVisible())) problems.push(`${w}px: menu button not visible`);
     else {
       await btn.click();
-      const menu = page.locator("#mobile-menu");
+      const menu = page.locator("#site-menu");
       const box = await menu.boundingBox();
       if (!box || box.height < 300) problems.push(`${w}px: menu did not open (height ${box?.height})`);
-      if (w === 390) await page.screenshot({ path: path.join(outDir, `menu-open@${w}.png`) });
+      if (w === 390 || w === 1440) await page.screenshot({ path: path.join(outDir, `menu-open@${w}.png`) });
       await page.keyboard.press("Escape");
       if (await menu.isVisible()) problems.push(`${w}px: Escape did not close menu`);
       await btn.click();
-      await menu.getByRole("link", { name: "Infrastructure" }).click();
-      await page.waitForURL("**/infrastructure");
+      await menu.getByRole("link", { name: "Work" }).click();
+      await page.waitForURL("**/projects");
       if (await menu.isVisible()) problems.push(`${w}px: menu stayed open after navigation`);
     }
   }
@@ -120,9 +120,12 @@ const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch:
 for (const [label, opts] of [["home desktop", desk], ["home phone", phone], ["home reduced motion", { ...desk, reducedMotion: "reduce" }]]) {
   await scene(label, "/", opts, async (page) => {
     await page.waitForTimeout(1500);
-    if (await page.locator("canvas").count()) throw new Error("the home page should not load 3D");
-    if (!(await page.locator(".hero-shot img").evaluate((i) => i.complete && i.naturalWidth > 0))) throw new Error("hero screenshot not shown");
-    notes.push(`${label}: product screenshot in the hero, no canvas`);
+    await page.locator(".hx-dots[data-ready]").waitFor({ timeout: 15000 });
+    if (!(await page.locator("h1").innerText()).match(/daniel knight/i)) throw new Error("name missing from the hero");
+    const row = page.locator(".hx-row").first();
+    await row.locator("summary").click();
+    if (!(await row.getByRole("link", { name: /case study/i }).isVisible())) throw new Error("project row did not open");
+    notes.push(`${label}: dotted hero drawn, project row opens`);
   });
 }
 for (const slug of ["itcore", "steppeum-learn", "andura", "travelweb", "enterprise-it-operations"]) {
@@ -135,10 +138,13 @@ for (const slug of ["itcore", "steppeum-learn", "andura", "travelweb", "enterpri
 }
 if (process.env.SCENES !== "0") notes.push("case studies: project scenes reached first frame");
 await scene("nav", "/", desk, async (page) => {
+  await page.getByRole("button", { name: "Open menu" }).click();
   const labels = await page.locator("nav[aria-label=Main] a").allInnerTexts();
-  const want = ["HOME", "ABOUT", "INFRASTRUCTURE", "SOFTWARE", "PROJECTS", "EXPERIENCE", "TALENT", "CONTACT"];
+  const want = ["HOME", "ABOUT", "WORK", "EXPERIENCE", "TALENT", "CONTACT", "RESUME"];
   if (labels.map((l) => l.trim().toUpperCase()).join() !== want.join()) throw new Error(`nav is ${labels.join(", ")}`);
-  if (!(await page.locator(".header-cta").isVisible())) throw new Error("resume CTA hidden");
+  if (await page.evaluate(() => !document.querySelector("#main").inert)) throw new Error("page behind the open menu can still be reached");
+  await page.keyboard.press("Escape");
+  if (await page.evaluate(() => document.querySelector("#main").inert)) throw new Error("page still blocked after the menu closed");
   await page.mouse.wheel(0, 3000);
   await page.waitForTimeout(500);
   if (!(await page.locator(".header").isVisible())) throw new Error("header not visible after scrolling");
@@ -170,9 +176,9 @@ await scene("beyond desktop", "/talent", desk, async (page) => {
   await showSel(page, "#photography .bx-filter");
   await page.getByRole("button", { name: "Travel", exact: true }).click();
   if ((await page.locator(".bx-photo").count()) !== 2) throw new Error("Travel filter did not narrow the gallery");
-  // every sample is credited on the page
+  // every sample is labelled on the page
   await page.getByRole("button", { name: "All", exact: true }).click();
-  if ((await page.locator(".bx-photo").count()) !== (await page.locator(".bx-photo .sample-credit").count())) throw new Error("a sample photo has no credit");
+  if ((await page.locator(".bx-photo").count()) !== (await page.locator(".bx-photo .sample-credit").count())) throw new Error("a sample photo has no label");
   await page.getByRole("button", { name: "All", exact: true }).click();
   const n = await page.locator(".bx-photo").count();
   const first = page.locator(".bx-photo-btn").first();
@@ -219,6 +225,13 @@ await scene("beyond desktop", "/talent", desk, async (page) => {
   await page.mouse.down();
   await page.mouse.move(box.x + box.width / 2 + 160, box.y + box.height / 2 + 40, { steps: 8 });
   await page.mouse.up();
+  // the drone's own camera: live readings, then back
+  const cam = page.getByRole("button", { name: "Camera view", exact: true });
+  await cam.click();
+  await page.waitForFunction(() => parseFloat(document.querySelector("[data-hud=speed]")?.textContent ?? "0") > 0, null, { timeout: 30000 });
+  await page.screenshot({ path: path.join(outDir, "beyond-drone-camera@1440.png") });
+  await cam.click();
+  if (await page.locator(".bx-hud").count()) throw new Error("camera view did not close");
   await land.click();
   // every button has an accessible name
   const unnamed = await page.evaluate(() => [...document.querySelectorAll("button")].filter((b) => !(b.getAttribute("aria-label") || b.textContent || "").trim()).length);
@@ -247,7 +260,7 @@ await scene("beyond reduced motion", "/talent", { ...desk, reducedMotion: "reduc
 });
 await scene("beyond no WebGL", "/talent?tier=none", desk, async (page) => {
   await page.waitForTimeout(2000);
-  if (await page.locator("canvas").count()) throw new Error("canvas rendered with tier=none");
+  if (await page.locator(".creative-slot canvas").count()) throw new Error("canvas rendered with tier=none");
   const ok = await page.locator('.creative-slot[data-scene="exhibit"] img.scene-poster').evaluate((i) => i.complete && i.naturalWidth > 0);
   if (!ok) throw new Error("exhibit poster not shown");
   await showSel(page, "#music .bx-panel");

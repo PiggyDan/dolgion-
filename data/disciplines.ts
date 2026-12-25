@@ -13,7 +13,7 @@ export const infrastructureAreas: Area[] = [
   {
     id: "systems-administration",
     title: "Systems Administration",
-    lead: "Keeping the systems a business depends on patched, healthy and recoverable, and knowing what each one is for.",
+    lead: "I keep the servers updated and healthy, make sure we can recover them, and know what each one is for.",
     work: [
       "Administer servers and endpoints across a group of related companies.",
       "Rebuild systems after hardware failure and bring services back with as little downtime as possible.",
@@ -25,7 +25,7 @@ export const infrastructureAreas: Area[] = [
   {
     id: "windows-infrastructure",
     title: "Windows Infrastructure",
-    lead: "Most users I support work on Windows, so most problems start there.",
+    lead: "Most people I help use Windows, so that's where most problems start.",
     work: [
       "Windows 10/11 deployment, rebuilds, updates and troubleshooting.",
       "Windows Server and Active Directory: user and computer accounts, groups and access.",
@@ -37,7 +37,7 @@ export const infrastructureAreas: Area[] = [
   {
     id: "linux-administration",
     title: "Linux Administration",
-    lead: "Ubuntu servers for business applications and test environments.",
+    lead: "Ubuntu servers for business apps and for testing.",
     work: [
       "Built and maintain the Ubuntu 24.04 test application server for the Odoo 19 migration.",
       "PostgreSQL 16 on a separate test database server.",
@@ -49,7 +49,7 @@ export const infrastructureAreas: Area[] = [
   {
     id: "virtualization",
     title: "Virtualization",
-    lead: "Production workloads run as virtual machines on Dell PowerEdge hosts.",
+    lead: "The live systems run as virtual machines on Dell PowerEdge servers.",
     work: [
       "Operate VMware ESXi hosts and their Windows Server and Ubuntu VMs.",
       "Replace failed SSDs and HDDs, reinstall operating systems and check host health.",
@@ -59,7 +59,7 @@ export const infrastructureAreas: Area[] = [
   {
     id: "network-infrastructure",
     title: "Network Infrastructure",
-    lead: "Offices, Wi-Fi, telephony and cameras all depend on a network that has to just work.",
+    lead: "Offices, Wi-Fi, phones and cameras all need the network. Nobody notices it until it stops.",
     work: [
       "Troubleshoot connectivity across offices: addressing, DNS, DHCP and routing.",
       "Wi-Fi and switching managed through Grandstream GWN.Cloud.",
@@ -70,7 +70,7 @@ export const infrastructureAreas: Area[] = [
   {
     id: "firewall-and-vpn",
     title: "Firewall and VPN",
-    lead: "The edge of the network, and the remote access that runs through it.",
+    lead: "The front door of the network, and how people get in from outside.",
     work: [
       "Work with the Check Point security gateway: firewall policy, NAT and routing.",
       "Support Remote Access VPN for staff who reach internal systems from outside the office.",
@@ -80,7 +80,7 @@ export const infrastructureAreas: Area[] = [
   {
     id: "infrastructure-monitoring",
     title: "Infrastructure Monitoring",
-    lead: "Finding out before the users do.",
+    lead: "I'd rather find the problem before someone calls me about it.",
     work: [
       "Check the health of VMware ESXi hosts and their disks.",
       "Built InfraScope: scheduled HTTP(S) checks, stored response times and automatic incidents.",
@@ -92,7 +92,7 @@ export const infrastructureAreas: Area[] = [
   {
     id: "endpoint-management",
     title: "Endpoints, POS, CCTV and Access",
-    lead: "PCs, laptops, POS terminals, kiosks, printers, cameras and access systems.",
+    lead: "The things people touch every day: PCs, laptops, tills, kiosks, printers, cameras and door access.",
     work: [
       "Endpoint setup, rebuilds and hardware swaps.",
       "POS terminals and self-service kiosks across a restaurant network (previous role).",
@@ -105,7 +105,7 @@ export const infrastructureAreas: Area[] = [
   {
     id: "it-service-management",
     title: "IT Service Management",
-    lead: "Requests need an owner, a status and a history, otherwise the same problems keep coming back.",
+    lead: "If nobody owns a request or writes it down, the same problem comes back. So I built a helpdesk.",
     work: [
       "Built ITCore, a helpdesk with tickets, priorities, assignment and reporting, and use it in an internal pilot.",
       "Coordinate IT requests across several companies and prioritise by business impact.",
@@ -120,7 +120,7 @@ export const infrastructureAreas: Area[] = [
   {
     id: "troubleshooting-and-operations",
     title: "Troubleshooting and Operations",
-    lead: "Following a problem across layers until the real cause is found.",
+    lead: "I follow a problem until I find what's really causing it.",
     work: [
       "Start from what the user sees, then work down through application, database, operating system, network and firewall.",
       "Restore service first, then find the cause and document it.",
@@ -131,19 +131,19 @@ export const infrastructureAreas: Area[] = [
 ];
 
 export const troubleshootingLayers = [
-  { name: "User", text: "What exactly does the person see, and since when?" },
+  { name: "User", text: "What exactly do you see, and when did it start?" },
   { name: "Application", text: "Is it one app, one feature, or everything?" },
-  { name: "Database", text: "Are queries, locks or storage involved?" },
-  { name: "Operating system", text: "Services, updates, disk, permissions, logs." },
-  { name: "Network", text: "Addressing, DNS, routing, Wi-Fi, switching." },
-  { name: "Firewall & VPN", text: "Policy, NAT and the remote-access path." },
+  { name: "Database", text: "Is it slow, stuck or out of space?" },
+  { name: "Operating system", text: "Is a service down? A full disk? A bad update? What do the logs say?" },
+  { name: "Network", text: "Can it reach anything? Check the IP, DNS, routing, Wi-Fi and switches." },
+  { name: "Firewall & VPN", text: "Is a rule, NAT or the VPN blocking it?" },
 ];
 
 export const softwareAreas: Area[] = [
   {
     id: "full-stack-development",
     title: "Full-Stack Development",
-    lead: "From database schema to the screen people use, in one person's hands.",
+    lead: "I build the whole thing myself, from the database to the screen people use.",
     work: [
       "ITCore: React frontend, Cloudflare Workers API, PostgreSQL and a Windows desktop client.",
       "ANDURA: storefront, admin, commerce engine and database in one Next.js application.",
@@ -158,7 +158,7 @@ export const softwareAreas: Area[] = [
   {
     id: "saas-architecture",
     title: "SaaS Architecture",
-    lead: "Multi-tenant products where one customer's data must never reach another.",
+    lead: "Many companies use the same app, and none of them can ever see another's data.",
     work: [
       "Tenant isolation enforced in the API, with integration tests for cross-tenant access.",
       "Organisations, users and roles; per-tenant enrolment tokens for devices.",
@@ -170,7 +170,7 @@ export const softwareAreas: Area[] = [
   {
     id: "database-systems",
     title: "Database Systems",
-    lead: "PostgreSQL, used carefully.",
+    lead: "I use PostgreSQL, and I'm careful with it.",
     work: [
       "ANDURA: Prisma schema and migrations, append-only snapshots, conditional updates that prevent overselling.",
       "InfraScope: PostgreSQL 16 with Alembic migrations and a unique index that allows one open incident per target.",
@@ -185,7 +185,7 @@ export const softwareAreas: Area[] = [
   {
     id: "api-integration",
     title: "API Integration",
-    lead: "Connecting systems that weren't designed to talk to each other.",
+    lead: "Getting systems to talk when nobody designed them to.",
     work: [
       "CJdropshipping supplier API: auth, product detail, inventory and freight quotes.",
       "Payment provider adapters, with live payments gated until eligibility is confirmed.",
@@ -201,7 +201,7 @@ export const softwareAreas: Area[] = [
   {
     id: "application-deployment",
     title: "Application Deployment",
-    lead: "Shipping is part of the job, not an afterthought.",
+    lead: "It isn't finished until it's online and people can use it.",
     work: [
       "Cloudflare Workers deployments for ITCore.",
       "Vercel for the Next.js sites; Netlify for this portfolio.",
@@ -213,7 +213,7 @@ export const softwareAreas: Area[] = [
   {
     id: "automation",
     title: "Automation",
-    lead: "Taking repeat work off people's hands.",
+    lead: "If I keep doing the same task by hand, I write something to do it for me.",
     work: [
       "Database-backed job queue for repricing, inventory sync and tracking in ANDURA.",
       "Monitoring that opens and closes tickets without anyone touching them.",
@@ -224,7 +224,7 @@ export const softwareAreas: Area[] = [
   {
     id: "web-application-development",
     title: "Multilingual Web Applications",
-    lead: "Fast, accessible sites that read well in every language they support.",
+    lead: "Websites that load fast and read well in every language they come in.",
     work: [
       "Steppeum Tour in six languages, with typed translation dictionaries.",
       "Steppeum Learn in English and Mongolian, with checkout.",

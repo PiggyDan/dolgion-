@@ -7,7 +7,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { photoCategories, photos, type Photo, type PhotoCategory } from "@/data/creative";
-import Placeholder, { SampleCredit, SampleNote } from "./Placeholder";
+import Placeholder, { SampleNote, SampleTag } from "./Placeholder";
 
 export default function PhotoGallery() {
   const [cat, setCat] = useState<PhotoCategory | "All">("All");
@@ -50,7 +50,7 @@ export default function PhotoGallery() {
               <span>{p.title}</span>
               <span className="muted">{[p.category !== p.title && p.category, p.location, p.year].filter(Boolean).join(" · ")}</span>
             </span>
-            {p.sample && <SampleCredit sample={p.sample} />}
+            {p.sample && <SampleTag />}
           </li>
         ))}
       </ul>
@@ -114,7 +114,7 @@ function Viewer({ list, start, onClose }: { list: Photo[]; start: number; onClos
             {p.placeholder && <span className="ph-tag mono">Placeholder</span>} {p.title}
           </p>
           {meta.length > 0 && <p className="mono muted small">{meta.join(" · ")}</p>}
-          {p.sample && <SampleCredit sample={p.sample} />}
+          {p.sample && <SampleTag />}
         </div>
         <p className="mono muted small" aria-hidden="true">
           {i + 1} / {list.length}

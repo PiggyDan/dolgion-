@@ -3,13 +3,17 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { profile, type Role } from "@/data/profile";
+import Title3D from "@/components/Title3D";
 import type { Project, Shot, Tone } from "@/data/projects";
 
-export function PageIntro({ eyebrow, title, lead, children }: { eyebrow: string; title: ReactNode; lead?: ReactNode; children?: ReactNode }) {
+/** Page opening. `shape` is the 3D object behind it (see components/scene/DotScene). */
+export function PageIntro({ eyebrow, title, lead, shape, children }: { eyebrow: string; title: string; lead?: ReactNode; shape: string; children?: ReactNode }) {
   return (
-    <header className="page-intro shell">
+    <header className="page-intro shell" data-shape={shape} data-top="">
       <p className="eyebrow">{eyebrow}</p>
-      <h1 className="display">{title}</h1>
+      <h1 className="display">
+        <Title3D>{title}</Title3D>
+      </h1>
       {lead && <p className="lead">{lead}</p>}
       {children}
     </header>
@@ -162,7 +166,7 @@ export function ProjectCard({ project, large, headingLevel = 3 }: { project: Pro
         <p className="project-headline">{project.headline}</p>
         <Tags items={tags} />
         <span className="project-more" aria-hidden="true">
-          Read case study <ArrowRight size={15} />
+          Read more <ArrowRight size={15} />
         </span>
       </div>
     </article>
@@ -186,14 +190,14 @@ function DiagramThumb() {
 
 export function ContactBand() {
   return (
-    <section className="contact-band" aria-labelledby="contact-band-title">
+    <section className="contact-band" aria-labelledby="contact-band-title" data-shape="envelope">
       <div className="shell contact-band-inner">
         <div>
           <p className="eyebrow">Contact</p>
-          <h2 id="contact-band-title" className="contact-band-title">
-            Hiring for infrastructure, systems or software roles?
+          <h2 id="contact-band-title" className="contact-band-title lit">
+            Need someone for IT or software?
           </h2>
-          <p className="section-lead">I&apos;m open to remote work, relocation and eligible international contracts.</p>
+          <p className="section-lead">I can work remotely or move, and I&apos;m open to international contracts.</p>
         </div>
         <div className="btn-row">
           <a className="btn btn-primary" href={`mailto:${profile.email}?subject=Opportunity%20for%20Daniel%20Knight`}>

@@ -3,9 +3,11 @@ import { Geist, Geist_Mono } from "next/font/google";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import JsonLd from "@/components/JsonLd";
+import DotScene from "@/components/scene/DotScene";
 import ScrollFx from "@/components/motion/ScrollFx";
 import { experience, profile } from "@/data/profile";
 import "./globals.css";
+import "./theme.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
@@ -45,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0b0d",
+  themeColor: "#1a1c1c",
   colorScheme: "dark",
 };
 
@@ -97,6 +99,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <DotScene />
         <SiteHeader />
         <main id="main" tabIndex={-1}>
           {children}
